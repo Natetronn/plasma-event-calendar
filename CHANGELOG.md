@@ -41,6 +41,8 @@ last release was v76 (below). By Nathan Doyle (@Natetronn).
   agenda on the right (only days with something on them, plus today), and a toolbar with
   Timer, New event, Refresh, Settings and Keep Open. The timer appears above the agenda
   while it's toggled on or running.
+* New **Compact** popup layout: one narrow column with Agenda / Month / Timer tabs. The agenda
+  opens with an "Up next" card: the next event with a countdown, and today's weather.
 * New agenda style: a heading per day ("Today · Monday 30 November") with an add-event button,
   start times in their own column, and each event's length (or, for all-day events, its
   calendar) underneath. Completed tasks are struck through. Google Meet links get a video

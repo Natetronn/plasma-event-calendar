@@ -51,7 +51,7 @@ Item {
 					}
 				}
 				icon.width: appletConfig.modernAgenda ? Kirigami.Units.iconSizes.medium : Kirigami.Units.iconSizes.large
-				icon.height: icon.width
+				icon.height: appletConfig.modernAgenda ? Kirigami.Units.iconSizes.medium : Kirigami.Units.iconSizes.large
 				font.pointSize: -1
 				font.pixelSize: appletConfig.timerClockFontHeight
 				Layout.alignment: Qt.AlignVCenter

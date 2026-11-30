@@ -26,6 +26,8 @@ MouseArea {
 	readonly property bool isDesktop: plasmoid.location === PlasmaCore.Types.Floating
 
 	signal weatherUpdated()
+	// After the agenda and month view are repainted from new event data.
+	signal uiUpdated()
 
 	//--- Called by main.qml and Logic.qml
 	function updateToday() {
@@ -58,6 +60,7 @@ MouseArea {
 			monthView.parseGCalEvents(eventModel.eventsData)
 		}
 		scrollToSelection()
+		uiUpdated()
 	}
 
 	function deferredUpdateUI() {

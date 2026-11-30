@@ -236,6 +236,10 @@ PlasmoidItem {
 		eventModel: root.eventModel
 		agendaModel: root.agendaModel
 	}
+	property Component compactPopupComponent: PopupCompact {
+		eventModel: root.eventModel
+		agendaModel: root.agendaModel
+	}
 
 	Plasmoid.backgroundHints: plasmoid.configuration.showBackground ? PlasmaCore.Types.DefaultBackground : PlasmaCore.Types.NoBackground
 	hideOnWindowDeactivate: !plasmoid.configuration.pin
@@ -247,6 +251,8 @@ PlasmoidItem {
 		switch (plasmoid.configuration.popupLayout) {
 			case 'classic':
 				return popupComponent
+			case 'compact':
+				return compactPopupComponent
 			default:
 				return standardPopupComponent
 		}
