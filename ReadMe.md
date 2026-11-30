@@ -65,6 +65,16 @@ sh ./uninstall
    the web for [site:openweathermap.org/city](https://www.google.com/search?q=site%3Aopenweathermap.org%2Fcity+toronto)
    plus your city's name.
 
+## Building a release
+
+```sh
+./pack.sh
+```
+
+This creates `event-calendar-v<version>.plasmoid` from `package/`, using the version in
+`package/metadata.json`, with the translations compiled in. It needs `jq`, `zip` and `msgfmt`
+(from gettext).
+
 ## Reporting bugs
 
 Please open an issue on [GitHub](https://github.com/Natetronn/plasma-applet-eventcalendar/issues).
