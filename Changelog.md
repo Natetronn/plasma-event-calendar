@@ -34,6 +34,12 @@
 * Fix the Google access token's expiry time overflowing its 32-bit config field, which made
   every token look expired and caused a token refresh before every single Google request.
 * Fix the clock's hover tooltip showing as a tiny empty box on Plasma 6.
+* Rename the project to plasma-event-calendar and the widget's ID to
+  `io.github.natetronn.eventcalendar` (was `org.kde.plasma.eventcalendar`, which is KDE's
+  namespace and clashed with the original widget). Plasma treats this as a new widget: re-add
+  it, or change `plugin=org.kde.plasma.eventcalendar` to the new ID in
+  `~/.config/plasma-org.kde.plasma.desktop-appletsrc` while plasmashell is stopped to keep your
+  settings. Also drop the original's KDE Store ID and add a bug report link.
 * Harden Google login: the local login listener now checks an OAuth `state` value and uses
   PKCE, ignores any request that isn't Google's redirect, escapes its error page, and writes
   its result owner-only to the per-user runtime folder instead of the shared /tmp.

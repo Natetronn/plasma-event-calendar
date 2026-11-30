@@ -35,8 +35,8 @@ From the original Plasma 5 version; the Plasma 6 port looks much the same.
 ### From source
 
 ```sh
-git clone https://github.com/Natetronn/plasma-applet-eventcalendar.git eventcalendar
-cd eventcalendar
+git clone https://github.com/Natetronn/plasma-event-calendar.git
+cd plasma-event-calendar
 sh ./install --restart
 ```
 
@@ -77,7 +77,7 @@ This creates `event-calendar-v<version>.plasmoid` from `package/`, using the ver
 
 ## Reporting bugs
 
-Please open an issue on [GitHub](https://github.com/Natetronn/plasma-applet-eventcalendar/issues).
+Please open an issue on [GitHub](https://github.com/Natetronn/plasma-event-calendar/issues).
 
 ## Credits
 

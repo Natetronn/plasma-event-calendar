@@ -31,7 +31,7 @@ ConfigPage {
 		}
 
 		function addNewCalendar() {
-			var dirPath = '/home/' + kuser.loginName + '/.local/share/plasma_org.kde.plasma.eventcalendar'
+			var dirPath = '/home/' + kuser.loginName + '/.local/share/plasma_io.github.natetronn.eventcalendar'
 			var icsPath = dirPath + '/calendar.ics'
 			addItem({
 				url: icsPath,
