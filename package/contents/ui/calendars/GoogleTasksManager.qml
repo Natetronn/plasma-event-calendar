@@ -33,6 +33,12 @@ CalendarManager {
 		}
 	}
 
+	//--- Errors
+	function handleError(err, data, xhr) {
+		var e = session.describeHttpError(err, data, xhr)
+		googleTasksManager.error(e.message, e.errorType)
+	}
+
 	//--- Utils
 	function cloneRawTask(task) {
 		var validProperties = [
@@ -97,7 +103,10 @@ CalendarManager {
 				fetchGoogleAccountTasks_done(data)
 			}
 		})
-		session.checkAccessToken(func)
+		session.checkAccessToken(func, function() {
+			// The session already reported why; just finish this request.
+			googleTasksManager.asyncRequestsDone += 1
+		})
 	}
 	function fetchGoogleAccountTasks_run(tasklistIdList, callback) {
 		logger.debug('fetchGoogleAccountTasks_run', tasklistIdList)

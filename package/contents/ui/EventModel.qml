@@ -9,7 +9,11 @@ CalendarManager {
 	property var calendarPluginMap: ({}) // Empty Map
 	property var eventsData: { "items": [] }
 
+	// True while the stored Google login is known to be expired/revoked.
+	readonly property bool googleLoginExpired: googleApiSession.loginExpired
+
 	Component.onCompleted: {
+		googleApiSession.accessTokenError.connect(error)
 		bindSignals(googleCalendarManager)
 		bindSignals(googleTasksManager)
 		bindSignals(plasmaCalendarManager)

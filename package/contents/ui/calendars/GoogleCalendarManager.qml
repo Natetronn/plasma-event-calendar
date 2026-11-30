@@ -1,6 +1,5 @@
 import QtQuick
 
-import "../ErrorType.js" as ErrorType
 import "../Shared.js" as Shared
 import "../lib/Async.js" as Async
 import "../lib/Requests.js" as Requests
@@ -30,39 +29,9 @@ CalendarManager {
 	// Events
 
 	//--- Errors
-	function showHttpError(httpCode, msg, suggestion, errorType) {
-		var errorMessage = i18n("HTTP Error %1: %2", httpCode, msg)
-		if (suggestion) {
-			errorMessage += '\n' + suggestion
-		}
-		googleCalendarManager.error(errorMessage, errorType)
-	}
 	function handleError(err, data, xhr) {
-		var httpCode = xhr.status
-		if (httpCode === 0) {
-			var msg = i18n("Could not connect")
-			var suggestion = i18n("Will try again soon.")
-			showHttpError(httpCode, msg, suggestion, ErrorType.NetworkError)
-			return
-		}
-
-		// https://developers.google.com/calendar/v3/errors
-		if (err.error && err.error.errors && err.error.errors.length >= 1) {
-			httpCode = err.error.code
-			var err0 = err.error.errors[0]
-
-			if (httpCode === 401 && err0.reason == 'authError') {
-				var suggestion = i18n("Widget has been updated. Please logout and login to Google Calendar again.")
-				showHttpError(httpCode, err0.message, suggestion, ErrorType.ClientError)
-			} else if (httpCode === 403 && err0.domain == 'usageLimits') {
-				var suggestion = i18n("Too many web requests. Will try again soon.")
-				showHttpError(httpCode, err0.message, suggestion, ErrorType.ClientError)
-			} else {
-				var suggestion = i18n("Will try again soon.")
-				showHttpError(httpCode, err0.message, suggestion, ErrorType.UnknownError)
-			}
-			return
-		}
+		var e = session.describeHttpError(err, data, xhr)
+		googleCalendarManager.error(e.message, e.errorType)
 	}
 
 
@@ -91,7 +60,10 @@ CalendarManager {
 				fetchGoogleAccountEvents_done(data)
 			}
 		})
-		session.checkAccessToken(func)
+		session.checkAccessToken(func, function() {
+			// The session already reported why; just finish this request.
+			googleCalendarManager.asyncRequestsDone += 1
+		})
 	}
 	function fetchGoogleAccountEvents_run(calendarIdList, callback) {
 		logger.debug('fetchGoogleAccountEvents_run', calendarIdList)
@@ -213,7 +185,9 @@ CalendarManager {
 		logger.debug('fetchGoogleCalendarEvent', calendarId, eventId)
 		if (session.accessToken) {
 			var func = fetchGoogleCalendarEvent_run.bind(this, calendarId, eventId, callback)
-			session.checkAccessToken(func)
+			session.checkAccessToken(func, function(msg) {
+				callback(msg, null, null)
+			})
 		} else {
 			session.transactionError('attempting to "fetch an event" without an access token set')
 		}

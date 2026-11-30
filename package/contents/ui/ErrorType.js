@@ -8,3 +8,4 @@ var NetworkError = 1
 var ClientError = 2
 var ServerError = 3
 var UnknownError = 4
+var AuthError = 5 // Google login expired/revoked; needs the user to log in again

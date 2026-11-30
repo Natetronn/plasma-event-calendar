@@ -239,6 +239,16 @@ Item {
 		}
 	}
 
+	// Clear the "Google login expired" message once the user logs in again.
+	Connections {
+		target: eventModel
+		function onGoogleLoginExpiredChanged() {
+			if (!eventModel.googleLoginExpired && logic.currentErrorType == ErrorType.AuthError) {
+				logic.clearError()
+			}
+		}
+	}
+
 	//---
 	Connections {
 		target: networkMonitor
