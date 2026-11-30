@@ -37,6 +37,10 @@ last release was v76 (below). By Nathan Doyle (@Natetronn).
 
 ### Since the port
 
+* New default popup layout, **Standard**: the month and a 5-day forecast on the left, the
+  agenda on the right (only days with something on them, plus today), and a toolbar with
+  Timer, New event, Refresh, Settings and Keep Open. The timer appears above the agenda
+  while it's toggled on or running.
 * New agenda style: a heading per day ("Today · Monday 30 November") with an add-event button,
   start times in their own column, and each event's length (or, for all-day events, its
   calendar) underneath. Completed tasks are struck through. Google Meet links get a video

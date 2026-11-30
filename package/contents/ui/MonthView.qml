@@ -91,6 +91,40 @@ PinchArea {
 		}
 	}
 
+	// Mark each day cell that has events (and keep its events for the tooltip/badges).
+	// data holds every calendar's events, so clear the cells first.
+	function parseGCalEvents(data) {
+		if (!(data && data.items)) {
+			return
+		}
+		for (var i = 0; i < root.daysModel.count; i++) {
+			var dayData = root.daysModel.get(i)
+			root.daysModel.setProperty(i, 'showEventBadge', false)
+			dayData.events.clear()
+		}
+		for (var j = 0; j < data.items.length; j++) {
+			var eventItem = data.items[j]
+			var eventItemStartDate = new Date(eventItem.startDateTime.getFullYear(), eventItem.startDateTime.getMonth(), eventItem.startDateTime.getDate())
+			var eventItemEndDate = new Date(eventItem.endDateTime.getFullYear(), eventItem.endDateTime.getMonth(), eventItem.endDateTime.getDate())
+			if (eventItem.end.date) {
+				// All day events end at midnight which is technically the next day.
+				eventItemEndDate.setDate(eventItemEndDate.getDate() - 1)
+			}
+			for (var k = 0; k < root.daysModel.count; k++) {
+				var day = root.daysModel.get(k)
+				var dayDate = new Date(day.yearNumber, day.monthNumber - 1, day.dayNumber)
+				if (eventItemStartDate <= dayDate && dayDate <= eventItemEndDate) {
+					root.daysModel.setProperty(k, 'showEventBadge', true)
+					var events = day.events || []
+					events.append(eventItem)
+					root.daysModel.setProperty(k, 'events', events)
+				} else if (eventItemEndDate < dayDate) {
+					break
+				}
+			}
+		}
+	}
+
 	function isToday(date) {
 		if (date.toDateString() === new Date().toDateString()) {
 			return true

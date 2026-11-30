@@ -42,6 +42,9 @@ LinkRect {
 		clock24h: appletConfig.clock24h,
 	})
 	readonly property bool isAllDay: eventTimestamp === i18n("All Day") // TODO: Remove string comparison.
+	// All-day events (including multi-day ones, which the string check above misses) have a
+	// start date but no start time.
+	readonly property bool isAllDayEvent: isAllDay || !!(model.start && model.start.date)
 	readonly property bool isCondensed: plasmoid.configuration.agendaCondensedAllDayEvent && isAllDay
 
 
@@ -110,7 +113,7 @@ LinkRect {
 			Layout.alignment: Qt.AlignTop
 			horizontalAlignment: Text.AlignRight
 			text: {
-				if (isAllDay || !model.startDateTime) {
+				if (isAllDayEvent || !model.startDateTime) {
 					return i18n("All day")
 				}
 				if (!Shared.isSameDate(model.startDateTime, agendaItemDate)) {
@@ -166,7 +169,13 @@ LinkRect {
 						// The time is already in the time column: show how long it is, or for an
 						// all-day event which calendar it's from, plus the location.
 						var parts = []
-						if (isAllDay || !model.startDateTime || !model.endDateTime) {
+						if (isAllDayEvent || !model.startDateTime || !model.endDateTime) {
+							if (model.startDateTime && model.endDateTime) {
+								var days = Math.round((model.endDateTime - model.startDateTime) / 86400000)
+								if (days > 1) {
+									parts.push(i18np("%1 day", "%1 days", days))
+								}
+							}
 							var calendar = eventModel.getCalendar(model.calendarId)
 							if (calendar && calendar.summary) {
 								parts.push(calendar.summary)

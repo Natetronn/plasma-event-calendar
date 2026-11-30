@@ -26,6 +26,12 @@ GridLayout {
 		function onDateChanged() { agendaListItem.checkIfToday() }
 	}
 	property bool agendaItemInProgress: agendaItemIsToday
+
+	// Redesigned layouts list only days that have something on them (plus today, and a day
+	// whose add-event form is open); the forecast row covers the weather the old layout
+	// showed for every day.
+	readonly property bool isEmptyDay: eventsRepeater.count + tasksRepeater.count === 0
+	visible: !appletConfig.modernAgenda || !isEmptyDay || agendaItemIsToday || newEventForm.active
 	property bool weatherOnRight: plasmoid.configuration.agendaWeatherOnRight
 	property alias tasksRepeater: tasksRepeater
 	property alias eventsRepeater: eventsRepeater
@@ -237,6 +243,14 @@ GridLayout {
 		NewEventForm {
 			id: newEventForm
 			Layout.fillWidth: true
+		}
+
+		PlasmaComponents3.Label {
+			visible: appletConfig.modernAgenda && agendaListItem.isEmptyDay && !newEventForm.active
+			Layout.leftMargin: appletConfig.agendaTimeColumnWidth + Kirigami.Units.smallSpacing * 2
+			text: i18n("Nothing scheduled")
+			opacity: 0.6
+			font.pixelSize: appletConfig.agendaFontSize
 		}
 
 		ColumnLayout {

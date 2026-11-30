@@ -230,13 +230,27 @@ PlasmoidItem {
 		}
 	}
 
+	// The redesigned layouts (see PopupBase.qml). "classic" keeps the original Event Calendar
+	// popup above, only until the new layouts are finished.
+	property Component standardPopupComponent: PopupStandard {
+		eventModel: root.eventModel
+		agendaModel: root.agendaModel
+	}
+
 	Plasmoid.backgroundHints: plasmoid.configuration.showBackground ? PlasmaCore.Types.DefaultBackground : PlasmaCore.Types.NoBackground
 	hideOnWindowDeactivate: !plasmoid.configuration.pin
 
 	property bool isDesktopContainment: plasmoid.location == PlasmaCore.Types.Floating
 	preferredRepresentation: isDesktopContainment ? root.fullRepresentation : root.compactRepresentation
 	compactRepresentation: clockComponent
-	fullRepresentation: popupComponent
+	fullRepresentation: {
+		switch (plasmoid.configuration.popupLayout) {
+			case 'classic':
+				return popupComponent
+			default:
+				return standardPopupComponent
+		}
+	}
 
 	Plasmoid.contextualActions: [
 		PlasmaCore.Action {

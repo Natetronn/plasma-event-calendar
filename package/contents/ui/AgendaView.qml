@@ -59,7 +59,7 @@ Item {
 		contentHeight: agendaColumn.implicitHeight
 		clip: true
 
-		QQC2.ScrollBar.vertical: QQC2.ScrollBar {}
+		QQC2.ScrollBar.vertical: QQC2.ScrollBar { id: agendaScrollBar }
 
 		readonly property int viewportWidth: width
 		readonly property int viewportHeight: height
@@ -69,7 +69,8 @@ Item {
 
 		ColumnLayout {
 			id: agendaColumn
-			width: agendaScrollView.viewportWidth
+			// In the redesigned layouts, keep content (eg. each day's add button) clear of the scrollbar.
+			width: agendaScrollView.viewportWidth - (appletConfig.modernAgenda && agendaScrollBar.visible ? agendaScrollBar.width : 0)
 			spacing: appletConfig.agendaDaySpacing
 
 			Repeater {
@@ -111,6 +112,9 @@ Item {
 				var offsetY = 0
 				for (var i = 0; i < agendaRepeater.count; i++) {
 					var agendaListItem = agendaRepeater.itemAt(i)
+					if (agendaListItem && !agendaListItem.visible) {
+						continue // hidden empty day (redesigned layouts): takes no space
+					}
 					offsetY += agendaListItem ? agendaListItem.height : 0
 					// console.log('\t', i, agendaListItem, agendaListItem.height)
 					if (i != agendaRepeater.count-1) {
@@ -134,6 +138,9 @@ Item {
 				var offsetY = 0
 				for (var i = 0; i < Math.min(index, agendaRepeater.count); i++) {
 					var agendaListItem = agendaRepeater.itemAt(i)
+					if (agendaListItem && !agendaListItem.visible) {
+						continue // hidden empty day (redesigned layouts): takes no space
+					}
 					offsetY += agendaListItem ? agendaListItem.height : 0
 					// console.log('\t', i, agendaListItem, agendaListItem.height)
 					if (i != agendaRepeater.count-1) {
@@ -192,6 +199,29 @@ Item {
 		function updatePosition() {
 			// console.log('updatePosition', itemIndex, Date.now())
 			agendaScrollView.positionViewAtIndex(itemIndex)
+		}
+	}
+
+	// Open the inline new-event form on the given day (or today, if that day has no agenda
+	// entry), and scroll to it. Used by the redesigned layouts' "New event" buttons.
+	function openNewEventForm(date) {
+		var fallback = -1
+		for (var i = 0; i < agendaRepeater.count; i++) {
+			var item = agendaRepeater.itemAt(i)
+			if (!item) {
+				continue
+			}
+			if (Shared.isSameDate(item.agendaItemDate, date)) {
+				fallback = i
+				break
+			}
+			if (item.agendaItemIsToday) {
+				fallback = i
+			}
+		}
+		if (fallback >= 0) {
+			agendaRepeater.itemAt(fallback).openNewEventForm()
+			agendaScrollView.positionViewAtIndex(fallback)
 		}
 	}
 

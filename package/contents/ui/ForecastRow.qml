@@ -39,6 +39,7 @@ RowLayout {
 			id: tile
 			Layout.fillWidth: true
 			Layout.preferredWidth: 1 // equal widths
+			implicitWidth: tileColumn.implicitWidth + Kirigami.Units.smallSpacing * 2
 			implicitHeight: tileColumn.implicitHeight + Kirigami.Units.smallSpacing * 2
 
 			readonly property var item: modelData
