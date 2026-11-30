@@ -1,3 +1,5 @@
+# Changelog
+
 ## v76.1 - Sep 28 2026 (Plasma 6 port, by Nathan Doyle / @Natetronn)
 
 * Port the whole applet to Plasma 6 / Qt6: `PlasmoidItem`, `Plasma5Support.DataSource`,
@@ -34,6 +36,10 @@
 * Fix the Google access token's expiry time overflowing its 32-bit config field, which made
   every token look expired and caused a token refresh before every single Google request.
 * Fix the clock's hover tooltip showing as a tiny empty box on Plasma 6.
+* Tidy the repository: README.md/CHANGELOG.md names, `install.sh` (with a `--restart` that
+  also works when plasmashell runs outside systemd) and `pack.sh` replace the old `install`,
+  `uninstall`, `update` and `build` scripts, `kpac` moves to `tools/`, and GitHub gets a bug
+  report form.
 * Rename the project to plasma-event-calendar and the widget's ID to
   `io.github.natetronn.eventcalendar` (was `org.kde.plasma.eventcalendar`, which is KDE's
   namespace and clashed with the original widget). Plasma treats this as a new widget: re-add

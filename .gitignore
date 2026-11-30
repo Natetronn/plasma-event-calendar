@@ -1,5 +1,16 @@
+# Packaged widget (from pack.sh)
 *.plasmoid
+
+# Compiled translations (pack.sh builds them into the .plasmoid; tools/kpac i18n writes them here)
+/package/contents/locale/
+*.mo
+
+# kpac's KDE Frameworks translation compendium
+/.compendium/
+
+# QML cache
 *.qmlc
 *.jsc
-*.mo
-/dist
+
+# Editor/IDE files
+*.code-workspace

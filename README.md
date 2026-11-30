@@ -7,7 +7,7 @@ Google Calendar and Google Tasks.
 
 This is a Plasma 6 port of [Chris Holland's](https://github.com/Zren/plasma-applet-eventcalendar)
 (@Zren) Event Calendar, which was written for Plasma 5 and is no longer maintained. See
-[Changelog.md](Changelog.md) for what changed.
+[CHANGELOG.md](CHANGELOG.md) for what changed.
 
 ## Features
 
@@ -37,22 +37,27 @@ From the original Plasma 5 version; the Plasma 6 port looks much the same.
 ```sh
 git clone https://github.com/Natetronn/plasma-event-calendar.git
 cd plasma-event-calendar
-sh ./install --restart
+./install.sh --restart
 ```
 
-`install` installs the widget for your user (or upgrades it if it is already installed) with
-`kpackagetool6`, and `--restart` restarts plasmashell so the new version loads. Then add
+`install.sh` installs the widget for your user (or upgrades it if it is already installed) with
+`kpackagetool6`, and `--restart` restarts Plasma so the new version loads. Then add
 **Event Calendar** from **Add Widgets…**, or right-click your current clock → **Show
 Alternatives…**.
 
-To update later, run `sh ./update`, which pulls the latest code and reinstalls.
+To update later:
+
+```sh
+git pull
+./install.sh --restart
+```
 
 The KDE Store's "Event Calendar" listing is the original Plasma 5 version, not this port.
 
 ### Uninstall
 
 ```sh
-sh ./uninstall
+kpackagetool6 -t Plasma/Applet -r io.github.natetronn.eventcalendar
 ```
 
 ## Configure
@@ -74,6 +79,12 @@ sh ./uninstall
 This creates `event-calendar-v<version>.plasmoid` from `package/`, using the version in
 `package/metadata.json`, with the translations compiled in. It needs `jq`, `zip` and `msgfmt`
 (from gettext).
+
+## Translations
+
+Translations live in [`package/translate/`](package/translate/); see its README for how to add
+one. After changing any text in the widget, refresh the template and merge it into every
+language with `python3 tools/kpac i18n` (needs gettext), then commit the changed `.po` files.
 
 ## Reporting bugs
 

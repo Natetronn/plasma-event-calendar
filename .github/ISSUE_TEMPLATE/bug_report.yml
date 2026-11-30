@@ -1,0 +1,52 @@
+name: Bug report
+description: Something in the widget doesn't work as expected
+labels: [bug]
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: input
+    id: widget-version
+    attributes:
+      label: Widget version
+      description: Right-click the clock → Configure Event Calendar… → About.
+      placeholder: "76.x"
+    validations:
+      required: true
+  - type: input
+    id: plasma-version
+    attributes:
+      label: Plasma version
+      description: "Run: plasmashell --version"
+      placeholder: "6.8.3"
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Which part of the widget?
+      multiple: true
+      options:
+        - Google Calendar
+        - Google Tasks
+        - Google login
+        - Plasma calendar plugins (holidays etc.)
+        - Weather / meteogram
+        - Panel clock
+        - Timer
+        - Settings
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Log output
+      description: |
+        Run: journalctl --user -u plasma-plasmashell --since today | grep -i eventcalendar
+        Check it before posting: with Configure → General → Enable Debugging turned on, the log includes your events' and tasks' contents.
+      render: text
