@@ -61,7 +61,7 @@ PopupBase {
 				PlasmaComponents3.Label {
 					Layout.fillWidth: true
 					visible: popup.showForecast && !WeatherApi.weatherIsSetup(plasmoid.configuration)
-					text: i18n("Set your city on the Weather settings page to see the forecast here.")
+					text: i18n("Set up the weather (a free API key and your city) on the Weather settings page to see the forecast here.")
 					wrapMode: Text.Wrap
 					opacity: 0.7
 					font: Kirigami.Theme.smallFont

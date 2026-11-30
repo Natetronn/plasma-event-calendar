@@ -59,6 +59,9 @@ last release was v76 (below). By Nathan Doyle (@Natetronn).
 * New month style: rounded day cells, today tinted and outlined in the accent colour, the
   selected day outlined, and event days marked with dots in their calendars' colours (the
   old corner triangles are still an option). The title reads "November 2026".
+* Weather: bring your own free OpenWeatherMap API key. The widget no longer ships the original
+  author's key (every user's requests went through his account); the Weather page explains
+  how to get one in a couple of minutes. Environment Canada still needs no key.
 * The widget is now called **Plasma Event Calendar** (in Add Widgets, menus and notifications).
 * Rename the project to plasma-event-calendar and the widget's ID to
   `io.github.natetronn.eventcalendar` (was `org.kde.plasma.eventcalendar`, which is KDE's

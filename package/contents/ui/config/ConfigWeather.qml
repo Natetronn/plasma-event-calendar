@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Controls as QQC2
 import QtQuick.Layouts
-import org.kde.plasma.extras as PlasmaExtras
+import org.kde.kirigami as Kirigami
 
 import ".."
 import "../lib"
@@ -10,7 +10,7 @@ ConfigPage {
 	id: page
 
 	HeaderText {
-		text: i18n("Data")
+		text: i18n("Weather provider")
 	}
 
 	ConfigComboBox {
@@ -18,35 +18,81 @@ ConfigPage {
 		configKey: 'weatherService'
 
 		model: [
-			{ value: 'OpenWeatherMap', text: 'OpenWeatherMap' },
-			{ value: 'WeatherCanada', text: 'WeatherCanada' },
+			{ value: 'OpenWeatherMap', text: i18n("OpenWeatherMap: worldwide, needs a free API key") },
+			{ value: 'WeatherCanada', text: i18n("Environment Canada: Canadian cities, no key needed") },
 		]
 	}
 
-	ConfigSection {
-		RowLayout {
-			visible: plasmoid.configuration.debugging && weatherService.value === 'OpenWeatherMap'
-			QQC2.Label {
-				text: i18n("API App Id:")
+	// OpenWeatherMap: each user brings their own free key (none is bundled).
+	ColumnLayout {
+		visible: weatherService.value === 'OpenWeatherMap'
+		Layout.fillWidth: true
+		spacing: Kirigami.Units.smallSpacing
+
+		QQC2.ToolButton {
+			id: owmStepsToggle
+			checkable: true
+			checked: !plasmoid.configuration.openWeatherMapAppId
+			icon.name: checked ? "arrow-down" : "arrow-right"
+			text: i18n("How to get a free API key (about 2 minutes)")
+		}
+
+		ColumnLayout {
+			visible: owmStepsToggle.checked
+			Layout.fillWidth: true
+			Layout.leftMargin: Kirigami.Units.gridUnit
+			spacing: Kirigami.Units.smallSpacing
+
+			LinkText {
+				Layout.fillWidth: true
+				wrapMode: Text.Wrap
+				text: i18n("1. Create a free account at <a href=\"%1\">openweathermap.org</a>.", "https://home.openweathermap.org/users/sign_up")
 			}
-			ConfigString {
-				configKey: 'openWeatherMapAppId'
+			LinkText {
+				Layout.fillWidth: true
+				wrapMode: Text.Wrap
+				text: i18n("2. Open your <a href=\"%1\">API keys</a> page and copy the key (the free plan is enough).", "https://home.openweathermap.org/api_keys")
+			}
+			QQC2.Label {
+				Layout.fillWidth: true
+				wrapMode: Text.Wrap
+				text: i18n("3. Paste it below, then find your city. A brand new key can take an hour or two before it starts working.")
 			}
 		}
 
 		RowLayout {
-			visible: weatherService.value === 'OpenWeatherMap'
 			QQC2.Label {
-				text: i18n("City Id:")
+				id: owmKeyLabel
+				text: i18n("API key:")
+				Layout.preferredWidth: Math.max(implicitWidth, owmCityLabel.implicitWidth)
+				horizontalAlignment: Text.AlignRight
+			}
+			ConfigString {
+				configKey: 'openWeatherMapAppId'
+				placeholderText: i18n("Paste your OpenWeatherMap API key")
+				Layout.fillWidth: true
+			}
+		}
+
+		RowLayout {
+			QQC2.Label {
+				id: owmCityLabel
+				text: i18n("City:")
+				Layout.preferredWidth: Math.max(implicitWidth, owmKeyLabel.implicitWidth)
+				horizontalAlignment: Text.AlignRight
 			}
 			ConfigString {
 				id: weatherCityId
 				configKey: 'openWeatherMapCityId'
-				placeholderText: i18n("Eg: 5983720")
+				placeholderText: i18n("City id, eg: 5983720")
+				Layout.fillWidth: true
 			}
 			QQC2.Button {
-				text: i18n("Find City")
+				text: i18n("Find City…")
+				enabled: !!plasmoid.configuration.openWeatherMapAppId
 				onClicked: openWeatherMapCityDialog.open()
+				QQC2.ToolTip.text: i18n("Enter your API key first: the city search uses it.")
+				QQC2.ToolTip.visible: hovered && !enabled
 			}
 
 			OpenWeatherMapCityDialog {
@@ -56,49 +102,34 @@ ConfigPage {
 				}
 			}
 		}
+	}
 
-		RowLayout {
-			visible: weatherService.value === 'WeatherCanada'
-			QQC2.Label {
-				text: i18n("City Id:")
-			}
-			ConfigString {
-				id: weatherCanadaCityId
-				configKey: 'weatherCanadaCityId'
-				placeholderText: i18n("Eg: on-14")
-			}
-			QQC2.Button {
-				text: i18n("Find City")
-				onClicked: weatherCanadaCityDialog.open()
-			}
+	RowLayout {
+		visible: weatherService.value === 'WeatherCanada'
+		QQC2.Label {
+			text: i18n("City:")
+		}
+		ConfigString {
+			id: weatherCanadaCityId
+			configKey: 'weatherCanadaCityId'
+			placeholderText: i18n("City id, eg: on-14")
+			Layout.fillWidth: true
+		}
+		QQC2.Button {
+			text: i18n("Find City…")
+			onClicked: weatherCanadaCityDialog.open()
+		}
 
-			WeatherCanadaCityDialog {
-				id: weatherCanadaCityDialog
-				onAccepted: {
-					weatherCanadaCityId.value = selectedCityId
-				}
+		WeatherCanadaCityDialog {
+			id: weatherCanadaCityDialog
+			onAccepted: {
+				weatherCanadaCityId.value = selectedCityId
 			}
 		}
 	}
 
 	HeaderText {
-		text: i18n("Settings")
-	}
-
-	ConfigSection {
-		ConfigSpinBox {
-			// configKey: 'weatherPollInterval'
-			before: i18n("Update forecast every: ")
-			enabled: false
-			value: 60
-			suffix: i18nc("Polling interval in minutes", "min")
-			minimumValue: 60
-			maximumValue: 90
-		}
-	}
-
-	HeaderText {
-		text: i18n("Style")
+		text: i18n("Display")
 	}
 
 	ConfigSection {

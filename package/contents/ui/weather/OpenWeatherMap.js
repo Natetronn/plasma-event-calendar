@@ -2,8 +2,9 @@
 
 .import "../lib/Requests.js" as Requests
 
+// Needs the user's own free API key (none is bundled) and a city.
 function weatherIsSetup(config) {
-	return !!config.openWeatherMapCityId
+	return !!config.openWeatherMapAppId && !!config.openWeatherMapCityId
 }
 
 function openOpenWeatherMapCityUrl(cityId) {

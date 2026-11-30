@@ -411,7 +411,8 @@
 	<group name="Weather">
 		<!-- OpenWeatherMap -->
 		<entry name="openWeatherMapAppId" type="string">
-			<default>99e575d9aa8a8407bcee7693d5912c6a</default>
+			<!-- Each user's own free key (openweathermap.org/api_keys); none is bundled. -->
+			<default></default>
 		</entry>
 		<entry name="openWeatherMapCityId" type="uint">
 			<default>0</default>
@@ -430,7 +431,7 @@
 		</entry>
 		<!-- Deprecated in: v71 -->
 		<entry name="weather_app_id" type="string">
-			<default>99e575d9aa8a8407bcee7693d5912c6a</default>
+			<default></default>
 		</entry>
 		<entry name="weather_city_id" type="uint">
 			<default>0</default>
