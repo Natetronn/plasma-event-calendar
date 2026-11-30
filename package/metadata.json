@@ -46,7 +46,7 @@
 		"Name[sl]": "Koledar z dnevnim redom",
 		"Name[tr]": "Etkinlik Takvimi",
 		"Name[uk]": "Календар подій",
-		"Version": "76.1",
+		"Version": "1.0.0",
 		"Website": "https://github.com/Natetronn/plasma-event-calendar"
 	},
 	"X-Plasma-API-Minimum-Version": "6.0",
