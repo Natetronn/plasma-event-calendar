@@ -37,7 +37,7 @@ ConfigPage {
 	}
 
 	QQC2.Label {
-		Layout.maximumWidth: page.width
+		Layout.fillWidth: true
 		wrapMode: Text.Wrap
 		text: i18n("Show/Hide widgets above the calendar. Toggle Agenda/Calendar on their respective tabs.")
 	}
@@ -81,13 +81,13 @@ ConfigPage {
 		}
 
 		QQC2.Label {
-			Layout.maximumWidth: page.width
+			Layout.fillWidth: true
 			wrapMode: Text.Wrap
 			text: i18n("The default font for the Breeze theme is Noto Sans which is hard to read with small text. Try using the Sans Serif font if you find the text too small when adding a second line.")
 		}
 
 		QQC2.Label {
-			Layout.maximumWidth: page.width
+			Layout.fillWidth: true
 			wrapMode: Text.Wrap
 			text: i18n("You can also use %1 or %2 to style a section. Note the single quotes around the tags are used to bypass the time format.", "<b>\'&lt;b&gt;\'ddd\'&lt;\/b&gt;\'</b>", "<b>\'&lt;font color=\"#77aaadd\"&gt;\'ddd\'&lt;\/font&gt;\'</b>")
 		}

@@ -1,24 +1,21 @@
 import QtQuick
-import QtQuick.Controls as QQC2
 import QtQuick.Layouts
+import org.kde.kirigami as Kirigami
 
-QQC2.GroupBox {
+// A group of related settings. No frame (Plasma 6 settings don't box their sections); the
+// spacing between groups and the HeaderText above them do the grouping. An optional title
+// shows as a small heading.
+ColumnLayout {
 	id: configSection
 	Layout.fillWidth: true
-	default property alias _contentChildren: content.data
+	spacing: Kirigami.Units.smallSpacing
 
-	ColumnLayout {
-		id: content
-		anchors.left: parent.left
-		anchors.right: parent.right
+	property string title: ""
 
-		// Workaround for crash when using default on a Layout.
-		// https://bugreports.qt.io/browse/QTBUG-52490
-		// Still affecting Qt 5.7.0
-		Component.onDestruction: {
-			while (children.length > 0) {
-				children[children.length - 1].parent = configSection
-			}
-		}
+	Kirigami.Heading {
+		visible: configSection.title !== ""
+		text: configSection.title
+		level: 4
+		Layout.fillWidth: true
 	}
 }
