@@ -24,7 +24,7 @@ Item {
 		target: eventModel
 		function onEventCreated(calendarId, data) {
 			notificationManager.notify({
-				appName: i18n("Event Calendar"),
+				appName: i18n("Plasma Event Calendar"),
 				appIcon: "resource-calendar-insert",
 				// expireTimeout: 10000,
 				summary: data.summary,
@@ -37,7 +37,7 @@ Item {
 		function onEventDeleted(calendarId, eventId, data) {
 			logger.debugJSON('AgendaView.onEventDeleted', data)
 			notificationManager.notify({
-				appName: i18n("Event Calendar"),
+				appName: i18n("Plasma Event Calendar"),
 				appIcon: "user-trash-symbolic",
 				// expireTimeout: 10000,
 				summary: data.summary,

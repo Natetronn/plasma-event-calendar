@@ -39,12 +39,12 @@ import time
 import urllib.parse
 import webbrowser
 
-SUCCESS_HTML = b"""<!DOCTYPE html><html><head><meta charset="utf-8"><title>Event Calendar</title></head>
+SUCCESS_HTML = b"""<!DOCTYPE html><html><head><meta charset="utf-8"><title>Plasma Event Calendar</title></head>
 <body style="font-family:sans-serif;text-align:center;margin-top:15%">
 <h2>Login successful</h2><p>You can close this tab and return to the widget.</p>
 </body></html>"""
 
-ERROR_HTML = """<!DOCTYPE html><html><head><meta charset="utf-8"><title>Event Calendar</title></head>
+ERROR_HTML = """<!DOCTYPE html><html><head><meta charset="utf-8"><title>Plasma Event Calendar</title></head>
 <body style="font-family:sans-serif;text-align:center;margin-top:15%">
 <h2>Login failed</h2><p>{}</p><p>You can close this tab and return to the widget.</p>
 </body></html>"""

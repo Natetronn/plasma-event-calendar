@@ -1,6 +1,6 @@
-<p align="center"><img src="assets/logo.svg" width="128" alt="Event Calendar logo"></p>
+<p align="center"><img src="assets/logo.svg" width="128" alt="Plasma Event Calendar logo"></p>
 
-# Event Calendar
+# Plasma Event Calendar
 
 A KDE Plasma 6 widget: a clock with a popup calendar, agenda and weather forecast that syncs with
 Google Calendar and Google Tasks.
@@ -42,7 +42,7 @@ cd plasma-event-calendar
 
 `install.sh` installs the widget for your user (or upgrades it if it is already installed) with
 `kpackagetool6`, and `--restart` restarts Plasma so the new version loads. Then add
-**Event Calendar** from **Add Widgets…**, or right-click your current clock → **Show
+**Plasma Event Calendar** from **Add Widgets…**, or right-click your current clock → **Show
 Alternatives…**.
 
 To update later:
@@ -62,7 +62,7 @@ kpackagetool6 -t Plasma/Applet -r io.github.natetronn.eventcalendar
 
 ## Configure
 
-1. Right-click the clock → **Configure Event Calendar…** → **Google Calendar**.
+1. Right-click the clock → **Configure Plasma Event Calendar…** → **Google Calendar**.
 2. Google requires each user to have their own (free) login client. Follow the numbered steps
    shown there to create one, then click **Login with Google**, which opens your browser.
 3. Choose which calendars and task lists to show, then click **Apply**.

@@ -67,7 +67,7 @@ PopupBase {
 
 			PlasmaComponents3.ToolButton {
 				icon.name: "configure"
-				text: i18n("Configure Event Calendar…")
+				text: plasmoid.internalAction("configure").text // "Configure Plasma Event Calendar…"
 				display: PlasmaComponents3.AbstractButton.IconOnly
 				onClicked: plasmoid.internalAction("configure").trigger()
 				PlasmaComponents3.ToolTip.text: text
