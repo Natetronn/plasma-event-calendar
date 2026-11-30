@@ -238,6 +238,7 @@ function getSampleEventData() {
 		var end = day(startDay + days)
 		var event = createEvent(summary, { date: dateString(start), dateTime: start }, { date: dateString(end), dateTime: end })
 		event.backgroundColor = color
+		event.htmlLink = '' // made up: there's no Google page to open
 		data.items.push(event)
 		return event
 	}
@@ -246,6 +247,7 @@ function getSampleEventData() {
 		var end = new Date(start.getTime() + minutes * 60 * 1000)
 		var event = createEvent(summary, { dateTime: start }, { dateTime: end })
 		event.backgroundColor = color
+		event.htmlLink = '' 
 		data.items.push(event)
 		return event
 	}

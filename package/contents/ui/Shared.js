@@ -127,3 +127,9 @@ function findNextEvent(items, now, days) {
 	}
 	return best
 }
+
+// For putting calendar text (event titles come from other people's invitations too) into
+// rich-text labels and tooltips.
+function escapeHtml(text) {
+	return ('' + text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+}

@@ -397,7 +397,9 @@ LinkRect {
 			upcomingEvents.sendEventStartingNotification(model)
 		} else {
 			// agenda_event_clicked == "browser_viewevent"
-			Qt.openUrlExternally(model.htmlLink)
+			if (model.htmlLink) {
+				Qt.openUrlExternally(model.htmlLink)
+			}
 		}
 	}
 

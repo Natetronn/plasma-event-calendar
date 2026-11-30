@@ -4,6 +4,9 @@ import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
 import org.kde.plasma.components as PlasmaComponents3
 
+import org.kde.plasma.core as PlasmaCore
+
+import "LocaleFuncs.js" as LocaleFuncs
 import "Shared.js" as Shared
 
 // The redesigned layouts' month calendar, drawn to the design boards' sizes rather than scaling
@@ -28,8 +31,9 @@ ColumnLayout {
 	signal dateClicked(date clickedDate)
 	signal dayDoubleClicked(var dayData)
 
-	// date string -> [colours] of that day's events
+	// date string -> [colours] of that day's events (up to 3), and -> [events] for the tooltip
 	property var eventColorsByDay: ({})
+	property var eventsByDay: ({})
 
 	readonly property int firstDayOfWeek: Qt.locale().firstDayOfWeek % 7 // Qt: 0..6, Sunday = 0 or 7
 	readonly property int cellHeight: plasmaStyle ? Math.round(Kirigami.Units.gridUnit * 2.6) : Math.round(Kirigami.Units.gridUnit * 2.1)
@@ -43,6 +47,7 @@ ColumnLayout {
 	// Mark which days have events, and in which calendar colours (up to 3 distinct).
 	function parseGCalEvents(data) {
 		var map = {}
+		var events = {}
 		var items = (data && data.items) || []
 		for (var i = 0; i < items.length; i++) {
 			var e = items[i]
@@ -65,9 +70,13 @@ ColumnLayout {
 					list.push(color)
 				}
 				map[key] = list
+				var dayEvents = events[key] || []
+				dayEvents.push(e)
+				events[key] = dayEvents
 			}
 		}
 		eventColorsByDay = map
+		eventsByDay = events
 	}
 
 	// The cells for the displayed month: whole weeks, starting on the locale's first day.
@@ -82,6 +91,19 @@ ColumnLayout {
 			out.push(new Date(start.getFullYear(), start.getMonth(), start.getDate() + i))
 		}
 		return out
+	}
+
+	// The hover tooltip's list: a coloured square, the title and the time, one event per line.
+	function tooltipBody(day) {
+		var list = eventsByDay[dayKey(day)] || []
+		var lines = []
+		for (var i = 0; i < list.length; i++) {
+			var e = list[i]
+			var title = Shared.escapeHtml(e.summary || i18n("(No title)"))
+			var when = LocaleFuncs.formatEventDuration(e, { relativeDate: day, clock24h: appletConfig.clock24h })
+			lines.push('<font color="' + (e.backgroundColor || Kirigami.Theme.highlightColor) + '">■</font> <b>' + title + '</b>  ' + Shared.escapeHtml(when))
+		}
+		return lines.join('<br>')
 	}
 
 	function showMonth(delta) {
@@ -185,6 +207,15 @@ ColumnLayout {
 					monthNumber: day.getMonth() + 1,
 					dayNumber: day.getDate(),
 				})
+
+				// Hovering a day with events lists them (built only while hovered).
+				PlasmaCore.ToolTipArea {
+					id: dayTooltip
+					anchors.fill: parent
+					active: cell.colors.length > 0
+					mainText: dayTooltip.containsMouse ? Qt.formatDate(cell.day, Qt.locale().dateFormat(Locale.LongFormat)) : ""
+					subText: dayTooltip.containsMouse ? grid.tooltipBody(cell.day) : ""
+				}
 
 				// B: rounded cell, tinted + outlined for today, outlined for the selected day.
 				Rectangle {
