@@ -198,10 +198,9 @@ CalendarManager {
 
 		eventData.isCompleted = taskData.status == "completed"
 
-		if (taskData.completed) {
-			var completedAt = new Date(taskData.completed)
-			var startDateTime = new Date(completedAt.getFullYear(), completedAt.getMonth(), completedAt.getDate())
-		} else if (taskData.due) {
+		// Work out the due date whenever there is one, completed or not: the agenda shows a
+		// completed task's due date too, and used to crash formatting an undefined dueDateTime.
+		if (taskData.due) {
 			// Note: In the Google Tasks API docs:
 			// The due date only records date information; the time portion of the timestamp is discarded when setting the due date.
 			// It isn't possible to read or write the time that a task is due via the API.
@@ -218,6 +217,12 @@ CalendarManager {
 			} else {
 				eventData.dueEndTime = eventData.dueDateTime
 			}
+		}
+
+		if (taskData.completed) {
+			var completedAt = new Date(taskData.completed)
+			var startDateTime = new Date(completedAt.getFullYear(), completedAt.getMonth(), completedAt.getDate())
+		} else if (taskData.due) {
 			var startDateTime = new Date(eventData.dueDateTime)
 		} else {
 			var today = new Date()
@@ -248,7 +253,7 @@ CalendarManager {
 			accessToken: session.accessToken,
 		}, function(err, data, xhr) {
 			if (err) {
-				logger.logJSON('onErrorFetchingTasks: ', err)
+				logger.debugJSON('onErrorFetchingTasks: ', err)
 				var errObj = {
 					err: err,
 					data: data,
@@ -472,7 +477,7 @@ CalendarManager {
 	}
 
 	function setEventProperties(calendarId, eventId, args) {
-		logger.logJSON(calendarManagerId, 'setEventProperties', calendarId, eventId, args)
+		logger.debugJSON(calendarManagerId, 'setEventProperties', calendarId, eventId, args)
 		if (session.accessToken) {
 			var event = getEvent(calendarId, eventId)
 			if (!event) {

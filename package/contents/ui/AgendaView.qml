@@ -35,7 +35,7 @@ Item {
 			})
 		}
 		function onEventDeleted(calendarId, eventId, data) {
-			logger.logJSON('AgendaView.onEventDeleted', data)
+			logger.debugJSON('AgendaView.onEventDeleted', data)
 			notificationManager.notify({
 				appName: i18n("Event Calendar"),
 				appIcon: "user-trash-symbolic",

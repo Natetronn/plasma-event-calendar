@@ -44,7 +44,9 @@
   PKCE, ignores any request that isn't Google's redirect, escapes its error page, and writes
   its result owner-only to the per-user runtime folder instead of the shared /tmp.
 * Never write Google access/refresh tokens to the log (even in debug mode), and only log
-  created events/tasks and task lists in debug mode.
+  event and task contents (created, edited, deleted, clicked) in debug mode.
+* Fix ticking off a Google task with a due date throwing a formatDateTime() error: completed
+  tasks never got their due date parsed.
 * Pass event titles to the notification helper after `--`, and quote the iCal command's
   arguments, so calendar data can never be read as options or shell syntax.
 * New logo (in the style of plasma-audio-device-switcher's), used as the widget's icon in

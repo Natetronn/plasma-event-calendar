@@ -48,7 +48,7 @@ Loader {
 				var changedDateTime = hasChanged(event[propKey]['dateTime'], newValue['dateTime'])
 				var changedTimeZone = hasChanged(event[propKey]['timeZone'], newValue['timeZone'])
 				var changed = changedDate || changedDateTime || changedTimeZone
-				// logger.logJSON('populateIfDateChanged', propKey, changed, event[propKey], newValue)
+				// logger.debugJSON('populateIfDateChanged', propKey, changed, event[propKey], newValue)
 				// logger.log('\t', changedDate, changedDateTime, changedTimeZone)
 				if (changed) {
 					args[propKey] = newValue
@@ -84,8 +84,8 @@ Loader {
 			//---- Testing
 			// Connections {
 			// 	target: durationSelector
-			// 	onStartDateTimeChanged: logger.logJSON('onStartDateTimeChanged', editEventItem.getChanges())
-			// 	onEndDateTimeChanged: logger.logJSON('onEndDateTimeChanged', editEventItem.getChanges())
+			// 	onStartDateTimeChanged: logger.debugJSON('onStartDateTimeChanged', editEventItem.getChanges())
+			// 	onEndDateTimeChanged: logger.debugJSON('onEndDateTimeChanged', editEventItem.getChanges())
 			// }
 
 			//----

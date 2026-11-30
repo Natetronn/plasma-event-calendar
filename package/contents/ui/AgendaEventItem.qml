@@ -232,9 +232,9 @@ LinkRect {
 		// logger.log('agendaItem.event.leftClicked', model.startDateTime, mouse)
 		if (false) {
 			var event = events.get(eventItemIndex)
-			logger.logJSON("event", event)
+			logger.debugJSON("event", event)
 			var calendar = eventModel.getCalendar(event.calendarId)
-			logger.logJSON("calendar", calendar)
+			logger.debugJSON("calendar", calendar)
 			upcomingEvents.sendEventStartingNotification(model)
 		} else {
 			// agenda_event_clicked == "browser_viewevent"

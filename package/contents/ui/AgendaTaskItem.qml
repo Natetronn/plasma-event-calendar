@@ -167,9 +167,9 @@ LinkRect {
 	
 	onLeftClicked: {
 		var task = tasks.get(taskItemIndex)
-		logger.logJSON("task", task)
+		logger.debugJSON("task", task)
 		// var tasklist = eventModel.getTasklist(task.tasklistId)
-		// logger.logJSON("tasklist", tasklist)
+		// logger.debugJSON("tasklist", tasklist)
 
 		// eventModel.toggleCompleted(event.tasklistId, task.id)
 	}
