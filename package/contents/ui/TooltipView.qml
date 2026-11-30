@@ -10,8 +10,10 @@ Item {
 
 	property int preferredTextWidth: Kirigami.Units.gridUnit * 20
 
-	width: childrenRect.width + Kirigami.Units.gridUnit
-	height: childrenRect.height + Kirigami.Units.gridUnit
+	// Size from the layout's implicit size, not childrenRect: childrenRect is still empty
+	// when Plasma 6 first measures the tooltip, which showed it as a tiny empty box.
+	implicitWidth: columnLayout.implicitWidth + Kirigami.Units.gridUnit
+	implicitHeight: columnLayout.implicitHeight + Kirigami.Units.gridUnit
 
 	LayoutMirroring.enabled: Qt.application.layoutDirection === Qt.RightToLeft
 	LayoutMirroring.childrenInherit: true
