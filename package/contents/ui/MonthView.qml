@@ -407,7 +407,7 @@ PinchArea {
 			onHeaderClicked: {
 				stack.push(yearOverview)
 			}
-			onActivated: {
+			onActivated: function(index, date, item) {
 				var rowNumber = Math.floor(index / columns)
 				week = 1 + calendarBackend.weeksModel[rowNumber]
 				root.date = date
@@ -415,7 +415,7 @@ PinchArea {
 				root.setSelectedDate(dt)
 				root.dateClicked(dt)
 			}
-			onDoubleClicked: {
+			onDoubleClicked: function(index, date, item) {
 				root.dayDoubleClicked(date)
 			}
 		}

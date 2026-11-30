@@ -36,7 +36,7 @@ Rectangle {
 			acceptedButtons: Qt.LeftButton | Qt.RightButton
 			cursorShape: linkRect.enabled && containsMouse ? Qt.PointingHandCursor : Qt.ArrowCursor
 			enabled: linkRect.enabled
-			onClicked: {
+			onClicked: function(mouse) {
 				mouse.accepted = false
 				linkRect.clicked(mouse)
 				if (!mouse.accepted) {

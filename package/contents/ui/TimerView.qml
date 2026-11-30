@@ -94,7 +94,7 @@ Item {
 					anchors.fill: parent
 					acceptedButtons: Qt.MiddleButton
 
-					onWheel: {
+					onWheel: function(wheel) {
 						var delta = wheel.angleDelta.y || wheel.angleDelta.x
 						if (delta > 0) {
 							timerModel.increaseDuration()

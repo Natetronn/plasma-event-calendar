@@ -350,7 +350,7 @@ MouseArea {
 				}
 			}
 
-			onDayDoubleClicked: {
+			onDayDoubleClicked: function(dayData) {
 				var date = new Date(dayData.yearNumber, dayData.monthNumber-1, dayData.dayNumber)
 				// logger.debug('Popup.monthView.onDoubleClicked', date)
 				var doubleClickOption = plasmoid.configuration.monthDayDoubleClick
