@@ -8,7 +8,9 @@
 # kpac's KDE Frameworks translation compendium
 /.compendium/
 
-# QML cache
+# Python/QML caches
+__pycache__/
+*.pyc
 *.qmlc
 *.jsc
 

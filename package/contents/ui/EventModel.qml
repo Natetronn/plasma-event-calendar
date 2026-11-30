@@ -19,7 +19,6 @@ CalendarManager {
 		bindSignals(plasmaCalendarManager)
 		// bindSignals(icalManager)
 		// bindSignals(debugCalendarManager)
-		// bindSignals(debugGoogleCalendarManager)
 	}
 
 	//---
@@ -80,7 +79,6 @@ CalendarManager {
 	}
 
 	DebugCalendarManager { id: debugCalendarManager }
-	// DebugGoogleCalendarManager { id: debugGoogleCalendarManager }
 
 	GoogleApiSession {
 		id: googleApiSession
