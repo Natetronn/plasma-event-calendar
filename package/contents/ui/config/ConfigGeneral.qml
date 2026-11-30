@@ -8,7 +8,6 @@ import "../lib"
 
 ConfigPage {
 	id: page
-	showAppletVersion: true
 
 	readonly property string localeTimeFormat: Qt.locale().timeFormat(Locale.ShortFormat)
 	readonly property string localeDateFormat: Qt.locale().dateFormat(Locale.ShortFormat)
@@ -31,41 +30,6 @@ ConfigPage {
 
 
 	//---
-
-	HeaderText {
-		text: i18n("Widgets")
-	}
-
-	QQC2.Label {
-		Layout.fillWidth: true
-		wrapMode: Text.Wrap
-		text: i18n("Show/Hide widgets above the calendar. Toggle Agenda/Calendar on their respective tabs.")
-	}
-
-	ConfigSection {
-		ConfigCheckBox {
-			configKey: 'widgetShowMeteogram'
-			text: i18n("Meteogram")
-		}
-	}
-
-	ConfigSection {
-		ConfigCheckBox {
-			id: widgetShowTimer
-			configKey: 'widgetShowTimer'
-			text: i18n("Timer")
-		}
-		RowLayout {
-			Text { width: indentWidth } // indent
-			ConfigSound {
-				label: i18n("SFX:")
-				sfxEnabledKey: 'timerSfxEnabled'
-				sfxPathKey: 'timerSfxFilepath'
-				sfxPathDefaultValue: '/usr/share/sounds/freedesktop/stereo/complete.oga'
-				enabled: widgetShowTimer.checked
-			}
-		}
-	}
 
 	HeaderText {
 		text: i18n("Clock")
@@ -328,13 +292,7 @@ ConfigPage {
 	HeaderText {
 		text: i18n("Misc")
 	}
-	ConfigSection {
-		ConfigCheckBox {
-			configKey: 'showBackground'
-			Layout.fillWidth: true
-			text: i18n("Desktop Widget: Show background")
-		}
-	}
+
 
 	HeaderText {
 		text: i18n("Debugging")

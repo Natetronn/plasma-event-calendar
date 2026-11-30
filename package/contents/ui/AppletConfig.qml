@@ -34,7 +34,6 @@ Item {
 	property int agendaDaySpacing: plasmoid.configuration.agendaDaySpacing * Screen.devicePixelRatio
 	property int agendaEventSpacing: plasmoid.configuration.agendaEventSpacing * Screen.devicePixelRatio
 	property int agendaWeatherColumnWidth: 60 * Screen.devicePixelRatio
-	property int agendaWeatherIconSize: plasmoid.configuration.agendaWeatherIconHeight * Screen.devicePixelRatio
 	property int agendaDateColumnWidth: 50 * Screen.devicePixelRatio + agendaColumnSpacing * 2
 	property int eventIndicatorWidth: (modernAgenda ? 4 : 2) * Screen.devicePixelRatio
 	// The redesigned layouts' agenda: day headings above each day, a time column before each event.

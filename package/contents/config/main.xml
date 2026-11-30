@@ -27,12 +27,6 @@
 		<entry name="widgetShowTimer" type="bool">
 			<default>true</default>
 		</entry>
-		<entry name="widgetShowAgenda" type="bool">
-			<default>true</default>
-		</entry>
-		<entry name="widgetShowCalendar" type="bool">
-			<default>true</default>
-		</entry>
 		<entry name="timerSfxEnabled" type="bool">
 			<default>true</default>
 		</entry>
@@ -81,18 +75,6 @@
 		</entry>
 		<entry name="showBackground" type="bool">
 			<default>true</default>
-		</entry>
-		<entry name="topRowHeight" type="uint">
-			<default>100</default>
-		</entry>
-		<entry name="bottomRowHeight" type="uint">
-			<default>400</default>
-		</entry>
-		<entry name="leftColumnWidth" type="uint">
-			<default>400</default>
-		</entry>
-		<entry name="rightColumnWidth" type="uint">
-			<default>400</default>
 		</entry>
 		<!-- Deprecated in: v72 -->
 		<entry name="v72Migration" type="bool">
@@ -214,9 +196,6 @@
 		<entry name="monthHighlightCurrentDayWeek" type="bool">
 			<default>true</default>
 		</entry>
-		<entry name="monthHeightSingleColumn" type="uint">
-			<default>300</default>
-		</entry>
 		<!-- Deprecated in: v71 -->
 		<entry name="month_show_border" type="bool">
 			<default>false</default>
@@ -236,21 +215,6 @@
 	</group>
 
 	<group name="Agenda">
-		<entry name="twoColumns" type="bool">
-			<default>true</default>
-		</entry>
-		<entry name="agendaWeatherOnRight" type="bool">
-			<default>false</default>
-		</entry>
-		<entry name="agendaWeatherShowIcon" type="bool">
-			<default>true</default>
-		</entry>
-		<entry name="agendaWeatherIconHeight" type="uint">
-			<default>24</default>
-		</entry>
-		<entry name="agendaWeatherShowText" type="bool">
-			<default>false</default>
-		</entry>
 		<entry name="agendaBreakupMultiDayEvents" type="bool">
 			<default>false</default>
 		</entry>

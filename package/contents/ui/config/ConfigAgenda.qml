@@ -9,127 +9,45 @@ import "../lib"
 ConfigPage {
 	id: page
 
-	property int indentWidth: 24 * Kirigami.Units.devicePixelRatio
-
-	ConfigCheckBox {
-		configKey: 'widgetShowAgenda'
-		text: i18n("Show agenda")
+	HeaderText {
+		text: i18n("Text")
 	}
 
 	ConfigSection {
 		ConfigSpinBox {
 			configKey: 'agendaFontSize'
-			before: i18n("Font Size:")
+			before: i18n("Font size:")
 			suffix: i18n("px")
-			after: i18n(" (0px = <b>System Settings > Fonts > General</b>)")
+			after: i18n("(0px = System Settings → Fonts → General)")
 		}
 	}
 
+	HeaderText {
+		text: i18n("Events")
+	}
+
 	ConfigSection {
-		RowLayout {
-			ConfigCheckBox {
-				configKey: 'agendaWeatherShowIcon'
-				checked: true
-				text: i18n("Weather Icon")
-			}
-			ConfigSlider {
-				configKey: 'agendaWeatherIconHeight'
-				minimumValue: 12
-				maximumValue: 48
-				stepSize: 1
-				after: '' + value + i18n("px")
-				Layout.fillWidth: false
-			}
-		}
-
-		RowLayout {
-			Text { width: indentWidth } // Indent
-			ConfigCheckBox {
-				configKey: 'showOutlines'
-				text: i18n("Icon Outline")
-			}
-		}
-
 		ConfigCheckBox {
-			configKey: 'agendaWeatherShowText'
-			text: i18n("Weather Text")
-		}
-
-		ConfigRadioButtonGroup {
-			configKey: 'agendaWeatherOnRight'
-			label: i18n("Position:")
-			model: [
-				{ value: false, text: i18n("Left") },
-				{ value: true, text: i18n("Right") },
-			]
-		}
-
-		ConfigRadioButtonGroup {
-			id: clickWeatherGroup
-			label: i18n("Click Weather:")
-			QQC2.RadioButton {
-				text: i18n("Open City Forecast In Browser")
-				QQC2.ButtonGroup.group: clickWeatherGroup.exclusiveGroup
-				checked: true
-			}
-		}
-	}
-
-	ConfigSection {
-		ConfigRadioButtonGroup {
-			id: clickDateGroup
-			label: i18n("Click Date:")
-			QQC2.RadioButton {
-				text: i18n("Open New Event In Browser")
-				QQC2.ButtonGroup.group: clickDateGroup.exclusiveGroup
-				enabled: false
-			}
-			QQC2.RadioButton {
-				text: i18n("Open New Event Form")
-				QQC2.ButtonGroup.group: clickDateGroup.exclusiveGroup
-				checked: true
-			}
-		}
-	}
-
-	ConfigSection {
-		RowLayout {
-			ConfigCheckBox {
-				configKey: 'agendaShowEventDescription'
-				text: i18n("Event description")
-			}
-			// ConfigSpinBox {
-			// 	configKey: 'agendaMaxDescriptionLines'
-			// 	after: i18n("lines")
-			// }
+			configKey: 'agendaShowEventDescription'
+			text: i18n("Show event descriptions")
 		}
 		ConfigCheckBox {
 			configKey: 'agendaCondensedAllDayEvent'
-			text: i18n("Hide 'All Day' text")
+			text: i18n("Hide the details line under all-day events")
 		}
 		ConfigCheckBox {
 			configKey: 'agendaShowEventHangoutLink'
-			text: i18n("Video call link (Google Meet)")
-		}
-		ConfigRadioButtonGroup {
-			id: clickEventGroup
-			label: i18n("Click Event:")
-			QQC2.RadioButton {
-				text: i18n("Open Event In Browser")
-				QQC2.ButtonGroup.group: clickEventGroup.exclusiveGroup
-				checked: true
-			}
+			text: i18n("Show video call links (Google Meet)")
 		}
 	}
-
 
 	ConfigSection {
 		ConfigRadioButtonGroup {
 			configKey: 'agendaBreakupMultiDayEvents'
-			label: i18n("Show multi-day events:")
+			label: i18n("Multi-day events:")
 			model: [
-				{ value: true, text: i18n("On all days") },
-				{ value: false, text: i18n("Only on the first and current day") },
+				{ value: true, text: i18n("Show on every day") },
+				{ value: false, text: i18n("Show on the first day and today") },
 			]
 		}
 	}
@@ -137,52 +55,33 @@ ConfigPage {
 	ConfigSection {
 		ConfigCheckBox {
 			configKey: 'agendaNewEventRememberCalendar'
-			text: i18n("Remember selected calendar in New Event Form")
+			text: i18n("New event form remembers the last calendar used")
 		}
 	}
 
-	ConfigSection {
-		title: i18n("Current Month")
-
-		QQC2.CheckBox {
-			enabled: false
-			checked: true
-			text: i18n("Always show next 14 days")
-		}
-		QQC2.CheckBox {
-			enabled: false
-			checked: false
-			text: i18n("Hide completed events")
-		}
-		QQC2.CheckBox {
-			enabled: false
-			checked: true
-			text: i18n("Show all events of the current day (including completed events)")
-		}
-	}
-
-	AppletConfig { id: config }
-	ColorGrid {
-		title: i18n("Colors")
-
-		ConfigColor {
-			configKey: 'agendaInProgressColor'
-			label: i18n("In Progress")
-			defaultColor: config.agendaInProgressColorDefault
-		}
+	HeaderText {
+		text: i18n("Spacing and Colors")
 	}
 
 	ConfigSection {
 		ConfigSpinBox {
 			configKey: 'agendaDaySpacing'
-			before: i18n("Day Spacing:")
+			before: i18n("Between days:")
 			suffix: i18n("px")
 		}
 		ConfigSpinBox {
 			configKey: 'agendaEventSpacing'
-			before: i18n("Event Spacing:")
+			before: i18n("Between events:")
 			suffix: i18n("px")
 		}
 	}
 
+	AppletConfig { id: config }
+	ColorGrid {
+		ConfigColor {
+			configKey: 'agendaInProgressColor'
+			label: i18n("Event in progress")
+			defaultColor: config.agendaInProgressColorDefault
+		}
+	}
 }

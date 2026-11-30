@@ -29,8 +29,6 @@ QtObject {
 		if (!plasmoid.configuration.v71Migration) {
 			copy('widget_show_meteogram', 'widgetShowMeteogram')
 			copy('widget_show_timer', 'widgetShowTimer')
-			copy('widget_show_agenda', 'widgetShowAgenda')
-			copy('widget_show_calendar', 'widgetShowCalendar')
 			copy('timer_sfx_enabled', 'timerSfxEnabled')
 			copy('timer_sfx_filepath', 'timerSfxFilepath')
 			copy('timer_repeats', 'timerRepeats')
@@ -54,9 +52,6 @@ QtObject {
 
 			copy('agenda_newevent_remember_calendar', 'agendaNewEventRememberCalendar')
 			copy('agenda_newevent_last_calendar_id', 'agendaNewEventLastCalendarId')
-			copy('agenda_weather_show_icon', 'agendaWeatherShowIcon')
-			copy('agenda_weather_icon_height', 'agendaWeatherIconHeight')
-			copy('agenda_weather_show_text', 'agendaWeatherShowText')
 			copy('agenda_breakup_multiday_events', 'agendaBreakupMultiDayEvents')
 			copy('agenda_inProgressColor', 'agendaInProgressColor')
 			copy('agenda_fontSize', 'agendaFontSize')

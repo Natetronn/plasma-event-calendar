@@ -14,7 +14,7 @@ ConfigModel {
 
 	ConfigCategory {
 		name: i18n("General")
-		icon: "clock"
+		icon: "preferences-system-time"
 		source: "config/ConfigGeneral.qml"
 	}
 	// ConfigCategory {
@@ -24,27 +24,27 @@ ConfigModel {
 	// }
 	ConfigCategory {
 		name: i18n("Layout")
-		icon: "grid-rectangular"
+		icon: "preferences-desktop-plasma"
 		source: "config/ConfigLayout.qml"
 	}
 	ConfigCategory {
 		name: i18n("Timezones")
-		icon: "preferences-system-time"
+		icon: "preferences-desktop-locale"
 		source: "config/ConfigTimezones.qml"
 	}
 	ConfigCategory {
 		name: i18n("Calendar")
-		icon: "view-calendar"
+		icon: "office-calendar"
 		source: "config/ConfigCalendar.qml"
 	}
 	ConfigCategory {
 		name: i18n("Agenda")
-		icon: "view-calendar-agenda"
+		icon: "preferences-desktop-menu-edit"
 		source: "config/ConfigAgenda.qml"
 	}
 	ConfigCategory {
 		name: i18n("Events")
-		icon: "view-calendar-week"
+		icon: "preferences-desktop-notification-bell"
 		source: "config/ConfigEvents.qml"
 	}
 	ConfigCategory {
@@ -54,7 +54,7 @@ ConfigModel {
 	}
 	ConfigCategory {
 		name: i18n("Weather")
-		icon: "weather-clear"
+		icon: "weather-few-clouds"
 		source: "config/ConfigWeather.qml"
 	}
 	ConfigCategory {

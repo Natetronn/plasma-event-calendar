@@ -112,4 +112,11 @@ ConfigPage {
 			]
 		}
 	}
+
+	ConfigSection {
+		ConfigCheckBox {
+			configKey: 'showOutlines'
+			text: i18n("Outline weather icons (easier to see on busy wallpapers)")
+		}
+	}
 }

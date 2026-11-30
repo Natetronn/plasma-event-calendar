@@ -7,10 +7,6 @@ import "../lib"
 ConfigPage {
 	id: page
 
-	ConfigCheckBox {
-		configKey: 'widgetShowCalendar'
-		text: i18n("Show calendar")
-	}
 
 	ConfigSection {
 		ConfigRadioButtonGroup {

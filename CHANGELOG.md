@@ -37,6 +37,9 @@ last release was v76 (below). By Nathan Doyle (@Natetronn).
 
 ### Since the port
 
+* Settings: Plasma 6's standard page style (titles, no boxed sections), matching colour icons
+  in the sidebar, a Layout page that picks the popup layout (replacing the old pixel sizes
+  and diagrams), and an Agenda page without the options that no longer did anything.
 * Remove the original four-panel popup and its meteogram (and the meteogram's settings): the
   Standard and Compact layouts replace it, with a 5-day forecast and today's weather instead.
 * New default popup layout, **Standard**: the month and a 5-day forecast on the left, the
