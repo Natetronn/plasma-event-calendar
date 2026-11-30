@@ -11,6 +11,11 @@ Item {
 
 	readonly property int scrollbarWidth: width - agendaScrollView.contentWidth
 
+	// Which design board's look to use: "plasma" (B), "today" (A) or "compact" (C).
+	property string agendaStyle: "plasma"
+	// The next upcoming event (by id), which the "today" style marks with an "in 25 min" pill.
+	property string nextEventId: ""
+
 	property color inProgressColor: appletConfig.agendaInProgressColor
 	property int inProgressFontWeight: Font.Bold
 

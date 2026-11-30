@@ -106,3 +106,24 @@ function removeMissingKeys(objA, objB) {
 		}
 	}
 }
+
+// The next timed event (not all-day) that hasn't ended, within `days` days of now, or null.
+// Used for the "Up next" card and the agenda's "in 25 min" pill.
+function findNextEvent(items, now, days) {
+	var limit = new Date(now)
+	limit.setDate(limit.getDate() + (days || 7))
+	var best = null
+	for (var i = 0; i < (items || []).length; i++) {
+		var e = items[i]
+		if (!e.startDateTime || !e.endDateTime || (e.start && e.start.date)) {
+			continue
+		}
+		if (e.endDateTime <= now || e.startDateTime > limit) {
+			continue
+		}
+		if (!best || e.startDateTime < best.startDateTime) {
+			best = e
+		}
+	}
+	return best
+}

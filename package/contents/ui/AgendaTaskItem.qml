@@ -11,7 +11,23 @@ LinkRect {
 	id: agendaTaskItem
 	readonly property int taskItemIndex: index
 	Layout.fillWidth: true
-	implicitHeight: contents.implicitHeight
+	implicitHeight: contents.implicitHeight + rowPadding * 2
+
+	// The design board this row follows: "plasma" (B), "today" (A) or "compact" (C).
+	readonly property string agendaStyle: agendaView.agendaStyle
+	// "due today" / "due Nov 30" for the A and C rows.
+	readonly property string dueText: {
+		if (!model.due || !model.dueDateTime) {
+			return ''
+		}
+		if (Shared.isSameDate(model.dueDateTime, timeModel.currentTime)) {
+			return i18nc("task due date", "due today")
+		}
+		return i18nc("task due date, %1 = date", "due %1", eventTimestamp)
+	}
+	backgroundColor: agendaStyle === 'compact' ? Qt.alpha(Kirigami.Theme.textColor, 0.05) : "transparent"
+	radius: agendaStyle === 'compact' ? Kirigami.Units.cornerRadius * 1.5 : 0
+	readonly property int rowPadding: agendaStyle === 'compact' ? Math.round(Kirigami.Units.smallSpacing * 1.5) : 0
 
 	property bool taskIsOverdue: false
 	function checkIfIsOverdue() {
@@ -56,12 +72,16 @@ LinkRect {
 		id: contents
 		anchors.left: parent.left
 		anchors.right: parent.right
+		anchors.top: parent.top
+		anchors.margins: agendaTaskItem.rowPadding
+		anchors.leftMargin: agendaTaskItem.rowPadding * 2
+		anchors.rightMargin: agendaTaskItem.rowPadding * 2
 		spacing: 4 * Screen.devicePixelRatio
 
 		// Redesigned layouts: the checkbox sits at the right of the time column, so task
 		// titles line up with event titles (the extra item stands in for the colour bar).
 		Item {
-			visible: appletConfig.modernAgenda && !editTaskForm.visible
+			visible: agendaTaskItem.agendaStyle === 'plasma' && !editTaskForm.visible
 			Layout.preferredWidth: appletConfig.agendaTimeColumnWidth - taskCheckBox.implicitWidth
 		}
 
@@ -103,10 +123,19 @@ LinkRect {
 				wrapMode: Text.Wrap
 			}
 
+			// A: "Task · due today" under the title.
+			PlasmaComponents3.Label {
+				visible: agendaTaskItem.agendaStyle === 'today' && !editTaskForm.visible
+				text: agendaTaskItem.dueText ? i18nc("a task, %1 = due date text", "Task · %1", agendaTaskItem.dueText) : i18n("Task")
+				color: taskIsOverdue ? isOverdueColor : Kirigami.Theme.textColor
+				opacity: taskIsOverdue ? 1 : 0.65
+				font: Kirigami.Theme.smallFont
+			}
+
 			RowLayout {
 				id: taskDue
 				readonly property bool showProperty: !!model.due
-				visible: showProperty && !editTaskForm.visible
+				visible: showProperty && !editTaskForm.visible && agendaTaskItem.agendaStyle === 'plasma'
 				spacing: Kirigami.Units.smallSpacing
 
 				Kirigami.Icon {
@@ -165,6 +194,16 @@ LinkRect {
 			}
 
 		} // taskColumn
+
+		// C: the due date at the right.
+		PlasmaComponents3.Label {
+			visible: agendaTaskItem.agendaStyle === 'compact' && !editTaskForm.visible && agendaTaskItem.dueText !== ''
+			Layout.alignment: Qt.AlignVCenter
+			text: agendaTaskItem.dueText
+			color: taskIsOverdue ? isOverdueColor : Kirigami.Theme.textColor
+			opacity: taskIsOverdue ? 1 : 0.65
+			font: Kirigami.Theme.smallFont
+		}
 
 		// PlasmaComponents3.ToolButton {
 		// 	id: openInBrowserButton

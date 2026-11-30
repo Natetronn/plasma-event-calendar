@@ -5,69 +5,102 @@ import org.kde.plasma.components as PlasmaComponents3
 
 import "lib"
 
-// The "Compact" layout: one narrow column with Agenda / Month / Timer tabs. The Agenda tab opens
-// with an "Up next" card (next event and today's weather). Picking a day on the Month tab jumps
-// back to the agenda at that day.
+// Layout C, "Compact", drawn from its design board: one narrow column with a segmented
+// Agenda / Month / Timer switch. The Agenda tab opens with the "Up next" card (next event with a
+// countdown, today's weather and its trend), then compact agenda rows. Picking a day on the Month
+// tab jumps back to the agenda at that day.
 PopupBase {
 	id: popup
 
-	monthView: monthView
+	monthView: monthGrid
 	agendaView: agendaView
 	messageWidget: errorMessageWidget
 	// The "Up next" card shows the current weather, which comes from the hourly forecast.
 	showMeteogram: plasmoid.configuration.widgetShowMeteogram
 
 	readonly property bool showTimer: plasmoid.configuration.widgetShowTimer
+	property int currentTab: 0
 
-	Layout.minimumWidth: Kirigami.Units.gridUnit * 18
-	Layout.preferredWidth: Kirigami.Units.gridUnit * 22
+	Layout.minimumWidth: Kirigami.Units.gridUnit * 19
+	Layout.preferredWidth: Kirigami.Units.gridUnit * 23
 	// Plasma remembers a popup's size across layout changes; cap it so switching from a wider
-	// layout doesn't leave the compact one stretched.
+	// layout doesn't leave this one stretched.
 	Layout.maximumWidth: Kirigami.Units.gridUnit * 30
-	Layout.minimumHeight: Kirigami.Units.gridUnit * 24
+	Layout.minimumHeight: Kirigami.Units.gridUnit * 26
 	Layout.preferredHeight: Kirigami.Units.gridUnit * 34
 
 	// Connected in JS: same-object signal handlers have proven unreliable in this Qt6/KF6 build.
 	Component.onCompleted: popup.uiUpdated.connect(nextEventCard.refresh)
 
 	Connections {
-		target: monthView
+		target: monthGrid
 		function onDateClicked(clickedDate) {
-			tabBar.currentIndex = 0
+			popup.currentTab = 0
 		}
 	}
 
 	ColumnLayout {
 		anchors.fill: parent
-		spacing: 0
+		anchors.margins: Kirigami.Units.largeSpacing * 1.5
+		spacing: Kirigami.Units.largeSpacing * 1.5
 
+		// Segmented switch + Settings + Keep Open
 		RowLayout {
 			Layout.fillWidth: true
-			Layout.margins: Kirigami.Units.smallSpacing
 			spacing: Kirigami.Units.smallSpacing
 
-			PlasmaComponents3.TabBar {
-				id: tabBar
+			Rectangle {
 				Layout.fillWidth: true
+				implicitHeight: segments.implicitHeight + 6
+				radius: Kirigami.Units.cornerRadius * 1.5
+				color: Qt.darker(Kirigami.Theme.backgroundColor, 1.12)
+				border.width: 1
+				border.color: Qt.alpha(Kirigami.Theme.textColor, 0.08)
 
-				PlasmaComponents3.TabButton {
-					text: i18n("Agenda")
-					icon.name: "view-calendar-agenda"
-				}
-				PlasmaComponents3.TabButton {
-					text: i18n("Month")
-					icon.name: "view-calendar-month"
-				}
-				PlasmaComponents3.TabButton {
-					visible: popup.showTimer
-					text: timerModel.running ? timerModel.formatTimer(timerModel.secondsLeft) : i18n("Timer")
-					icon.name: "chronometer"
+				RowLayout {
+					id: segments
+					anchors.fill: parent
+					anchors.margins: 3
+					spacing: 2
+
+					Repeater {
+						model: [
+							{ label: i18n("Agenda"), shown: true },
+							{ label: i18n("Month"), shown: true },
+							{ label: i18n("Timer"), shown: popup.showTimer },
+						]
+						delegate: PlasmaComponents3.AbstractButton {
+							id: segment
+							visible: modelData.shown
+							Layout.fillWidth: true
+							Layout.preferredWidth: 1
+							implicitHeight: Math.round(Kirigami.Units.gridUnit * 1.65)
+							readonly property bool selected: popup.currentTab === index
+							onClicked: popup.currentTab = index
+							Accessible.role: Accessible.PageTab
+							Accessible.name: segmentLabel.text
+
+							background: Rectangle {
+								radius: Kirigami.Units.cornerRadius
+								color: segment.selected ? Qt.alpha(Kirigami.Theme.textColor, 0.1)
+									: segment.hovered ? Qt.alpha(Kirigami.Theme.textColor, 0.05) : "transparent"
+							}
+							contentItem: PlasmaComponents3.Label {
+								id: segmentLabel
+								text: index === 2 && timerModel.running ? timerModel.formatTimer(timerModel.secondsLeft) : modelData.label
+								horizontalAlignment: Text.AlignHCenter
+								verticalAlignment: Text.AlignVCenter
+								font.weight: segment.selected ? Font.DemiBold : Font.Normal
+								opacity: segment.selected ? 1 : 0.65
+							}
+						}
+					}
 				}
 			}
 
 			PlasmaComponents3.ToolButton {
-				icon.name: "configure"
-				text: plasmoid.internalAction("configure").text // "Configure Plasma Event Calendar…"
+				icon.name: "application-menu"
+				text: plasmoid.internalAction("configure").text
 				display: PlasmaComponents3.AbstractButton.IconOnly
 				onClicked: plasmoid.internalAction("configure").trigger()
 				PlasmaComponents3.ToolTip.text: text
@@ -92,25 +125,22 @@ PopupBase {
 		StackLayout {
 			Layout.fillWidth: true
 			Layout.fillHeight: true
-			currentIndex: tabBar.currentIndex
+			currentIndex: popup.currentTab
 
 			// Agenda
 			ColumnLayout {
-				spacing: Kirigami.Units.largeSpacing
+				spacing: Kirigami.Units.largeSpacing * 1.5
 
 				NextEventCard {
 					id: nextEventCard
 					Layout.fillWidth: true
-					Layout.leftMargin: Kirigami.Units.largeSpacing
-					Layout.rightMargin: Kirigami.Units.largeSpacing
-					Layout.topMargin: Kirigami.Units.smallSpacing
 				}
 
 				AgendaView {
 					id: agendaView
+					agendaStyle: "compact"
 					Layout.fillWidth: true
 					Layout.fillHeight: true
-					Layout.leftMargin: Kirigami.Units.smallSpacing
 
 					MessageWidget {
 						id: errorMessageWidget
@@ -127,22 +157,18 @@ PopupBase {
 			ColumnLayout {
 				spacing: Kirigami.Units.largeSpacing
 
-				MonthView {
-					id: monthView
+				MonthGrid {
+					id: monthGrid
+					gridStyle: "plasma"
 					Layout.fillWidth: true
+				}
+
+				Item {
 					Layout.fillHeight: true
-					Layout.margins: Kirigami.Units.largeSpacing
-					Layout.bottomMargin: 0
-					borderOpacity: plasmoid.configuration.monthShowBorder ? 0.25 : 0
-					showWeekNumbers: plasmoid.configuration.monthShowWeekNumbers
-					highlightCurrentDayWeek: plasmoid.configuration.monthHighlightCurrentDayWeek
 				}
 
 				ForecastRow {
 					Layout.fillWidth: true
-					Layout.leftMargin: Kirigami.Units.largeSpacing
-					Layout.rightMargin: Kirigami.Units.largeSpacing
-					Layout.bottomMargin: Kirigami.Units.largeSpacing
 					visible: plasmoid.configuration.widgetShowMeteogram && isSetup && days.length > 0
 				}
 			}
@@ -151,7 +177,6 @@ PopupBase {
 			ColumnLayout {
 				TimerView {
 					Layout.fillWidth: true
-					Layout.margins: Kirigami.Units.largeSpacing
 				}
 				Item {
 					Layout.fillHeight: true
@@ -159,36 +184,23 @@ PopupBase {
 			}
 		}
 
-		Kirigami.Separator {
-			Layout.fillWidth: true
-		}
-
+		// Footer: New event + when events were updated
 		RowLayout {
 			Layout.fillWidth: true
-			Layout.margins: Kirigami.Units.smallSpacing
 			spacing: Kirigami.Units.smallSpacing
 
-			PlasmaComponents3.ToolButton {
+			PlasmaComponents3.Button {
 				icon.name: "list-add"
 				text: i18n("New event")
 				onClicked: {
-					tabBar.currentIndex = 0
-					agendaView.openNewEventForm(monthView.currentDate)
+					popup.currentTab = 0
+					agendaView.openNewEventForm(monthGrid.currentDate)
 				}
 			}
 
-			Item {
+			UpdatedLabel {
 				Layout.fillWidth: true
-			}
-
-			PlasmaComponents3.ToolButton {
-				icon.name: "view-refresh"
-				text: i18n("Refresh")
-				display: PlasmaComponents3.AbstractButton.IconOnly
-				onClicked: logic.update()
-				PlasmaComponents3.ToolTip.text: text
-				PlasmaComponents3.ToolTip.visible: hovered
-				PlasmaComponents3.ToolTip.delay: Kirigami.Units.toolTipDelay
+				horizontalAlignment: Text.AlignRight
 			}
 		}
 	}

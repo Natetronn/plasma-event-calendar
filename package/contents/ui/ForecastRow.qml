@@ -75,9 +75,10 @@ RowLayout {
 					source: tile.item.iconName || 'weather-severe-alert'
 					color: Kirigami.Theme.textColor
 					showOutline: plasmoid.configuration.showOutlines
-					height: Kirigami.Units.iconSizes.medium
-					Layout.preferredHeight: Kirigami.Units.iconSizes.medium
-					Layout.preferredWidth: Kirigami.Units.iconSizes.medium * 1.4
+					// The board's tiles use a ~24 px icon.
+					height: Math.round(Kirigami.Units.iconSizes.smallMedium * 1.1)
+					Layout.preferredHeight: height
+					Layout.preferredWidth: height * 1.4
 				}
 
 				PlasmaComponents3.Label {

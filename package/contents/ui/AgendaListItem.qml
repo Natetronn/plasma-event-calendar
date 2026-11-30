@@ -52,49 +52,89 @@ GridLayout {
 	// readonly property bool isCurrentItem: 0 <= scrollOffset && scrollOffset < height
 	// onItemOffsetChanged: console.log(index, 'itemOffset', itemOffset)
 
-	// Redesigned layouts: one heading per day ("Today · Monday 30 November") with a divider and
-	// an add-event button, instead of the old weather and date columns.
-	RowLayout {
+	// Each layout's design board styles the day heading differently (agendaView.agendaStyle):
+	//   "plasma"  (B): "Today · Monday 30 November" and a divider line
+	//   "today"   (A): "Today  Mon 30 Nov ........ Rain · 18° / 10°" over a hairline
+	//   "compact" (C): "Today  Mon 30 Nov ............... 18° / 10°"
+	readonly property string agendaStyle: agendaView.agendaStyle
+	readonly property bool isTomorrow: {
+		var tomorrow = new Date(timeModel.currentTime)
+		tomorrow.setDate(tomorrow.getDate() + 1)
+		return Shared.isSameDate(tomorrow, agendaItemDate)
+	}
+
+	ColumnLayout {
 		id: dayHeading
-		visible: appletConfig.modernAgenda
 		Layout.row: 0
 		Layout.column: 0
 		Layout.fillWidth: true
-		spacing: Kirigami.Units.smallSpacing
+		spacing: Math.round(Kirigami.Units.smallSpacing / 2)
 
-		PlasmaComponents3.Label {
-			text: {
-				var dayText = Qt.formatDate(agendaItemDate, i18nc("agenda day heading date format", "dddd d MMMM"))
-				if (agendaItemIsToday) {
-					return i18nc("agenda heading for today, %1 = date", "Today · %1", dayText)
-				}
-				var tomorrow = new Date(timeModel.currentTime)
-				tomorrow.setDate(tomorrow.getDate() + 1)
-				if (Shared.isSameDate(tomorrow, agendaItemDate)) {
-					return i18nc("agenda heading for tomorrow, %1 = date", "Tomorrow · %1", dayText)
-				}
-				return dayText
-			}
-			font.weight: Font.Bold
-			font.pixelSize: appletConfig.agendaFontSize
-			color: agendaItemIsToday ? Kirigami.Theme.highlightColor : Kirigami.Theme.textColor
-		}
-		Rectangle {
+		RowLayout {
+			visible: agendaListItem.agendaStyle === 'plasma'
 			Layout.fillWidth: true
-			Layout.alignment: Qt.AlignVCenter
-			implicitHeight: 1
-			color: Qt.alpha(Kirigami.Theme.textColor, 0.12)
+			spacing: Kirigami.Units.largeSpacing
+
+			PlasmaComponents3.Label {
+				text: {
+					var dayText = Qt.formatDate(agendaItemDate, i18nc("agenda day heading date format", "dddd d MMMM"))
+					if (agendaItemIsToday) {
+						return i18nc("agenda heading for today, %1 = date", "Today · %1", dayText)
+					} else if (agendaListItem.isTomorrow) {
+						return i18nc("agenda heading for tomorrow, %1 = date", "Tomorrow · %1", dayText)
+					}
+					return dayText
+				}
+				font.weight: Font.Bold
+				color: agendaItemIsToday ? Kirigami.Theme.highlightColor : Kirigami.Theme.textColor
+			}
+			Rectangle {
+				Layout.fillWidth: true
+				Layout.alignment: Qt.AlignVCenter
+				implicitHeight: 1
+				color: Qt.alpha(Kirigami.Theme.textColor, 0.12)
+			}
 		}
-		PlasmaComponents3.ToolButton {
-			icon.name: "list-add"
-			display: PlasmaComponents3.AbstractButton.IconOnly
-			text: i18n("New event")
-			implicitWidth: Kirigami.Units.iconSizes.small + Kirigami.Units.smallSpacing * 2
-			implicitHeight: implicitWidth
-			onClicked: newEventForm.active = !newEventForm.active
-			PlasmaComponents3.ToolTip.text: text
-			PlasmaComponents3.ToolTip.visible: hovered
-			PlasmaComponents3.ToolTip.delay: Kirigami.Units.toolTipDelay
+
+		RowLayout {
+			visible: agendaListItem.agendaStyle !== 'plasma'
+			Layout.fillWidth: true
+			spacing: Kirigami.Units.smallSpacing
+
+			PlasmaComponents3.Label {
+				text: agendaItemIsToday ? i18n("Today")
+					: agendaListItem.isTomorrow ? i18n("Tomorrow")
+					: Qt.locale().dayName(agendaItemDate.getDay(), Locale.LongFormat)
+				font.weight: Font.Bold
+				color: agendaItemIsToday ? Kirigami.Theme.highlightColor : Kirigami.Theme.textColor
+			}
+			PlasmaComponents3.Label {
+				// "Mon 30 Nov" for today and tomorrow (the name above is a word), "2 Dec" after that
+				text: Qt.formatDate(agendaItemDate, (agendaItemIsToday || agendaListItem.isTomorrow)
+					? i18nc("agenda day heading short date, with weekday", "ddd d MMM")
+					: i18nc("agenda day heading short date", "d MMM"))
+				font: Kirigami.Theme.smallFont
+				opacity: 0.65
+				Layout.fillWidth: true
+			}
+			PlasmaComponents3.Label {
+				visible: model.showWeather && plasmoid.configuration.widgetShowMeteogram
+				text: {
+					var temps = (isNaN(model.tempHigh) ? '?' : model.tempHigh + '°') + ' / ' + (isNaN(model.tempLow) ? '?' : model.tempLow + '°')
+					return agendaListItem.agendaStyle === 'today' && model.weatherText
+						? model.weatherText + ' · ' + temps
+						: temps
+				}
+				font: Kirigami.Theme.smallFont
+				opacity: 0.65
+			}
+		}
+
+		Rectangle {
+			visible: agendaListItem.agendaStyle === 'today'
+			Layout.fillWidth: true
+			implicitHeight: 1
+			color: Qt.alpha(Kirigami.Theme.textColor, 0.08)
 		}
 	}
 

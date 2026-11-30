@@ -19,7 +19,8 @@ ConfigPage {
 	ConfigRadioButtonGroup {
 		configKey: 'popupLayout'
 		model: [
-			{ value: 'standard', text: i18n("Standard: the month and forecast beside the agenda") },
+			{ value: 'standard', text: i18n("Plasma-native: the month and a 5-day forecast beside the agenda") },
+			{ value: 'today', text: i18n("Today first: today's date and weather, the next hours, then the month and agenda") },
 			{ value: 'compact', text: i18n("Compact: one narrow column with Agenda, Month and Timer tabs") },
 		]
 	}

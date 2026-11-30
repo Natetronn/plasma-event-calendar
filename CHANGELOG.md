@@ -45,21 +45,20 @@ last release was v76 (below). By Nathan Doyle (@Natetronn).
   in the sidebar, a Layout page that picks the popup layout (replacing the old pixel sizes
   and diagrams), and an Agenda page without the options that no longer did anything.
 * Remove the original four-panel popup and its meteogram (and the meteogram's settings): the
-  Standard and Compact layouts replace it, with a 5-day forecast and today's weather instead.
+  new layouts replace it, with a daily forecast, an hourly strip and today's weather instead.
 * Changing the popup layout in the settings takes effect straight away, without restarting Plasma.
-* New default popup layout, **Standard**: the month and a 5-day forecast on the left, the
-  agenda on the right (only days with something on them, plus today), and a toolbar with
-  Timer, New event, Refresh, Settings and Keep Open. The timer appears above the agenda
-  while it's toggled on or running.
-* New **Compact** popup layout: one narrow column with Agenda / Month / Timer tabs. The agenda
-  opens with an "Up next" card: the next event with a countdown, and today's weather.
-* New agenda style: a heading per day ("Today · Monday 30 November") with an add-event button,
-  start times in their own column, and each event's length (or, for all-day events, its
-  calendar) underneath. Completed tasks are struck through. Google Meet links get a video
-  icon instead of the old Hangouts logo.
-* New month style: rounded day cells, today tinted and outlined in the accent colour, the
-  selected day outlined, and event days marked with dots in their calendars' colours (the
-  old corner triangles are still an option). The title reads "November 2026".
+* Three new popup layouts, picked on the Layout settings page (and switched without restarting):
+  - **Plasma-native** (the default): the month and a 5-day forecast beside the agenda, with a
+    footer for the timer, new events, refresh and settings, and when events were last updated.
+  - **Today first**: today's date and current weather up top, the next hours' forecast with
+    rain amounts, then a compact month beside the agenda (an "in 25 min" pill on the next
+    event, and a Join button for video calls).
+  - **Compact**: one narrow column with Agenda / Month / Timer tabs, opening on an "Up next"
+    card with the next event's countdown and today's weather trend.
+* A new month calendar for them, with fixed, readable sizes, today tinted (or circled) in the
+  accent colour, and a dot per calendar colour on days with events.
+* The agenda shows only days with something on them, with event lengths, calendar colours and
+  video call links, styled to match each layout.
 * Weather: bring your own free OpenWeatherMap API key. The widget no longer ships the original
   author's key (every user's requests went through his account); the Weather page explains
   how to get one in a couple of minutes. Environment Canada still needs no key.

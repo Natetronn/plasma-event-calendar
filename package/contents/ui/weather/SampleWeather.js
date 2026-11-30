@@ -36,14 +36,16 @@ function dailyData() {
 function hourlyData() {
 	var now = new Date()
 	var start = new Date(now.getFullYear(), now.getMonth(), now.getDate(), now.getHours(), 0, 0)
-	var temps = [13, 13, 12, 12, 12, 13, 14, 15, 16, 17, 18, 18]
+	var temps = [12, 12, 11, 11, 11, 12, 13, 14, 15, 16, 17, 18]
+	var rain = [0.8, 0.4, 0.7, 0, 0, 0, 0.2, 1.5, 2, 0.6, 0, 0] // mm, like the design board
 	var list = []
 	for (var i = 0; i < temps.length; i++) {
 		list.push({
 			dt: Math.floor(start.getTime() / 1000) + i * 3600,
 			temp: temps[i],
-			iconName: i < 6 ? 'weather-showers' : 'weather-few-clouds',
-			description: i < 6 ? 'light rain' : 'a few clouds',
+			iconName: rain[i] > 0 ? 'weather-showers' : (i === temps.length - 1 ? 'weather-clear' : 'weather-clouds'),
+			description: rain[i] > 0 ? 'light rain' : 'cloudy',
+			precipitation: rain[i],
 		})
 	}
 	return { list: list }

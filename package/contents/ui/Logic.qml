@@ -10,6 +10,8 @@ Item {
 	property var dailyWeatherData: { "list": [] }
 	property var hourlyWeatherData: { "list": [] }
 	property var currentWeatherData: null
+	// When events were last fetched, for the popups' "Updated 2 min ago".
+	property var lastUpdated: null
 	property var lastForecastAt: null
 	property var lastForecastErr: null
 
@@ -222,6 +224,7 @@ Item {
 		}
 		function onAllDataFetched() {
 			logger.debug('onAllDataFetched')
+			logic.lastUpdated = new Date()
 			if (popup) popup.deferredUpdateUI()
 		}
 		function onEventCreated(calendarId, data) {

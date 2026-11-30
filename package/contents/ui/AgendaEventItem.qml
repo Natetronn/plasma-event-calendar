@@ -11,7 +11,7 @@ LinkRect {
 	id: agendaEventItem
 	readonly property int eventItemIndex: index
 	Layout.fillWidth: true
-	implicitHeight: contents.implicitHeight
+	implicitHeight: contents.implicitHeight + rowPadding * 2
 
 	property bool eventItemInProgress: false
 	function checkIfInProgress() {
@@ -46,6 +46,41 @@ LinkRect {
 	// start date but no start time.
 	readonly property bool isAllDayEvent: isAllDay || !!(model.start && model.start.date)
 	readonly property bool isCondensed: plasmoid.configuration.agendaCondensedAllDayEvent && isAllDay
+
+	// The design board this row follows: "plasma" (B), "today" (A) or "compact" (C).
+	readonly property string agendaStyle: agendaView.agendaStyle
+	readonly property bool isPast: !!model.endDateTime && model.endDateTime < timeModel.currentTime
+	readonly property string externalLink: model.hangoutLink || model.conferenceData && model.conferenceData.entryPoints && model.conferenceData.entryPoints[0].uri || ''
+	readonly property string conferenceName: (model.conferenceData && model.conferenceData.conferenceSolution && model.conferenceData.conferenceSolution.name) || (externalLink ? i18n("Video call") : '')
+	readonly property string startTimeText: {
+		if (isAllDayEvent || !model.startDateTime) {
+			return i18n("All day")
+		}
+		if (!Shared.isSameDate(model.startDateTime, agendaItemDate)) {
+			return i18nc("event continues from an earlier day", "Continues")
+		}
+		return LocaleFuncs.formatEventTime(model.startDateTime, { clock24h: appletConfig.clock24h })
+	}
+	// "in 25 min" on the next upcoming event (today style).
+	readonly property string startsInText: {
+		if (agendaStyle !== 'today' || model.id !== agendaView.nextEventId || !model.startDateTime) {
+			return ''
+		}
+		var minutes = Math.round((model.startDateTime - timeModel.currentTime) / 60000)
+		if (minutes <= 0) {
+			return i18nc("event is happening now", "now")
+		} else if (minutes < 60) {
+			return i18nc("event starts in %1 minutes", "in %1 min", minutes)
+		} else if (minutes < 24 * 60) {
+			return i18nc("event starts in %1 hours", "in %1 h", Math.round(minutes / 60))
+		}
+		return ''
+	}
+
+	// Compact (C): each event is a filled, rounded row.
+	backgroundColor: agendaStyle === 'compact' ? Qt.alpha(Kirigami.Theme.textColor, 0.05) : "transparent"
+	radius: agendaStyle === 'compact' ? Kirigami.Units.cornerRadius * 1.5 : 0
+	readonly property int rowPadding: agendaStyle === 'compact' ? Math.round(Kirigami.Units.smallSpacing * 1.5) : 0
 
 
 	//---
@@ -104,34 +139,45 @@ LinkRect {
 		id: contents
 		anchors.left: parent.left
 		anchors.right: parent.right
-		spacing: 4 * Screen.devicePixelRatio
+		anchors.top: parent.top
+		anchors.margins: agendaEventItem.rowPadding
+		anchors.leftMargin: agendaEventItem.rowPadding * 2
+		anchors.rightMargin: agendaEventItem.rowPadding * 2
+		spacing: agendaEventItem.agendaStyle === 'plasma' ? Kirigami.Units.largeSpacing : Kirigami.Units.largeSpacing
+		// B dims events that have ended.
+		opacity: agendaEventItem.agendaStyle === 'plasma' && agendaEventItem.isPast && !eventItemInProgress ? 0.55 : 1
 
-		// Redesigned layouts: the start time (or "All day") in its own column.
+		// B: the start time (or "All day") in its own column.
 		PlasmaComponents3.Label {
-			visible: appletConfig.modernAgenda && !editEventForm.visible
+			visible: agendaEventItem.agendaStyle === 'plasma' && !editEventForm.visible
 			Layout.preferredWidth: appletConfig.agendaTimeColumnWidth
 			Layout.alignment: Qt.AlignTop
+			Layout.topMargin: 2
 			horizontalAlignment: Text.AlignRight
-			text: {
-				if (isAllDayEvent || !model.startDateTime) {
-					return i18n("All day")
-				}
-				if (!Shared.isSameDate(model.startDateTime, agendaItemDate)) {
-					return i18nc("event continues from an earlier day", "Continues")
-				}
-				return LocaleFuncs.formatEventTime(model.startDateTime, { clock24h: appletConfig.clock24h })
-			}
+			text: agendaEventItem.startTimeText
 			color: eventItemInProgress ? inProgressColor : Kirigami.Theme.textColor
-			opacity: eventItemInProgress ? 1 : 0.7
-			font.pointSize: -1
-			font.pixelSize: appletConfig.agendaFontSize
+			opacity: eventItemInProgress ? 1 : 0.65
+			font: Kirigami.Theme.smallFont
 			elide: Text.ElideRight
 		}
 
+		// B: a rounded colour bar.
 		Rectangle {
+			visible: agendaEventItem.agendaStyle === 'plasma'
 			implicitWidth: appletConfig.eventIndicatorWidth
 			Layout.fillHeight: true
-			radius: appletConfig.modernAgenda ? width / 2 : 0
+			radius: width / 2
+			color: model.backgroundColor || Kirigami.Theme.textColor
+		}
+
+		// A and C: a colour dot.
+		Rectangle {
+			visible: agendaEventItem.agendaStyle !== 'plasma'
+			implicitWidth: Math.round(Kirigami.Units.gridUnit * 0.55)
+			implicitHeight: implicitWidth
+			radius: width / 2
+			Layout.alignment: agendaEventItem.agendaStyle === 'today' ? Qt.AlignTop : Qt.AlignVCenter
+			Layout.topMargin: agendaEventItem.agendaStyle === 'today' ? Math.round(eventSummary.implicitHeight / 2 - implicitHeight / 2) : 0
 			color: model.backgroundColor || Kirigami.Theme.textColor
 		}
 
@@ -155,6 +201,8 @@ LinkRect {
 				font.weight: eventItemInProgress ? inProgressFontWeight : Font.Normal
 				visible: !editEventForm.visible
 				Layout.fillWidth: true
+				maximumLineCount: agendaEventItem.agendaStyle === 'compact' ? 1 : undefined
+				elide: Text.ElideRight
 
 				// The Following doesn't seem to be applicable anymore (left comment just in case).
 				// Wrapping causes reflow, which causes scroll to selection to miss the selected date
@@ -165,6 +213,19 @@ LinkRect {
 			PlasmaComponents3.Label {
 				id: eventDateTime
 				text: {
+					if (agendaEventItem.agendaStyle === 'today') {
+						// A: the time range, plus the call service ("2:00 – 3:00 PM · Google Meet").
+						var range = agendaEventItem.isAllDayEvent || !model.startDateTime || !model.endDateTime
+							? i18n("All day")
+							: LocaleFuncs.formatEventTime(model.startDateTime, { clock24h: appletConfig.clock24h })
+								+ " – " + LocaleFuncs.formatEventTime(model.endDateTime, { clock24h: appletConfig.clock24h })
+						return agendaEventItem.conferenceName ? range + " · " + agendaEventItem.conferenceName : range
+					}
+					if (agendaEventItem.agendaStyle === 'plasma' && agendaEventItem.conferenceName) {
+						// B: "Google Meet · Go over the Q1 roadmap"
+						var desc = Shared.renderText(model.description || '').replace(/<[^>]*>/g, '').split('\n')[0]
+						return desc ? agendaEventItem.conferenceName + " · " + desc : agendaEventItem.conferenceName
+					}
 					if (appletConfig.modernAgenda) {
 						// The time is already in the time column: show how long it is, or for an
 						// all-day event which calendar it's from, plus the location.
@@ -195,11 +256,11 @@ LinkRect {
 					}
 				}
 				color: eventItemInProgress ? inProgressColor : Kirigami.Theme.textColor
-				opacity: eventItemInProgress ? 1 : 0.75
-				font.pointSize: -1
-				font.pixelSize: appletConfig.agendaFontSize
-				font.weight: eventItemInProgress ? inProgressFontWeight : Font.Normal
-				visible: !editEventForm.visible && !isCondensed && text
+				opacity: eventItemInProgress ? 1 : 0.65
+				font: Kirigami.Theme.smallFont
+				Layout.fillWidth: true
+				elide: Text.ElideRight
+				visible: !editEventForm.visible && !isCondensed && text && agendaEventItem.agendaStyle !== 'compact'
 			}
 
 			Item {
@@ -211,7 +272,8 @@ LinkRect {
 			PlasmaComponents3.Label {
 				id: eventDescription
 				readonly property bool showProperty: plasmoid.configuration.agendaShowEventDescription && text
-				visible: showProperty && !editEventForm.visible
+				// B shows descriptions (a call's goes on the detail line above); A and C don't.
+				visible: showProperty && !editEventForm.visible && agendaEventItem.agendaStyle === 'plasma' && !agendaEventItem.conferenceName
 				text: Shared.renderText(model.description)
 				color: Kirigami.Theme.textColor
 				opacity: 0.75
@@ -254,7 +316,8 @@ LinkRect {
 				id: eventHangoutLinkLoader
 				readonly property bool showProperty: plasmoid.configuration.agendaShowEventHangoutLink && !!externalLink
 				readonly property string externalLink: model.hangoutLink || model.conferenceData && model.conferenceData.entryPoints && model.conferenceData.entryPoints[0].uri || ''
-				visible: showProperty && !editEventForm.visible
+				// The redesigned rows put their call button at the right (see below).
+				visible: showProperty && !editEventForm.visible && !appletConfig.modernAgenda
 				active: visible
 
 				sourceComponent: PlasmaComponents3.ToolButton {
@@ -275,6 +338,53 @@ LinkRect {
 			}
 
 		} // eventColumn
+
+		// A: "in 25 min" on the next event.
+		Rectangle {
+			visible: agendaEventItem.startsInText !== '' && !editEventForm.visible
+			Layout.alignment: Qt.AlignTop
+			radius: height / 2
+			color: Kirigami.Theme.highlightColor
+			implicitHeight: startsInLabel.implicitHeight + 2
+			implicitWidth: startsInLabel.implicitWidth + Kirigami.Units.largeSpacing
+			PlasmaComponents3.Label {
+				id: startsInLabel
+				anchors.centerIn: parent
+				text: agendaEventItem.startsInText
+				font.weight: Font.Bold
+				font.pixelSize: Kirigami.Theme.smallFont.pixelSize
+				color: Kirigami.Theme.highlightedTextColor
+			}
+		}
+
+		// A: a "Join" button for video calls; B: just the camera icon.
+		PlasmaComponents3.Button {
+			visible: agendaEventItem.agendaStyle === 'today' && !!agendaEventItem.externalLink && plasmoid.configuration.agendaShowEventHangoutLink && !editEventForm.visible
+			Layout.alignment: Qt.AlignVCenter
+			icon.name: "camera-video"
+			text: i18nc("join a video call", "Join")
+			onClicked: Qt.openUrlExternally(agendaEventItem.externalLink)
+		}
+		PlasmaComponents3.ToolButton {
+			visible: agendaEventItem.agendaStyle === 'plasma' && !!agendaEventItem.externalLink && plasmoid.configuration.agendaShowEventHangoutLink && !editEventForm.visible
+			Layout.alignment: Qt.AlignVCenter
+			icon.name: "camera-video"
+			display: PlasmaComponents3.AbstractButton.IconOnly
+			text: i18n("Join %1", agendaEventItem.conferenceName)
+			onClicked: Qt.openUrlExternally(agendaEventItem.externalLink)
+			PlasmaComponents3.ToolTip.text: text
+			PlasmaComponents3.ToolTip.visible: hovered
+			PlasmaComponents3.ToolTip.delay: Kirigami.Units.toolTipDelay
+		}
+
+		// C: the start time at the right.
+		PlasmaComponents3.Label {
+			visible: agendaEventItem.agendaStyle === 'compact' && !editEventForm.visible
+			Layout.alignment: Qt.AlignVCenter
+			text: agendaEventItem.startTimeText
+			font: Kirigami.Theme.smallFont
+			opacity: 0.65
+		}
 	}
 	
 	onLeftClicked: {

@@ -3,7 +3,8 @@ import QtQuick.Layouts
 
 // The widget's full representation. Plasma creates it once, so instead of swapping Plasma's
 // fullRepresentation component (which isn't rebuilt when the setting changes), this loads the
-// chosen layout (PopupStandard / PopupCompact) and swaps it live when popupLayout changes.
+// chosen layout (PopupStandard / PopupToday / PopupCompact) and swaps it live when popupLayout
+// changes.
 // It passes on the calls main.qml and Logic.qml make on "the popup", and takes its size limits
 // from whichever layout is loaded.
 Item {
@@ -34,7 +35,16 @@ Item {
 	Loader {
 		id: layoutLoader
 		anchors.fill: parent
-		sourceComponent: plasmoid.configuration.popupLayout === 'compact' ? compactComponent : standardComponent
+		sourceComponent: {
+			switch (plasmoid.configuration.popupLayout) {
+				case 'compact':
+					return compactComponent
+				case 'today':
+					return todayComponent
+				default:
+					return standardComponent
+			}
+		}
 
 		onLoaded: {
 			// A freshly loaded layout starts empty: fill it from what's already been fetched.
@@ -53,6 +63,14 @@ Item {
 	Component {
 		id: standardComponent
 		PopupStandard {
+			eventModel: host.eventModel
+			agendaModel: host.agendaModel
+		}
+	}
+
+	Component {
+		id: todayComponent
+		PopupToday {
 			eventModel: host.eventModel
 			agendaModel: host.agendaModel
 		}

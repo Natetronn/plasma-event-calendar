@@ -59,6 +59,10 @@ MouseArea {
 		if (monthView) {
 			monthView.parseGCalEvents(eventModel.eventsData)
 		}
+		if (agendaView) {
+			var next = Shared.findNextEvent(eventModel.eventsData.items, new Date(timeModel.currentTime), 1)
+			agendaView.nextEventId = next ? next.id : ""
+		}
 		scrollToSelection()
 		uiUpdated()
 	}
