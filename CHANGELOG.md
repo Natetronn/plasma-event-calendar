@@ -37,6 +37,8 @@ last release was v76 (below). By Nathan Doyle (@Natetronn).
 
 ### Since the port
 
+* Remove the original four-panel popup and its meteogram (and the meteogram's settings): the
+  Standard and Compact layouts replace it, with a 5-day forecast and today's weather instead.
 * New default popup layout, **Standard**: the month and a 5-day forecast on the left, the
   agenda on the right (only days with something on them, plus today), and a toolbar with
   Timer, New event, Refresh, Settings and Keep Open. The timer appears above the agenda

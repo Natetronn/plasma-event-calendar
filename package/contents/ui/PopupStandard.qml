@@ -22,9 +22,11 @@ PopupBase {
 	readonly property bool showTimer: plasmoid.configuration.widgetShowTimer
 	readonly property bool timerShown: showTimer && (timerButton.checked || timerModel.running)
 
-	Layout.minimumWidth: Kirigami.Units.gridUnit * 30
+	// Plasma remembers a popup's size, even across layout changes (eg. after the narrow Compact
+	// layout), so keep a minimum that never squeezes the month and agenda.
+	Layout.minimumWidth: Kirigami.Units.gridUnit * 36
 	Layout.preferredWidth: leftColumnWidth + rightColumnWidth
-	Layout.minimumHeight: Kirigami.Units.gridUnit * 22
+	Layout.minimumHeight: Kirigami.Units.gridUnit * 24
 	Layout.preferredHeight: Kirigami.Units.gridUnit * 30
 
 	ColumnLayout {

@@ -5,9 +5,8 @@
 
 	<group name="General">
 		<entry name="popupLayout" type="string">
-			<!-- "standard" (month + forecast beside the agenda, footer toolbar), "compact"
-			     (one narrow column with Agenda / Month / Timer tabs), or "classic" (the original
-			     Event Calendar layout, kept only while the new layouts are being finished). -->
+			<!-- "standard" (month + forecast beside the agenda, footer toolbar) or "compact"
+			     (one narrow column with Agenda / Month / Timer tabs). -->
 			<default>standard</default>
 		</entry>
 		<entry name="debugSampleEvents" type="bool">
@@ -464,27 +463,6 @@
 		</entry>
 		<entry name="weatherUnits" type="string">
 			<default>metric</default>
-		</entry>
-		<entry name="meteogramHours" type="uint">
-			<default>30</default>
-		</entry>
-		<entry name="meteogramTextColor" type="string" stringType="color">
-			<default></default>
-		</entry>
-		<entry name="meteogramGridColor" type="string" stringType="color">
-			<default></default>
-		</entry>
-		<entry name="meteogramRainColor" type="string" stringType="color">
-			<default></default>
-		</entry>
-		<entry name="meteogramPositiveTempColor" type="string" stringType="color">
-			<default></default>
-		</entry>
-		<entry name="meteogramNegativeTempColor" type="string" stringType="color">
-			<default></default>
-		</entry>
-		<entry name="meteogramIconColor" type="string" stringType="color">
-			<default></default>
 		</entry>
 		<!-- Deprecated in: v71 -->
 		<entry name="weather_app_id" type="string">

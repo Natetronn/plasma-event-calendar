@@ -102,18 +102,6 @@ ConfigPage {
 	}
 
 	ConfigSection {
-		ConfigSpinBox {
-			configKey: 'meteogramHours'
-			before: i18n("Show next ")
-			suffix: i18np(" hour", " hours", value)
-			after: i18n(" in the meteogram.")
-			minimumValue: 9
-			maximumValue: 48
-			stepSize: 3
-		}
-	}
-
-	ConfigSection {
 		ConfigRadioButtonGroup {
 			configKey: 'weatherUnits'
 			label: i18n("Units:")
@@ -124,43 +112,4 @@ ConfigPage {
 			]
 		}
 	}
-
-	HeaderText {
-		text: i18n("Colors")
-	}
-
-	AppletConfig { id: config }
-	ColorGrid {
-		ConfigColor {
-			configKey: 'meteogramTextColor'
-			label: i18n("Text")
-			defaultColor: config.meteogramTextColorDefault
-		}
-		ConfigColor {
-			configKey: 'meteogramGridColor'
-			label: i18n("Grid")
-			defaultColor: config.meteogramScaleColorDefault
-		}
-		ConfigColor {
-			configKey: 'meteogramRainColor'
-			label: i18n("Rain")
-			defaultColor: config.meteogramPrecipitationRawColorDefault
-		}
-		ConfigColor {
-			configKey: 'meteogramPositiveTempColor'
-			label: i18n("Positive Temp")
-			defaultColor: config.meteogramPositiveTempColorDefault
-		}
-		ConfigColor {
-			configKey: 'meteogramNegativeTempColor'
-			label: i18n("Negative Temp")
-			defaultColor: config.meteogramNegativeTempColorDefault
-		}
-		ConfigColor {
-			configKey: 'meteogramIconColor'
-			label: i18n("Icons")
-			defaultColor: config.meteogramIconColorDefault
-		}
-	}
-
 }

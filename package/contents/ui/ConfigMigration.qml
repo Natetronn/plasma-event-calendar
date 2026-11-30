@@ -68,13 +68,6 @@ QtObject {
 			copy('weather_canada_city_id', 'weatherCanadaCityId')
 			copy('weather_service', 'weatherService')
 			copy('weather_units', 'weatherUnits')
-			copy('meteogram_hours', 'meteogramHours')
-			copy('meteogram_textColor', 'meteogramTextColor')
-			copy('meteogram_gridColor', 'meteogramGridColor')
-			copy('meteogram_rainColor', 'meteogramRainColor')
-			copy('meteogram_positiveTempColor', 'meteogramPositiveTempColor')
-			copy('meteogram_negativeTempColor', 'meteogramNegativeTempColor')
-			copy('meteogram_iconColor', 'meteogramIconColor')
 
 			plasmoid.configuration.v71Migration = true
 		}

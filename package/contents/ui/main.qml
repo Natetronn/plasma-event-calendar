@@ -141,97 +141,7 @@ PlasmoidItem {
 		}
 	}
 
-	property Component popupComponent: PopupView {
-		id: popup
-
-		eventModel: root.eventModel
-		agendaModel: root.agendaModel
-
-		// If pin is enabled, we need to add some padding around the popup unless
-		// * we're a desktop widget (no need)
-		// * the timer widget is enabled since there's room in the top right
-		property bool isPinVisible: {
-			// plasmoid.location == PlasmaCore.Types.Floating when using plasmawindowed and when used as a desktop widget.
-			return plasmoid.location != PlasmaCore.Types.Floating // && plasmoid.configuration.widget_show_pin
-		}
-		padding: {
-			if (isPinVisible && !(plasmoid.configuration.widgetShowTimer || plasmoid.configuration.widgetShowMeteogram)) {
-				return pinButton.height
-			} else {
-				return 0
-			}
-		}
-
-		property bool isExpanded: root.expanded
-		onIsExpandedChanged: {
-			logger.debug('isExpanded', isExpanded)
-			if (isExpanded) {
-				updateToday()
-				logic.updateWeather()
-				// The hourly/meteogram forecast is only ever fetched from deferredUpdateWeather(),
-				// which requires a live popup AND only runs once an hour (see updateWeather()'s
-				// shouldUpdate gate). On a fresh start the popup doesn't exist yet, so that first
-				// opportunity is always skipped - the meteogram would otherwise stay empty until
-				// the throttle happens to allow another fetch. Fetch it directly, once, the first
-				// time the popup opens with nothing loaded yet.
-				if (showMeteogram && logic.hourlyWeatherData.list.length === 0) {
-					logic.updateHourlyWeather()
-				}
-				// Data fetched while the popup was closed (eg. on the periodic poll timer, or
-				// right after logging in from the settings page) never reaches the UI: the
-				// fetch-completion callbacks only call popup.updateUI()/updateMeteogram() if a
-				// popup already exists at that moment. Repaint from whatever's already been
-				// fetched every time the popup opens, instead of only on the next fetch.
-				updateUI()
-				updateMeteogram()
-			}
-		}
-
-		function updateToday() {
-			setToday(timeModel.currentTime)
-		}
-
-		function setToday(d) {
-			logger.debug('setToday', d)
-			today = d
-			// console.log(root.timezone, dataSource.data[root.timezone]["DateTime"])
-			logger.debug('currentTime', timeModel.currentTime)
-			monthViewDate = today
-			selectedDate = today
-			scrollToSelection()
-		}
-
-		Connections {
-			target: timeModel
-			function onDateChanged() {
-				popup.updateToday()
-				logger.debug('root.onDateChanged', timeModel.currentTime, popup.today)
-			}
-		}
-
-		// Allows the user to keep the calendar open for reference
-		PlasmaComponents3.ToolButton {
-			id: pinButton
-			visible: isPinVisible
-			anchors.right: parent.right
-			checkable: true
-			icon.name: "window-pin"
-			checked: plasmoid.configuration.pin
-			onCheckedChanged: plasmoid.configuration.pin = checked
-		}
-
-		// Opens the settings dialog without having to right-click the widget (which still works too)
-		PlasmaComponents3.ToolButton {
-			id: menuButton
-			visible: isPinVisible
-			anchors.right: pinButton.visible ? pinButton.left : parent.right
-			icon.name: "application-menu"
-			onClicked: plasmoid.internalAction("configure").trigger()
-		}
-	}
-
-	// The redesigned layouts (see PopupBase.qml). "classic" keeps the original Event Calendar
-	// popup above, only until the new layouts are finished.
+	// The popup layouts (see PopupBase.qml), picked by plasmoid.configuration.popupLayout.
 	property Component standardPopupComponent: PopupStandard {
 		eventModel: root.eventModel
 		agendaModel: root.agendaModel
@@ -249,8 +159,6 @@ PlasmoidItem {
 	compactRepresentation: clockComponent
 	fullRepresentation: {
 		switch (plasmoid.configuration.popupLayout) {
-			case 'classic':
-				return popupComponent
 			case 'compact':
 				return compactPopupComponent
 			default:

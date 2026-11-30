@@ -180,7 +180,6 @@ Item {
 
 		//--- UI
 		function onAgendaBreakupMultiDayEventsChanged() { if (popup) popup.updateUI() }
-		function onMeteogramHoursChanged() { if (popup) popup.updateMeteogram() }
 	}
 
 	//---
