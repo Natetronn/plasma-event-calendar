@@ -14,10 +14,14 @@ CalendarManager {
 
 	Component.onCompleted: {
 		googleApiSession.accessTokenError.connect(error)
-		bindSignals(googleCalendarManager)
-		bindSignals(googleTasksManager)
-		bindSignals(plasmaCalendarManager)
-		// bindSignals(debugCalendarManager)
+		if (plasmoid.configuration.debugSampleEvents) {
+			// Screenshot mode: only the made-up sample events, never real calendars.
+			bindSignals(debugCalendarManager)
+		} else {
+			bindSignals(googleCalendarManager)
+			bindSignals(googleTasksManager)
+			bindSignals(plasmaCalendarManager)
+		}
 	}
 
 	//---

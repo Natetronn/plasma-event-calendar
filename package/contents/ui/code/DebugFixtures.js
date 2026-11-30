@@ -203,3 +203,74 @@ function getDailyWeatherData() {
 	}
 	return debugWeatherData
 }
+
+
+//--- Sample events: realistic-looking data for screenshots (debugSampleEvents)
+// Unlike getEventData() above (edge cases: emoji, very long titles...), this is meant to look
+// like a normal week, so screenshots never show anyone's real calendar.
+function getSampleCalendar() {
+	return {
+		"id": "sample",
+		"kind": "calendar#calendarListEntry",
+		"summary": "Sample",
+		"backgroundColor": "#3daee9",
+		"accessRole": "owner",
+	}
+}
+
+function getSampleEventData() {
+	var data = { "items": [] }
+	var colors = {
+		work: "#3daee9",     // Breeze blue
+		personal: "#1abc9c", // teal
+		family: "#f67400",   // orange
+		travel: "#9b59b6",   // purple
+	}
+	function day(n, h, m) {
+		var now = new Date()
+		return new Date(now.getFullYear(), now.getMonth(), now.getDate() + n, h || 0, m || 0, 0)
+	}
+	function dateString(d) {
+		return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2)
+	}
+	function allDay(summary, startDay, days, color) {
+		var start = day(startDay)
+		var end = day(startDay + days)
+		var event = createEvent(summary, { date: dateString(start), dateTime: start }, { date: dateString(end), dateTime: end })
+		event.backgroundColor = color
+		data.items.push(event)
+		return event
+	}
+	function timed(summary, startDay, h, m, minutes, color) {
+		var start = day(startDay, h, m)
+		var end = new Date(start.getTime() + minutes * 60 * 1000)
+		var event = createEvent(summary, { dateTime: start }, { dateTime: end })
+		event.backgroundColor = color
+		data.items.push(event)
+		return event
+	}
+
+	timed("Car service", -3, 8, 30, 60, colors.personal)
+	timed("Team stand-up", 0, 9, 30, 15, colors.work)
+	timed("Lunch with Sam", 0, 12, 30, 60, colors.personal)
+	timed("Dentist", 0, 16, 0, 45, colors.personal)
+	timed("Yoga", 1, 18, 0, 60, colors.personal)
+	allDay("Mom's birthday", 2, 1, colors.family)
+	var review = timed("Project review", 2, 14, 0, 60, colors.work)
+	review.description = "Go over the Q1 roadmap."
+	review.hangoutLink = "https://meet.google.com/abc-defg-hij"
+	review.conferenceData = {
+		entryPoints: [
+			{ entryPointType: "video", uri: "https://meet.google.com/abc-defg-hij", label: "meet.google.com/abc-defg-hij" },
+		],
+		conferenceSolution: { name: "Google Meet" },
+	}
+	allDay("KDE Akademy", 4, 3, colors.work)
+	timed("Dinner with friends", 6, 19, 30, 150, colors.personal)
+	timed("Flight to Lisbon", 9, 7, 15, 205, colors.travel)
+	allDay("Holiday in Lisbon", 9, 5, colors.travel)
+	timed("Book club", 15, 19, 0, 90, colors.personal)
+	timed("Team stand-up", 7, 9, 30, 15, colors.work)
+	timed("Team stand-up", 14, 9, 30, 15, colors.work)
+	return data
+}

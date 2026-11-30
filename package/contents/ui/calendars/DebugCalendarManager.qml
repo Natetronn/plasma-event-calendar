@@ -11,10 +11,13 @@ CalendarManager {
 	property var debugCalendar: null
 
 	function fetchDebugEvents() {
-		plasmoid.configuration.debugging = true
-		debugCalendar = DebugFixtures.getCalendar()
-		var debugEventData = DebugFixtures.getEventData()
-		setCalendarData(debugCalendar.id, debugEventData)
+		if (plasmoid.configuration.debugSampleEvents) {
+			debugCalendar = DebugFixtures.getSampleCalendar()
+			setCalendarData(debugCalendar.id, DebugFixtures.getSampleEventData())
+		} else {
+			debugCalendar = DebugFixtures.getCalendar()
+			setCalendarData(debugCalendar.id, DebugFixtures.getEventData())
+		}
 	}
 
 	// Note: Not in use
@@ -82,7 +85,7 @@ CalendarManager {
 
 	function parseEvent(calendar, event) {
 		event.description = event.description || ""
-		event.backgroundColor = calendar.backgroundColor
+		event.backgroundColor = event.backgroundColor || calendar.backgroundColor
 		event.canEdit = true
 	}
 
