@@ -34,6 +34,9 @@
 * Fix the Google access token's expiry time overflowing its 32-bit config field, which made
   every token look expired and caused a token refresh before every single Google request.
 * Fix the clock's hover tooltip showing as a tiny empty box on Plasma 6.
+* State the licence explicitly, the same way as KDE projects: GPL-2.0-only OR GPL-3.0-only OR
+  LicenseRef-KDE-Accepted-GPL, with the texts in `LICENSES/` (plus the bundled Weather Icons
+  font's SIL OFL 1.1) and a root `LICENSE` so GitHub detects it.
 * Fix Google API errors other than "could not connect" never being shown in the popup
   (the error body was never parsed), and Google Tasks errors crashing with a
   ReferenceError (its error handler was never defined).

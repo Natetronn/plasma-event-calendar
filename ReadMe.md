@@ -10,7 +10,7 @@ This `plasma6` branch is a Plasma 6 / Qt6 port maintained by Nathan Doyle
 ([@Natetronn](https://github.com/Natetronn/plasma-applet-eventcalendar)), built on top of
 [Chris Holland's](https://github.com/Zren) (@Zren, the original author) own `plasma6`
 work-in-progress branch and `kpac` porting tool. See [Changelog.md](Changelog.md) for what
-changed. It remains licensed under the GPL, same as upstream.
+changed. See [License](#license) below.
 
 ```
 git clone -b plasma6 https://github.com/Natetronn/plasma-applet-eventcalendar.git eventcalendar
@@ -86,4 +86,10 @@ sh ./uninstall
 3. After the settings window says it's synched, click apply.
 4. Go to the Weather Tab > Enter your city id for OpenWeatherMap. If their search can't find your city, try googling it with [site:openweathermap.org/city](https://www.google.ca/search?q=site%3Aopenweathermap.org%2Fcity+toronto).
 
+## License
 
+GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL (the usual KDE licence: GPL version 2 or 3, or a later version accepted by KDE e.V.). See [`LICENSES/`](LICENSES/); [`LICENSE`](LICENSE) is the GPL-2.0 text. The widget's metadata names GPL-2.0, since Plasma's About page can only show a single licence.
+
+The original widget by Chris Holland ([@Zren](https://github.com/Zren/plasma-applet-eventcalendar)) was released under the GPL without naming a version, and the files adapted from KDE's Plasma calendar (`MonthView.qml`, `DaysCalendar.qml`, `DayDelegate.qml`, `ClockView.qml`) are GPL version 2 or later; their original copyright headers are kept as-is.
+
+The bundled [Weather Icons](https://erikflowers.github.io/weather-icons/) font (`package/contents/fonts/weathericons-regular-webfont.ttf`) by Erik Flowers and Lukas Bischoff is licensed separately under the SIL Open Font License 1.1; see [`LICENSES/OFL-1.1.txt`](LICENSES/OFL-1.1.txt).
