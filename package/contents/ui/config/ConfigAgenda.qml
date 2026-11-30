@@ -109,7 +109,7 @@ ConfigPage {
 		}
 		ConfigCheckBox {
 			configKey: 'agendaShowEventHangoutLink'
-			text: i18n("Google Hangouts link")
+			text: i18n("Video call link (Google Meet)")
 		}
 		ConfigRadioButtonGroup {
 			id: clickEventGroup

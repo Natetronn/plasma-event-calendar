@@ -51,7 +51,10 @@ Item {
 	property int agendaWeatherColumnWidth: 60 * Screen.devicePixelRatio
 	property int agendaWeatherIconSize: plasmoid.configuration.agendaWeatherIconHeight * Screen.devicePixelRatio
 	property int agendaDateColumnWidth: 50 * Screen.devicePixelRatio + agendaColumnSpacing * 2
-	property int eventIndicatorWidth: 2 * Screen.devicePixelRatio
+	property int eventIndicatorWidth: (modernAgenda ? 4 : 2) * Screen.devicePixelRatio
+	// The redesigned layouts' agenda: day headings above each day, a time column before each event.
+	readonly property bool modernAgenda: plasmoid.configuration.popupLayout !== 'classic'
+	readonly property int agendaTimeColumnWidth: Kirigami.Units.gridUnit * 4
 
 	property int agendaFontSize: plasmoid.configuration.agendaFontSize === 0 ? Kirigami.Theme.defaultFont.pixelSize : plasmoid.configuration.agendaFontSize * Screen.devicePixelRatio
 

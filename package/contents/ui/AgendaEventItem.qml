@@ -103,9 +103,32 @@ LinkRect {
 		anchors.right: parent.right
 		spacing: 4 * Screen.devicePixelRatio
 
+		// Redesigned layouts: the start time (or "All day") in its own column.
+		PlasmaComponents3.Label {
+			visible: appletConfig.modernAgenda && !editEventForm.visible
+			Layout.preferredWidth: appletConfig.agendaTimeColumnWidth
+			Layout.alignment: Qt.AlignTop
+			horizontalAlignment: Text.AlignRight
+			text: {
+				if (isAllDay || !model.startDateTime) {
+					return i18n("All day")
+				}
+				if (!Shared.isSameDate(model.startDateTime, agendaItemDate)) {
+					return i18nc("event continues from an earlier day", "Continues")
+				}
+				return LocaleFuncs.formatEventTime(model.startDateTime, { clock24h: appletConfig.clock24h })
+			}
+			color: eventItemInProgress ? inProgressColor : Kirigami.Theme.textColor
+			opacity: eventItemInProgress ? 1 : 0.7
+			font.pointSize: -1
+			font.pixelSize: appletConfig.agendaFontSize
+			elide: Text.ElideRight
+		}
+
 		Rectangle {
 			implicitWidth: appletConfig.eventIndicatorWidth
 			Layout.fillHeight: true
+			radius: appletConfig.modernAgenda ? width / 2 : 0
 			color: model.backgroundColor || Kirigami.Theme.textColor
 		}
 
@@ -139,6 +162,23 @@ LinkRect {
 			PlasmaComponents3.Label {
 				id: eventDateTime
 				text: {
+					if (appletConfig.modernAgenda) {
+						// The time is already in the time column: show how long it is, or for an
+						// all-day event which calendar it's from, plus the location.
+						var parts = []
+						if (isAllDay || !model.startDateTime || !model.endDateTime) {
+							var calendar = eventModel.getCalendar(model.calendarId)
+							if (calendar && calendar.summary) {
+								parts.push(calendar.summary)
+							}
+						} else {
+							parts.push(LocaleFuncs.formatDurationLong((model.endDateTime - model.startDateTime) / 60000))
+						}
+						if (model.location) {
+							parts.push(model.location)
+						}
+						return parts.join(" · ")
+					}
 					if (model.location) {
 						return eventTimestamp + " | " + model.location
 					} else {
@@ -150,7 +190,7 @@ LinkRect {
 				font.pointSize: -1
 				font.pixelSize: appletConfig.agendaFontSize
 				font.weight: eventItemInProgress ? inProgressFontWeight : Font.Normal
-				visible: !editEventForm.visible && !isCondensed
+				visible: !editEventForm.visible && !isCondensed && text
 			}
 
 			Item {
@@ -217,10 +257,10 @@ LinkRect {
 						) {
 							return model.conferenceData.conferenceSolution.name
 						} else {
-							return i18n("Hangout")
+							return i18n("Video call")
 						}
 					}
-					icon.source: plasmoid.file("", "icons/hangouts.svg")
+					icon.name: "camera-video"
 					onClicked: Qt.openUrlExternally(externalLink)
 				}
 			}

@@ -58,6 +58,13 @@ LinkRect {
 		anchors.right: parent.right
 		spacing: 4 * Screen.devicePixelRatio
 
+		// Redesigned layouts: the checkbox sits at the right of the time column, so task
+		// titles line up with event titles (the extra item stands in for the colour bar).
+		Item {
+			visible: appletConfig.modernAgenda && !editTaskForm.visible
+			Layout.preferredWidth: appletConfig.agendaTimeColumnWidth - taskCheckBox.implicitWidth
+		}
+
 		PlasmaComponents3.CheckBox {
 			id: taskCheckBox
 			Layout.alignment: Qt.AlignTop
@@ -83,6 +90,8 @@ LinkRect {
 				id: taskTitle
 				text: model.title
 				color: Kirigami.Theme.textColor
+				font.strikeout: appletConfig.modernAgenda && model.isCompleted
+				opacity: appletConfig.modernAgenda && model.isCompleted ? 0.6 : 1
 				font.pointSize: -1
 				font.pixelSize: appletConfig.agendaFontSize
 				visible: !editTaskForm.visible

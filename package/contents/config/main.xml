@@ -4,6 +4,12 @@
 
 
 	<group name="General">
+		<entry name="popupLayout" type="string">
+			<!-- "standard" (month + forecast beside the agenda, footer toolbar), "compact"
+			     (one narrow column with Agenda / Month / Timer tabs), or "classic" (the original
+			     Event Calendar layout, kept only while the new layouts are being finished). -->
+			<default>standard</default>
+		</entry>
 		<entry name="debugSampleEvents" type="bool">
 			<!-- Hidden, for screenshots: show only made-up sample events (code/DebugFixtures.js),
 			     never the user's real calendars. Takes effect after plasmashell restarts. -->

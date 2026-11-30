@@ -48,9 +48,61 @@ GridLayout {
 	// readonly property bool isCurrentItem: 0 <= scrollOffset && scrollOffset < height
 	// onItemOffsetChanged: console.log(index, 'itemOffset', itemOffset)
 
+	// Redesigned layouts: one heading per day ("Today · Monday 30 November") with a divider and
+	// an add-event button, instead of the old weather and date columns.
+	RowLayout {
+		id: dayHeading
+		visible: appletConfig.modernAgenda
+		Layout.row: 0
+		Layout.column: 0
+		Layout.columnSpan: 3
+		Layout.fillWidth: true
+		spacing: Kirigami.Units.smallSpacing
+
+		PlasmaComponents3.Label {
+			text: {
+				var dayText = Qt.formatDate(agendaItemDate, i18nc("agenda day heading date format", "dddd d MMMM"))
+				if (agendaItemIsToday) {
+					return i18nc("agenda heading for today, %1 = date", "Today · %1", dayText)
+				}
+				var tomorrow = new Date(timeModel.currentTime)
+				tomorrow.setDate(tomorrow.getDate() + 1)
+				if (Shared.isSameDate(tomorrow, agendaItemDate)) {
+					return i18nc("agenda heading for tomorrow, %1 = date", "Tomorrow · %1", dayText)
+				}
+				return dayText
+			}
+			font.weight: Font.Bold
+			font.pixelSize: appletConfig.agendaFontSize
+			color: agendaItemIsToday ? Kirigami.Theme.highlightColor : Kirigami.Theme.textColor
+		}
+		Rectangle {
+			Layout.fillWidth: true
+			Layout.alignment: Qt.AlignVCenter
+			implicitHeight: 1
+			color: Qt.alpha(Kirigami.Theme.textColor, 0.12)
+		}
+		PlasmaComponents3.ToolButton {
+			icon.name: "list-add"
+			display: PlasmaComponents3.AbstractButton.IconOnly
+			text: i18n("New event")
+			implicitWidth: Kirigami.Units.iconSizes.small + Kirigami.Units.smallSpacing * 2
+			implicitHeight: implicitWidth
+			onClicked: newEventForm.active = !newEventForm.active
+			PlasmaComponents3.ToolTip.text: text
+			PlasmaComponents3.ToolTip.visible: hovered
+			PlasmaComponents3.ToolTip.delay: Kirigami.Units.toolTipDelay
+		}
+	}
+
+	function openNewEventForm() {
+		newEventForm.active = true
+	}
+
 	LinkRect {
-		visible: agendaModel.showDailyWeather
+		visible: agendaModel.showDailyWeather && !appletConfig.modernAgenda
 		Layout.alignment: Qt.AlignTop
+		Layout.row: 1
 		Layout.column: weatherOnRight ? 2 : 0
 		Layout.minimumWidth: appletConfig.agendaDateColumnWidth
 		implicitWidth: itemWeatherColumn.implicitWidth
@@ -121,7 +173,9 @@ GridLayout {
 	}
 
 	LinkRect {
+		visible: !appletConfig.modernAgenda
 		Layout.alignment: Qt.AlignTop
+		Layout.row: 1
 		Layout.column: weatherOnRight ? 0 : 1
 		implicitWidth: appletConfig.agendaDateColumnWidth
 
@@ -175,7 +229,9 @@ GridLayout {
 
 	ColumnLayout {
 		Layout.alignment: Qt.AlignTop | Qt.AlignLeft
+		Layout.row: 1
 		Layout.column: weatherOnRight ? 1 : 2
+		Layout.fillWidth: appletConfig.modernAgenda
 		spacing: appletConfig.agendaEventSpacing
 
 		NewEventForm {

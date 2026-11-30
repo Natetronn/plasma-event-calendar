@@ -37,6 +37,10 @@ last release was v76 (below). By Nathan Doyle (@Natetronn).
 
 ### Since the port
 
+* New agenda style: a heading per day ("Today · Monday 30 November") with an add-event button,
+  start times in their own column, and each event's length (or, for all-day events, its
+  calendar) underneath. Completed tasks are struck through. Google Meet links get a video
+  icon instead of the old Hangouts logo.
 * New month style: rounded day cells, today tinted and outlined in the accent colour, the
   selected day outlined, and event days marked with dots in their calendars' colours (the
   old corner triangles are still an option). The title reads "November 2026".

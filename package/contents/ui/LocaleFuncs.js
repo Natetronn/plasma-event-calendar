@@ -99,3 +99,17 @@ function durationShortFormat(nSeconds) {
 	}
 	return str
 }
+
+// "15 min", "1 hour", "1 h 30 min", "3 hours": an event's length, for the agenda's detail line.
+function formatDurationLong(minutes) {
+	minutes = Math.round(minutes)
+	if (minutes < 60) {
+		return i18np("%1 min", "%1 min", minutes)
+	}
+	var hours = Math.floor(minutes / 60)
+	var rest = minutes % 60
+	if (rest === 0) {
+		return i18np("%1 hour", "%1 hours", hours)
+	}
+	return i18nc("duration: hours, minutes", "%1 h %2 min", hours, rest)
+}
