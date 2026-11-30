@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/logo.svg" width="128" alt="Event Calendar logo"></p>
+
 # Event Calendar
 
 A KDE Plasma 6 widget: a clock with a popup calendar, agenda and weather forecast that syncs with

@@ -34,6 +34,8 @@
 * Fix the Google access token's expiry time overflowing its 32-bit config field, which made
   every token look expired and caused a token refresh before every single Google request.
 * Fix the clock's hover tooltip showing as a tiny empty box on Plasma 6.
+* New logo (in the style of plasma-audio-device-switcher's), used as the widget's icon in
+  Add Widgets and on its About page.
 * State the licence explicitly, the same way as KDE projects: GPL-2.0-only OR GPL-3.0-only OR
   LicenseRef-KDE-Accepted-GPL, with the texts in `LICENSES/` (plus the bundled Weather Icons
   font's SIL OFL 1.1) and a root `LICENSE` so GitHub detects it.

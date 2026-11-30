@@ -24,7 +24,7 @@
 		"Description[ru]": "Календарь событий с погодой и синхронизацией с Google Calendar",
 		"Description[sl]": "Vtičnik za koledar z dnevnim redom in vremensko napovedjo, ki se usklajuje z Googlovim koledarjem.",
 		"Description[sv]": "Plasmoid för kalender och agenda med väder som synkroniseras med Google Kalender.",
-		"Icon": "view-calendar",
+		"Icon": "/icons/logo.png",
 		"Id": "org.kde.plasma.eventcalendar",
 		"License": "GPL-2.0",
 		"Name": "Event Calendar",
