@@ -1,6 +1,8 @@
 import QtQuick
 import QtQuick.Controls as QQC2
 import QtQuick.Layouts
+import org.kde.kirigami as Kirigami
+import org.kde.kcmutils as KCM
 
 import org.kde.kitemmodels as KItemModels
 import org.kde.plasma.workspace.timezoneselector as Workspace
@@ -11,11 +13,25 @@ import "../lib"
 // Plasma 6 removed org.kde.plasma.private.digitalclock's TimeZoneModel/TimeZoneFilterProxy,
 // so this is rebuilt on top of Workspace.TimeZoneUtils.availableTimeZoneIds(), the only public
 // P6 API for listing IANA time zone ids.
-ColumnLayout { // ConfigPage creates a binding loop when a child uses fillHeight
+// A list page like Plasma's own Holidays page: search in the header, the list, and the display
+// option in the footer.
+KCM.ScrollViewKCM {
 	id: page
 
-	MessageWidget {
-		id: messageWidget
+	header: ColumnLayout {
+		spacing: Kirigami.Units.smallSpacing
+
+		MessageWidget {
+			id: messageWidget
+			Layout.fillWidth: true
+		}
+
+		Kirigami.SearchField {
+			id: filter
+			Layout.fillWidth: true
+			placeholderText: i18n("Search time zones…")
+			onTextChanged: filteredTimeZoneListModel.invalidateFilter()
+		}
 	}
 
 	ListModel { id: timeZoneListModel }
@@ -90,59 +106,63 @@ ColumnLayout { // ConfigPage creates a binding loop when a child uses fillHeight
 		}
 	}
 
-	QQC2.TextField {
-		id: filter
-		Layout.fillWidth: true
-		placeholderText: i18n("Search Time Zones")
-		onTextChanged: filteredTimeZoneListModel.invalidateFilter()
-	}
+	view: ListView {
+		id: timeZoneView
+		model: filteredTimeZoneListModel
+		clip: true
+		reuseItems: true
 
-	QQC2.ScrollView {
-		Layout.fillWidth: true
-		Layout.fillHeight: true
+		delegate: QQC2.ItemDelegate {
+			id: tzDelegate
+			width: timeZoneView.width
+			// Clicking anywhere on the row toggles it (toggle() doesn't emit the checkbox's toggled()).
+			onClicked: {
+				checkBox.toggle()
+				setChecked(model.tzid, checkBox.checked)
+			}
 
-		ListView {
-			id: timeZoneView
-			model: filteredTimeZoneListModel
-			clip: true
+			contentItem: RowLayout {
+				spacing: Kirigami.Units.largeSpacing
 
-			delegate: QQC2.ItemDelegate {
-				width: timeZoneView.width
+				QQC2.CheckBox {
+					id: checkBox
+					checked: model.checked
+					activeFocusOnTab: false // only let the ListView as a whole get focus
+					onToggled: setChecked(model.tzid, checked)
+				}
+				ColumnLayout {
+					Layout.fillWidth: true
+					spacing: 0
 
-				contentItem: RowLayout {
-					QQC2.CheckBox {
-						checked: model.checked
-						activeFocusOnTab: false // only let the ListView as a whole get focus
-						onToggled: setChecked(model.tzid, checked)
-					}
 					QQC2.Label {
-						text: model.city
-						Layout.preferredWidth: 200
-					}
-					QQC2.Label {
-						text: model.region
-						Layout.preferredWidth: 200
-					}
-					QQC2.Label {
-						text: model.comment
 						Layout.fillWidth: true
-						color: Qt.rgba(0, 0, 0, 0.5)
+						text: model.city
+						elide: Text.ElideRight
+					}
+					QQC2.Label {
+						Layout.fillWidth: true
+						text: model.region ? model.region + " · " + model.comment : model.comment
+						elide: Text.ElideRight
+						font: Kirigami.Theme.smallFont
+						color: Kirigami.Theme.disabledTextColor
 					}
 				}
 			}
 		}
 	}
 
-
 	QQC2.ButtonGroup { id: timezoneDisplayType }
-	RowLayout {
+
+	footer: RowLayout {
+		spacing: Kirigami.Units.largeSpacing
+
 		QQC2.Label {
-			text: i18n("Display time zone as:")
+			text: i18n("Show time zones in the tooltip as:")
 		}
 
 		QQC2.RadioButton {
 			id: timezoneCityRadio
-			text: i18n("Time zone city")
+			text: i18n("City")
 			QQC2.ButtonGroup.group: timezoneDisplayType
 			checked: !plasmoid.configuration.displayTimezoneAsCode
 			onClicked: plasmoid.configuration.displayTimezoneAsCode = false
@@ -150,10 +170,12 @@ ColumnLayout { // ConfigPage creates a binding loop when a child uses fillHeight
 
 		QQC2.RadioButton {
 			id: timezoneCodeRadio
-			text: i18n("Time zone code")
+			text: i18n("Abbreviation (eg. PST)")
 			QQC2.ButtonGroup.group: timezoneDisplayType
 			checked: plasmoid.configuration.displayTimezoneAsCode
 			onClicked: plasmoid.configuration.displayTimezoneAsCode = true
 		}
+
+		Item { Layout.fillWidth: true }
 	}
 }
