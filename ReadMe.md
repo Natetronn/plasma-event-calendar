@@ -1,95 +1,83 @@
 # Event Calendar
 
-https://store.kde.org/p/998901/
+A KDE Plasma 6 widget: a clock with a popup calendar, agenda and weather forecast that syncs with
+Google Calendar and Google Tasks.
 
-Plasmoid for a calendar+agenda with weather that syncs to Google Calendar.
+This is a Plasma 6 port of [Chris Holland's](https://github.com/Zren/plasma-applet-eventcalendar)
+(@Zren) Event Calendar, which was written for Plasma 5 and is no longer maintained. See
+[Changelog.md](Changelog.md) for what changed.
 
-## Plasma 6 fork
+## Features
 
-This `plasma6` branch is a Plasma 6 / Qt6 port maintained by Nathan Doyle
-([@Natetronn](https://github.com/Natetronn/plasma-applet-eventcalendar)), built on top of
-[Chris Holland's](https://github.com/Zren) (@Zren, the original author) own `plasma6`
-work-in-progress branch and `kpac` porting tool. See [Changelog.md](Changelog.md) for what
-changed. See [License](#license) below.
-
-```
-git clone -b plasma6 https://github.com/Natetronn/plasma-applet-eventcalendar.git eventcalendar
-cd eventcalendar
-sh ./install --restart
-```
-
-The rest of this ReadMe describes the original (Plasma 5) applet; most of it — screenshots,
-configuration steps, the KDE Store listing — still applies as-is.
+- **Calendar and agenda**: a month view next to a list of upcoming events, with weather for each day
+- **Google Calendar and Google Tasks**: view, add and edit events; tick off tasks
+- **Plasma's calendar plugins**, such as holidays and astronomical events
+- **Weather**: daily forecast and an hourly meteogram from OpenWeatherMap or Environment Canada
+- **Clock**: customizable panel clock with extra timezones in its tooltip
+- **Timer**: a countdown timer with presets and an optional sound
 
 ## Screenshots
+
+From the original Plasma 5 version; the Plasma 6 port looks much the same.
 
 ![](https://i.imgur.com/qdJ71sb.jpg)
 ![](https://i.imgur.com/Ow8UlFj.jpg)
 
+## Requirements
 
-## A) Install via KDE
+- Plasma 6
+- Python 3, for logging in to Google (a small local script catches Google's login redirect)
 
-1. Right Click Panel > Panel Options > Add Widgets
-2. Get New Widgets > Download New Widgets
-3. Search: Event Calendar
-4. Install
-5. Right Click your current calendar widget > Alternatives
-6. Select Event Calendar
+## Install
 
-## B) Install via GitHub
+### From source
 
-```
-git clone https://github.com/Zren/plasma-applet-eventcalendar.git eventcalendar
-cd eventcalendar
-sh ./install
-```
-
-To update, run the `sh ./update` script. It will run a `git pull` then reinstall the applet. Please note this script will restart plasmashell (so you don't have to relog)!
-
-## C) Install via Package Manager
-
-Some awesome users seemed to have packaged this applet under `plasma5-applets-eventcalendar`.
-
-* Arch: https://aur.archlinux.org/packages/plasma5-applets-eventcalendar/
-* Chakra: https://chakralinux.org/ccr/packages.php?ID=7656
-
-(Old) There's also a russian who's patched the widget with russian translations. It's out of date though, and we now bundle russian translations with the rest.
-
-* ABF: https://abf.rosalinux.ru/victorr2007/plasma5-applet-eventcalendar
-
-## Update to GitHub master
-
-If you're asked to test something, you can do so by installing the latest unreleased code.
-
-Beforehand, uninstall the AUR version if you are running Arch (you can reinstall after testing).
-
-Then install pen the Terminal and run the following commands. Please note the install script will restart plasmashell so that you don't have to relog.
-
-```
-sudo apt install git
-git clone https://github.com/Zren/plasma-applet-eventcalendar.git eventcalendar
+```sh
+git clone https://github.com/Natetronn/plasma-applet-eventcalendar.git eventcalendar
 cd eventcalendar
 sh ./install --restart
 ```
 
-When you've finished testing, you may wish to reinstall the KDE Store or AUR version. First uninstall the widget with the following command, then reinstall your desired version of the widget.
+`install` installs the widget for your user (or upgrades it if it is already installed) with
+`kpackagetool6`, and `--restart` restarts plasmashell so the new version loads. Then add
+**Event Calendar** from **Add Widgets…**, or right-click your current clock → **Show
+Alternatives…**.
 
-```
+To update later, run `sh ./update`, which pulls the latest code and reinstalls.
+
+The KDE Store's "Event Calendar" listing is the original Plasma 5 version, not this port.
+
+### Uninstall
+
+```sh
 sh ./uninstall
 ```
 
 ## Configure
 
-1. Right click the Calendar > Event Calendar Settings > Google Calendar
-2. Follow the numbered steps shown there to create your own free Google OAuth client, then
-   click Login - this opens your browser to Google's login page.
-3. After the settings window says it's synched, click apply.
-4. Go to the Weather Tab > Enter your city id for OpenWeatherMap. If their search can't find your city, try googling it with [site:openweathermap.org/city](https://www.google.ca/search?q=site%3Aopenweathermap.org%2Fcity+toronto).
+1. Right-click the clock → **Configure Event Calendar…** → **Google Calendar**.
+2. Google requires each user to have their own (free) login client. Follow the numbered steps
+   shown there to create one, then click **Login with Google**, which opens your browser.
+3. Choose which calendars and task lists to show, then click **Apply**.
+4. On the **Weather** tab, pick your city. If OpenWeatherMap's search can't find it, try searching
+   the web for [site:openweathermap.org/city](https://www.google.com/search?q=site%3Aopenweathermap.org%2Fcity+toronto)
+   plus your city's name.
+
+## Reporting bugs
+
+Please open an issue on [GitHub](https://github.com/Natetronn/plasma-applet-eventcalendar/issues).
+
+## Credits
+
+Originally created by [Chris Holland](https://github.com/Zren/plasma-applet-eventcalendar)
+(@Zren) for Plasma 5, with contributions from many others (see the git history); the month view
+is adapted from KDE's Plasma calendar. Ported to Plasma 6 and maintained by Nathan Doyle, building
+on Chris Holland's own unfinished `plasma6` branch and `kpac` porting tool.
 
 ## License
 
 GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL (the usual KDE licence: GPL version 2 or 3, or a later version accepted by KDE e.V.). See [`LICENSES/`](LICENSES/); [`LICENSE`](LICENSE) is the GPL-2.0 text. The widget's metadata names GPL-2.0, since Plasma's About page can only show a single licence.
 
-The original widget by Chris Holland ([@Zren](https://github.com/Zren/plasma-applet-eventcalendar)) was released under the GPL without naming a version, and the files adapted from KDE's Plasma calendar (`MonthView.qml`, `DaysCalendar.qml`, `DayDelegate.qml`, `ClockView.qml`) are GPL version 2 or later; their original copyright headers are kept as-is.
+The original widget by Chris Holland was released under the GPL without naming a version, and the files adapted from KDE's Plasma calendar (`MonthView.qml`, `DaysCalendar.qml`, `DayDelegate.qml`, `ClockView.qml`) are GPL version 2 or later; their original copyright headers are kept as-is.
 
 The bundled [Weather Icons](https://erikflowers.github.io/weather-icons/) font (`package/contents/fonts/weathericons-regular-webfont.ttf`) by Erik Flowers and Lukas Bischoff is licensed separately under the SIL Open Font License 1.1; see [`LICENSES/OFL-1.1.txt`](LICENSES/OFL-1.1.txt).
