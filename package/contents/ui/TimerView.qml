@@ -50,8 +50,8 @@ Item {
 						return 'chronometer-start'
 					}
 				}
-				icon.width: Kirigami.Units.iconSizes.large
-				icon.height: Kirigami.Units.iconSizes.large
+				icon.width: appletConfig.modernAgenda ? Kirigami.Units.iconSizes.medium : Kirigami.Units.iconSizes.large
+				icon.height: icon.width
 				font.pointSize: -1
 				font.pixelSize: appletConfig.timerClockFontHeight
 				Layout.alignment: Qt.AlignVCenter

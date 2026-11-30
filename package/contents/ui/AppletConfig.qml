@@ -58,7 +58,7 @@ Item {
 
 	property int agendaFontSize: plasmoid.configuration.agendaFontSize === 0 ? Kirigami.Theme.defaultFont.pixelSize : plasmoid.configuration.agendaFontSize * Screen.devicePixelRatio
 
-	property int timerClockFontHeight: 40 * Screen.devicePixelRatio
+	property int timerClockFontHeight: (modernAgenda ? 30 : 40) * Screen.devicePixelRatio
 	property int timerButtonWidth: 48 * Screen.devicePixelRatio
 
 	property int meteogramIconSize: 24 * Screen.devicePixelRatio

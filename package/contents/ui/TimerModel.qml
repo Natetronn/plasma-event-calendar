@@ -14,14 +14,11 @@ QtObject {
 	signal timerFinished()
 
 	property var defaultTimers: [
-		{ seconds: 30 },
 		{ seconds: 60 },
 		{ seconds: 5 * 60 },
 		{ seconds: 10 * 60 },
 		{ seconds: 15 * 60 },
-		{ seconds: 20 * 60 },
 		{ seconds: 30 * 60 },
-		{ seconds: 45 * 60 },
 		{ seconds: 60 * 60 },
 	]
 
