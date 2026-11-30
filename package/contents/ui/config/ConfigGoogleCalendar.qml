@@ -68,8 +68,10 @@ ConfigPage {
 					tasklistId: item.id,
 					name: item.title,
 					description: '',
-					backgroundColor: Kirigami.Theme.highlightColor.toString(),
-					foregroundColor: Kirigami.Theme.highlightedTextColor.toString(),
+					// Google Tasks' own blue (the theme's highlight colour isn't available here, so
+					// this used to come out black).
+					backgroundColor: "#1a73e8",
+					foregroundColor: "#ffffff",
 					show: isShown,
 					isReadOnly: false,
 				})
@@ -92,7 +94,7 @@ ConfigPage {
 		visible: googleLoginManager.isLoggedIn
 		QQC2.Label {
 			Layout.fillWidth: true
-			text: i18n("Currently Synched.")
+			text: i18n("Logged in. Your calendars sync automatically.")
 			color: readablePositiveTextColor
 			wrapMode: Text.Wrap
 		}
@@ -113,10 +115,24 @@ ConfigPage {
 
 		QQC2.Label {
 			Layout.fillWidth: true
-			text: i18n("Google no longer allows widgets to share one login client, so you need your own (free). Follow these steps in order:")
-			color: readableNegativeTextColor
+			text: i18n("Google requires each user to have their own (free) login client. Set one up once in Google Cloud, then paste its Client ID and Client Secret below.")
 			wrapMode: Text.Wrap
 		}
+
+		// The console walkthrough folds away once a Client ID has been entered.
+		QQC2.ToolButton {
+			id: setupStepsToggle
+			checkable: true
+			checked: !plasmoid.configuration.latestClientId
+			icon.name: checked ? "arrow-down" : "arrow-right"
+			text: i18n("Setup steps in Google Cloud (about 5 minutes)")
+		}
+
+		ColumnLayout {
+			visible: setupStepsToggle.checked
+			Layout.fillWidth: true
+			Layout.leftMargin: Kirigami.Units.gridUnit
+			spacing: Kirigami.Units.smallSpacing
 
 		LinkText {
 			Layout.fillWidth: true
@@ -155,8 +171,14 @@ ConfigPage {
 			text: i18n("7. Copy the Client ID and Client Secret it shows you into the two fields below.")
 			wrapMode: Text.Wrap
 		}
+		} // setup steps
+
 		RowLayout {
-			QQC2.Label { text: i18n("Client ID:") }
+			QQC2.Label {
+				text: i18n("Client ID:")
+				Layout.preferredWidth: clientSecretLabel.implicitWidth
+				horizontalAlignment: Text.AlignRight
+			}
 			ConfigString {
 				configKey: 'latestClientId'
 				placeholderText: i18n("Eg: 1234567890-abc...xyz.apps.googleusercontent.com")
@@ -164,7 +186,10 @@ ConfigPage {
 			}
 		}
 		RowLayout {
-			QQC2.Label { text: i18n("Client Secret:") }
+			QQC2.Label {
+				id: clientSecretLabel
+				text: i18n("Client Secret:")
+			}
 			ConfigString {
 				configKey: 'latestClientSecret'
 				placeholderText: i18n("Eg: GOCSPX-...")
@@ -172,10 +197,6 @@ ConfigPage {
 			}
 		}
 
-		QQC2.Label {
-			Layout.fillWidth: true
-			text: i18n("8. Login:")
-		}
 		RowLayout {
 			QQC2.Button {
 				text: googleLoginManager.loggingIn ? i18n("Waiting for browser…") : i18n("Login with Google")
