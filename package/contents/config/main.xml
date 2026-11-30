@@ -309,9 +309,6 @@
 		<entry name="eventsPollInterval" type="uint">
 			<default>20</default>
 		</entry>
-		<entry name="icalCalendarList" type="string" stringType="base64json">
-			<default></default>
-		</entry>
 		<entry name="eventReminderNotificationEnabled" type="bool">
 			<default>true</default>
 		</entry>

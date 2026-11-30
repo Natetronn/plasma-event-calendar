@@ -17,7 +17,6 @@ CalendarManager {
 		bindSignals(googleCalendarManager)
 		bindSignals(googleTasksManager)
 		bindSignals(plasmaCalendarManager)
-		// bindSignals(icalManager)
 		// bindSignals(debugCalendarManager)
 	}
 
@@ -73,10 +72,6 @@ CalendarManager {
 	}
 
 	//---
-	ICalManager {
-		id: icalManager
-		calendarList: appletConfig.icalCalendarList.value
-	}
 
 	DebugCalendarManager { id: debugCalendarManager }
 

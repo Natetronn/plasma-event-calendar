@@ -61,14 +61,6 @@ Item {
 	property int meteogramIconSize: 24 * Screen.devicePixelRatio
 	property int meteogramColumnWidth: 32 * Screen.devicePixelRatio // weatherIconSize = 32px (height = 24px but most icons are landscape)
 
-	property QtObject icalCalendarList: Base64Json {
-		configKey: 'icalCalendarList'
-	}
-
-	property ListModel icalCalendarListModel: Base64JsonListModel {
-		configKey: 'icalCalendarList'
-	}
-
 	readonly property string clockFontFamily: plasmoid.configuration.clockFontFamily || Kirigami.Theme.defaultFont.family
 
 	readonly property int lineWeight1: plasmoid.configuration.clockLineBold1 ? Font.Bold : Font.Normal

@@ -48,12 +48,6 @@ ConfigModel {
 		source: "config/ConfigEvents.qml"
 	}
 	ConfigCategory {
-		name: i18n("ICalendar (.ics)")
-		icon: "text-calendar"
-		source: "config/ConfigICal.qml"
-		visible: plasmoid.configuration.debugging
-	}
-	ConfigCategory {
 		name: i18n("Google Calendar")
 		icon: Qt.resolvedUrl("../icons/google_calendar_96px.png")
 		source: "config/ConfigGoogleCalendar.qml"

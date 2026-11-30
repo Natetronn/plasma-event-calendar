@@ -69,6 +69,7 @@ last release was v76 (below). By Nathan Doyle (@Natetronn).
 * State the licence explicitly, the same way as KDE projects: GPL-2.0-only OR GPL-3.0-only OR
   LicenseRef-KDE-Accepted-GPL, with the texts in `LICENSES/` (plus the bundled Weather Icons
   font's SIL OFL 1.1) and a root `LICENSE` so GitHub detects it.
+* Remove the unfinished, never-enabled iCal (.ics) calendar source and other dead files.
 * Tidy the repository: README.md/CHANGELOG.md names, `install.sh` (with a `--restart` that
   also works when plasmashell runs outside systemd) and `pack.sh` replace the old `install`,
   `uninstall`, `update` and `build` scripts, `kpac` moves to `tools/`, and GitHub gets a bug

@@ -21,12 +21,6 @@ ConfigPage {
 
 	ConfigSection {
 		QQC2.CheckBox {
-			text: i18n("ICalendar (.ics)")
-			checked: true
-			enabled: false
-			visible: plasmoid.configuration.debugging
-		}
-		QQC2.CheckBox {
 			text: i18n("Google Calendar")
 			checked: true
 			enabled: false
