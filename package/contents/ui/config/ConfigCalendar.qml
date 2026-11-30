@@ -100,8 +100,8 @@ ConfigPage {
 			configKey: 'monthEventBadgeType'
 			label: i18n("Event Badge:")
 			model: [
-				{ value: 'theme', text: i18n("Theme") },
 				{ value: 'dots', text: i18n("Dots (3 Maximum)") },
+				{ value: 'theme', text: i18n("Theme") },
 				{ value: 'bottomBar', text: i18n("Bottom Bar (Event Color)") },
 				{ value: 'bottomBarHighlight', text: i18n("Bottom Bar (Highlight)") },
 				{ value: 'count', text: i18n("Count") },
@@ -131,6 +131,7 @@ ConfigPage {
 			configKey: 'monthTodayStyle'
 			label: i18n("Today:")
 			model: [
+				{ value: 'modern', text: i18n("Accent Outline") },
 				{ value: 'theme', text: i18n("Solid Color (Inverted)") },
 				{ value: 'bigNumber', text: i18n("Big Number") },
 			]

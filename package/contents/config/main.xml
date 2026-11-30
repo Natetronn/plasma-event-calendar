@@ -194,10 +194,10 @@
 			<default>GoogleCalWeb</default>
 		</entry>
 		<entry name="monthEventBadgeType" type="string">
-			<default>theme</default>
+			<default>dots</default>
 		</entry>
 		<entry name="monthTodayStyle" type="string">
-			<default>theme</default>
+			<default>modern</default>
 		</entry>
 		<entry name="monthCellRadius" type="double">
 			<default>0</default>

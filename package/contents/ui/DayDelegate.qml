@@ -70,14 +70,37 @@ MouseArea {
 		// label.font.pixelSize = Math.max(Kirigami.Theme.smallFont.pixelSize, Math.floor(daysCalendar.cellHeight / 3))
 	}
 
+	// "modern" (the default): rounded, slightly inset cells; today tinted with the accent
+	// colour and outlined in it, the selected day outlined, a soft hover fill.
+	readonly property bool modernStyle: todayStyle == "modern"
+	Rectangle {
+		id: modernCell
+		visible: dayStyle.modernStyle
+		anchors.fill: parent
+		anchors.margins: Math.max(1, Math.round(Kirigami.Units.smallSpacing / 2))
+		radius: Kirigami.Units.cornerRadius
+		color: {
+			if (today) {
+				return Qt.alpha(Kirigami.Theme.highlightColor, dayStyle.containsMouse ? 0.32 : 0.22)
+			} else if (dayStyle.containsMouse) {
+				return Qt.alpha(Kirigami.Theme.textColor, 0.08)
+			} else {
+				return "transparent"
+			}
+		}
+		border.width: (today || selected) ? 1 : 0
+		border.color: today ? Kirigami.Theme.highlightColor : Qt.alpha(Kirigami.Theme.textColor, 0.4)
+		Behavior on color { ColorAnimation { duration: Kirigami.Units.shortDuration } }
+	}
+
 	Rectangle {
 		id: todayRect
+		visible: !dayStyle.modernStyle && todayStyle == "theme"
 		anchors.fill: parent
 		// anchors.centerIn: parent
 		// width: Math.min(parent.width, parent.height)
 		// height: width
 		// radius: width / 2
-		visible: todayStyle == "theme"
 		opacity: {
 			if (selected && today) {
 				return 0.6
@@ -94,6 +117,7 @@ MouseArea {
 
 	Rectangle {
 		id: highlightDate
+		visible: !dayStyle.modernStyle
 		anchors.fill: parent
 		// anchors.centerIn: parent
 		// width: Math.min(parent.width, parent.height)
@@ -172,6 +196,8 @@ MouseArea {
 			fill: parent
 			margins: Kirigami.Units.smallSpacing
 		}
+		// Modern style: the number sits a little above centre, leaving room for the dots below.
+		anchors.bottomMargin: dayStyle.modernStyle ? Math.round(dayStyle.height * 0.22) : Kirigami.Units.smallSpacing
 		horizontalAlignment: Text.AlignHCenter
 		verticalAlignment: Text.AlignVCenter
 		text: model.label || dayNumber
@@ -189,9 +215,12 @@ MouseArea {
 		// This is to avoid the "Both point size and
 		// pixel size set. Using pixel size" warnings
 		font.pointSize: -1
+		font.weight: (today && dayStyle.modernStyle) ? Font.Bold : Font.Normal
 		color: {
 			if (today) {
-				if (todayStyle == "bigNumber") {
+				if (todayStyle == "modern") {
+					return Kirigami.Theme.textColor
+				} else if (todayStyle == "bigNumber") {
 					if (dayStyle.containsMouse || dayStyle.selected) {
 						return Kirigami.Theme.textColor
 					} else {

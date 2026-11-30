@@ -371,7 +371,7 @@ PinchArea {
 						if (plasmoid.configuration.monthCurrentCustomTitleFormat) {
 							dateFormat = plasmoid.configuration.monthCurrentCustomTitleFormat
 						} else {
-							dateFormat = i18nc("calendar title format for current month", "MMMM d, yyyy")
+							dateFormat = i18nc("calendar title format for current month", "MMMM yyyy")
 						}
 						text = Qt.formatDateTime(today, dateFormat)
 						return text

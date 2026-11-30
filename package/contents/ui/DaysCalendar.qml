@@ -414,6 +414,7 @@ Item {
 				todayStyle: {
 					switch (daysCalendar.todayStyle) {
 						case 'bigNumber':
+						case 'modern':
 							return daysCalendar.todayStyle
 
 						case 'theme':
