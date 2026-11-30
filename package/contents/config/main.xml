@@ -65,10 +65,10 @@
 			<default>RunCommands</default>
 		</entry>
 		<entry name="clockMouseWheelUp" type="string">
-			<default>qdbus org.kde.kglobalaccel /component/kmix invokeShortcut "increase_volume"</default>
+			<default>dbus-send --session --dest=org.kde.kglobalaccel /component/kmix org.kde.kglobalaccel.Component.invokeShortcut string:increase_volume</default>
 		</entry>
 		<entry name="clockMouseWheelDown" type="string">
-			<default>qdbus org.kde.kglobalaccel /component/kmix invokeShortcut "decrease_volume"</default>
+			<default>dbus-send --session --dest=org.kde.kglobalaccel /component/kmix org.kde.kglobalaccel.Component.invokeShortcut string:decrease_volume</default>
 		</entry>
 		<entry name="showOutlines" type="bool">
 			<default>true</default>
@@ -130,10 +130,10 @@
 			<default>0</default>
 		</entry>
 		<entry name="clock_mousewheel_up" type="string">
-			<default>qdbus org.kde.kglobalaccel /component/kmix invokeShortcut "increase_volume"</default>
+			<default>dbus-send --session --dest=org.kde.kglobalaccel /component/kmix org.kde.kglobalaccel.Component.invokeShortcut string:increase_volume</default>
 		</entry>
 		<entry name="clock_mousewheel_down" type="string">
-			<default>qdbus org.kde.kglobalaccel /component/kmix invokeShortcut "decrease_volume"</default>
+			<default>dbus-send --session --dest=org.kde.kglobalaccel /component/kmix org.kde.kglobalaccel.Component.invokeShortcut string:decrease_volume</default>
 		</entry>
 		<entry name="show_outlines" type="bool">
 			<default>true</default>

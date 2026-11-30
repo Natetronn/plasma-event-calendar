@@ -280,9 +280,10 @@ ConfigPage {
 			QQC2.RadioButton {
 				QQC2.ButtonGroup.group: clockMousewheelGroup
 				checked: false
-				text: i18n("Volume (UI) (qdbus)")
-				property string upCommand:   'qdbus org.kde.kglobalaccel /component/kmix invokeShortcut "increase_volume"'
-				property string downCommand: 'qdbus org.kde.kglobalaccel /component/kmix invokeShortcut "decrease_volume"'
+				text: i18n("Volume, with Plasma's on-screen display")
+				// dbus-send ships with D-Bus everywhere; "qdbus" is "qdbus6" on many Plasma 6 systems.
+				property string upCommand:   'dbus-send --session --dest=org.kde.kglobalaccel /component/kmix org.kde.kglobalaccel.Component.invokeShortcut string:increase_volume'
+				property string downCommand: 'dbus-send --session --dest=org.kde.kglobalaccel /component/kmix org.kde.kglobalaccel.Component.invokeShortcut string:decrease_volume'
 				onClicked: setMouseWheelCommands(upCommand, downCommand)
 			}
 		}

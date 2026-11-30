@@ -37,6 +37,8 @@ last release was v76 (below). By Nathan Doyle (@Natetronn).
 
 ### Since the port
 
+* Fix scrolling over the clock not changing the volume: the default command used `qdbus`,
+  which is `qdbus6` on many Plasma 6 systems; use `dbus-send`, which every system has.
 * Fix event reminder and event-start sounds never playing: their default was an old Oxygen
   sound file that Plasma 6 systems don't have; use the freedesktop sound theme's.
 * Settings: Plasma 6's standard page style (titles, no boxed sections), matching colour icons
