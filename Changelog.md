@@ -25,6 +25,18 @@
 * Use a normal-sized pin icon (it had a hardcoded small size) and add a hamburger menu
   button next to it that opens the settings dialog directly, without needing to
   right-click the widget (which still works too).
+* Fix Google login silently dying after 7 days: the setup steps told users to leave their
+  OAuth app in "Testing" status, whose logins Google expires weekly. The steps now say to
+  publish the app instead. When a login does expire, the popup now says to log in again,
+  and the widget stops retrying the dead token (it used to retry every poll, forever).
+* Stop fetching Google Calendar/Tasks with an expired access token after a failed token
+  refresh, and share one refresh between Calendar and Tasks instead of sending two.
+* Fix the Google access token's expiry time overflowing its 32-bit config field, which made
+  every token look expired and caused a token refresh before every single Google request.
+* Fix the clock's hover tooltip showing as a tiny empty box on Plasma 6.
+* Fix Google API errors other than "could not connect" never being shown in the popup
+  (the error body was never parsed), and Google Tasks errors crashing with a
+  ReferenceError (its error handler was never defined).
 * Built on top of Chris Holland's (@Zren) own `plasma6` branch and its `kpac` porting tool.
 
 ## v76 - May 3 2022
