@@ -11,19 +11,29 @@ This is a Plasma 6 port of [Chris Holland's](https://github.com/Zren/plasma-appl
 
 ## Features
 
-- **Calendar and agenda**: a month view next to a list of upcoming events, with weather for each day
+- **Two layouts**, picked in Configure → Layout:
+  - **Standard**: the month and a 5-day forecast beside your agenda, with a toolbar for the
+    timer, new events, refresh and settings
+  - **Compact**: one narrow column with Agenda, Month and Timer tabs, opening on an "Up next"
+    card with your next event and today's weather
+- **Agenda**: your upcoming days at a glance, with start times, lengths, calendar colours and
+  Google Meet links; add an event to any day from its heading
 - **Google Calendar and Google Tasks**: view, add and edit events; tick off tasks
 - **Plasma's calendar plugins**, such as holidays and astronomical events
-- **Weather**: daily forecast and an hourly meteogram from OpenWeatherMap or Environment Canada
-- **Clock**: customizable panel clock with extra timezones in its tooltip
+- **Weather** from OpenWeatherMap (with your own free API key) or Environment Canada
+- **Clock**: customizable panel clock with extra time zones in its tooltip
 - **Timer**: a countdown timer with presets and an optional sound
+- **Reminders**: notifications before events and when they start
 
 ## Screenshots
 
-From the original Plasma 5 version; the Plasma 6 port looks much the same.
+Standard layout:
 
-![](https://i.imgur.com/qdJ71sb.jpg)
-![](https://i.imgur.com/Ow8UlFj.jpg)
+![Standard layout: the month and forecast beside the agenda](assets/screenshots/standard.png)
+
+Compact layout:
+
+![Compact layout: Agenda tab with the Up next card](assets/screenshots/compact.png)
 
 ## Requirements
 
@@ -63,12 +73,15 @@ kpackagetool6 -t Plasma/Applet -r io.github.natetronn.eventcalendar
 ## Configure
 
 1. Right-click the clock → **Configure Plasma Event Calendar…** → **Google Calendar**.
-2. Google requires each user to have their own (free) login client. Follow the numbered steps
+2. Google requires each user to have their own (free) login client. Follow the setup steps
    shown there to create one, then click **Login with Google**, which opens your browser.
 3. Choose which calendars and task lists to show, then click **Apply**.
-4. On the **Weather** tab, pick your city. If OpenWeatherMap's search can't find it, try searching
-   the web for [site:openweathermap.org/city](https://www.google.com/search?q=site%3Aopenweathermap.org%2Fcity+toronto)
-   plus your city's name.
+4. On the **Weather** page, get a free OpenWeatherMap API key (the steps are shown there; a new
+   key can take an hour or two to start working), paste it in, and find your city. If the
+   search can't find it, try searching the web for
+   [site:openweathermap.org/city](https://www.google.com/search?q=site%3Aopenweathermap.org%2Fcity+toronto)
+   plus your city's name. Canadian cities can use Environment Canada instead, with no key.
+5. On the **Layout** page, choose the Standard or Compact layout.
 
 ## Building a release
 

@@ -2,6 +2,7 @@
 
 .import "OpenWeatherMap.js" as OpenWeatherMap
 .import "WeatherCanada.js" as WeatherCanada
+.import "SampleWeather.js" as SampleWeather
 
 /* How many hours each data point represents */
 function getDataPointDuration(config) {
@@ -60,6 +61,9 @@ function openCityUrl(config) {
 }, xhr)
 */
 function updateDailyWeather(config, callback) {
+	if (config.debugSampleEvents) {
+		return callback(null, SampleWeather.dailyData())
+	}
 	if (!weatherIsSetup(config)) {
 		return callback('Weather configuration not setup')
 	}
@@ -86,6 +90,9 @@ function updateDailyWeather(config, callback) {
 }, xhr)
 */
 function updateHourlyWeather(config, callback) {
+	if (config.debugSampleEvents) {
+		return callback(null, SampleWeather.hourlyData())
+	}
 	if (!weatherIsSetup(config)) {
 		return callback('Weather configuration not setup')
 	}
@@ -99,6 +106,9 @@ function updateHourlyWeather(config, callback) {
 
 /* Return true if all configuration has been setup. */
 function weatherIsSetup(config) {
+	if (config.debugSampleEvents) {
+		return true // sample mode supplies its own made-up forecast
+	}
 	var weatherService = config.weatherService
 	if (weatherService == 'OpenWeatherMap') {
 		return OpenWeatherMap.weatherIsSetup(config)

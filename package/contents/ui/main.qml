@@ -141,12 +141,9 @@ PlasmoidItem {
 		}
 	}
 
-	// The popup layouts (see PopupBase.qml), picked by plasmoid.configuration.popupLayout.
-	property Component standardPopupComponent: PopupStandard {
-		eventModel: root.eventModel
-		agendaModel: root.agendaModel
-	}
-	property Component compactPopupComponent: PopupCompact {
+	// The popup: PopupHost loads the layout picked by plasmoid.configuration.popupLayout
+	// (see PopupBase.qml) and swaps it live when the setting changes.
+	property Component popupComponent: PopupHost {
 		eventModel: root.eventModel
 		agendaModel: root.agendaModel
 	}
@@ -157,14 +154,7 @@ PlasmoidItem {
 	property bool isDesktopContainment: plasmoid.location == PlasmaCore.Types.Floating
 	preferredRepresentation: isDesktopContainment ? root.fullRepresentation : root.compactRepresentation
 	compactRepresentation: clockComponent
-	fullRepresentation: {
-		switch (plasmoid.configuration.popupLayout) {
-			case 'compact':
-				return compactPopupComponent
-			default:
-				return standardPopupComponent
-		}
-	}
+	fullRepresentation: popupComponent
 
 	Plasmoid.contextualActions: [
 		PlasmaCore.Action {

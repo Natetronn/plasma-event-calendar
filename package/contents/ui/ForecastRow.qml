@@ -69,6 +69,9 @@ RowLayout {
 
 				FontIcon {
 					Layout.alignment: Qt.AlignHCenter
+					// Some weather glyphs (showers, sun behind clouds) draw above their box, so
+					// leave a little room under the day name.
+					Layout.topMargin: Math.round(Kirigami.Units.smallSpacing * 1.5)
 					source: tile.item.iconName || 'weather-severe-alert'
 					color: Kirigami.Theme.textColor
 					showOutline: plasmoid.configuration.showOutlines
