@@ -10,6 +10,7 @@
 				"Name": "Nathan Doyle"
 			}
 		],
+		"BugReportUrl": "https://github.com/Natetronn/plasma-event-calendar/issues",
 		"Category": "Date and Time",
 		"Description": "Plasmoid for a calendar+agenda with weather that syncs to Google Calendar.",
 		"Description[de]": "Miniprogramm für einen Kalender mit Ereignisansicht und Wetter, der Ereignisse mit Google Kalender synchronisiert.",
@@ -21,7 +22,7 @@
 		"Description[nl]": "Een plasmoid met kalender, agenda en weer die synchroniseert met Google Agenda.",
 		"Description[pt_BR]": "Plasmoide para um calendário e agenda com informações do clima que sincroniza com o Google Agenda.",
 		"Description[pt_PT]": "Plasmoid para um calendário+agenda com Meteorologia que sincroniza com o Calendário Google.",
-		"Description[ru]": "Календарь событий с погодой и синхронизацией с Google Calendar",
+		"Description[ru]": "Календарь событий с погодой и синхронизацией с Google Calendar.",
 		"Description[sl]": "Vtičnik za koledar z dnevnim redom in vremensko napovedjo, ki se usklajuje z Googlovim koledarjem.",
 		"Description[sv]": "Plasmoid för kalender och agenda med väder som synkroniseras med Google Kalender.",
 		"Icon": "/icons/logo.png",
@@ -46,7 +47,6 @@
 		"Name[tr]": "Etkinlik Takvimi",
 		"Name[uk]": "Календар подій",
 		"Version": "76.1",
-		"BugReportUrl": "https://github.com/Natetronn/plasma-event-calendar/issues",
 		"Website": "https://github.com/Natetronn/plasma-event-calendar"
 	},
 	"X-Plasma-API-Minimum-Version": "6.0",

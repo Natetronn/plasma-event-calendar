@@ -6,8 +6,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: eventcalendar\n"
-"Report-Msgid-Bugs-To: https://github.com/Zren/plasma-applet-eventcalendar\n"
-"POT-Creation-Date: 2023-08-18 10:16-0400\n"
+"Report-Msgid-Bugs-To: https://github.com/Natetronn/plasma-event-calendar\n"
+"POT-Creation-Date: 2026-11-30 01:56-0800\n"
 "PO-Revision-Date: 2019-04-17 16:43+0800\n"
 "Last-Translator: Core小睿 <i@coreja.com>\n"
 "Language-Team: \n"
@@ -18,12 +18,12 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: Poedit 2.2.1\n"
 
-#: ../metadata.desktop ../contents/ui/AgendaView.qml
+#: ../metadata.json ../contents/ui/AgendaView.qml
 #: ../contents/ui/UpcomingEvents.qml
 msgid "Event Calendar"
 msgstr ""
 
-#: ../metadata.desktop
+#: ../metadata.json
 msgid ""
 "Plasmoid for a calendar+agenda with weather that syncs to Google Calendar."
 msgstr ""
@@ -117,25 +117,45 @@ msgstr "（没有标题）"
 msgid "[No Calendars]"
 msgstr "[没有日历]"
 
-#: ../contents/ui/calendars/GoogleCalendarManager.qml ../contents/ui/Logic.qml
-msgid "HTTP Error %1: %2"
+#: ../contents/ui/calendars/GoogleApiSession.qml ../contents/ui/Logic.qml
+msgid "Logged out of Google. Please login again."
 msgstr ""
 
-#: ../contents/ui/calendars/GoogleCalendarManager.qml ../contents/ui/Logic.qml
+#: ../contents/ui/calendars/GoogleApiSession.qml
+msgid "Could not connect to Google. Will try again soon."
+msgstr ""
+
+#: ../contents/ui/calendars/GoogleApiSession.qml
+msgid "Could not refresh the Google login (%1). Will try again soon."
+msgstr ""
+
+#: ../contents/ui/calendars/GoogleApiSession.qml
+msgid "Could not refresh the Google login. Will try again soon."
+msgstr ""
+
+#: ../contents/ui/calendars/GoogleApiSession.qml
+msgid ""
+"Your Google login has expired. Open the widget's settings → Google Calendar, "
+"then logout and login again."
+msgstr ""
+
+#: ../contents/ui/calendars/GoogleApiSession.qml ../contents/ui/Logic.qml
 msgid "Could not connect"
 msgstr ""
 
-#: ../contents/ui/calendars/GoogleCalendarManager.qml ../contents/ui/Logic.qml
+#: ../contents/ui/calendars/GoogleApiSession.qml ../contents/ui/Logic.qml
+msgid "HTTP Error %1: %2"
+msgstr ""
+
+#: ../contents/ui/calendars/GoogleApiSession.qml ../contents/ui/Logic.qml
 msgid "Will try again soon."
 msgstr ""
 
-#: ../contents/ui/calendars/GoogleCalendarManager.qml
-#: ../contents/ui/config/ConfigGoogleCalendar.qml ../contents/ui/Logic.qml
-msgid ""
-"Widget has been updated. Please logout and login to Google Calendar again."
+#: ../contents/ui/calendars/GoogleApiSession.qml
+msgid "Please logout and login to Google Calendar again."
 msgstr ""
 
-#: ../contents/ui/calendars/GoogleCalendarManager.qml
+#: ../contents/ui/calendars/GoogleApiSession.qml
 msgid "Too many web requests. Will try again soon."
 msgstr ""
 
@@ -544,34 +564,102 @@ msgstr "当前已同步。"
 msgid "Logout"
 msgstr "注销"
 
-#: ../contents/ui/config/ConfigGoogleCalendar.qml
-msgid "To sync with Google Calendar"
-msgstr "用以与Google日历同步"
+#: ../contents/ui/config/ConfigGoogleCalendar.qml ../contents/ui/Logic.qml
+msgid ""
+"Widget has been updated. Please logout and login to Google Calendar again."
+msgstr ""
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid ""
-"Visit <a href=\"%1\">%2</a> (opens in your web browser). After you login and "
-"give permission to access your calendar, it will give you a code to paste "
+"Google no longer allows widgets to share one login client, so you need your "
+"own (free). Follow these steps in order:"
+msgstr ""
+
+#: ../contents/ui/config/ConfigGoogleCalendar.qml
+msgid ""
+"1. Open <a href=\"%1\">Google Cloud Console</a> and create a project (or "
+"pick an existing one) from the project dropdown at the top."
+msgstr ""
+
+#: ../contents/ui/config/ConfigGoogleCalendar.qml
+msgid ""
+"2. Open <a href=\"%1\">Google Auth Platform</a> and click \"Get started\". "
+"Choose user type <b>External</b>, fill in an app name and your email, and "
+"finish the wizard."
+msgstr ""
+
+#: ../contents/ui/config/ConfigGoogleCalendar.qml
+msgid ""
+"3. On the \"Branding\" tab, fill in <b>Application home page</b> and "
+"<b>Application privacy policy link</b>, and add that site's domain under "
+"<b>Authorized domains</b>. Google won't let you publish the app without "
+"them. Any page you control works, eg. this widget's GitHub page (https://"
+"github.com/Natetronn/plasma-event-calendar) with github.com as the domain. "
+"Leave the logo empty, since a logo makes Google require a review. Click Save."
+msgstr ""
+
+#: ../contents/ui/config/ConfigGoogleCalendar.qml
+msgid ""
+"4. <b>Important:</b> on the \"Audience\" tab, click <b>Publish app</b> and "
+"confirm, so the publishing status is \"In production\". Don't leave it in "
+"\"Testing\": Google expires a Testing app's logins after 7 days, so you'd "
+"have to log in again every week. Personal use needs no review from Google, "
+"even though the confirm dialog mentions verification. When you log in, "
+"Google warns that the app isn't verified; click \"Advanced\" and then \"Go "
+"to (your app name)\" to continue."
+msgstr ""
+
+#: ../contents/ui/config/ConfigGoogleCalendar.qml
+msgid ""
+"5. Open <a href=\"%1\">API Library</a> and enable the <b>Google Calendar "
+"API</b> and <b>Google Tasks API</b> for this project."
+msgstr ""
+
+#: ../contents/ui/config/ConfigGoogleCalendar.qml
+msgid ""
+"6. Open <a href=\"%1\">Clients</a>, click \"Create Client\", choose "
+"application type <b>Desktop app</b>, give it any name, and create it. "
+"(Desktop app clients don't need a redirect URI added — Google automatically "
+"allows any http://127.0.0.1:port address for this client type.)"
+msgstr ""
+
+#: ../contents/ui/config/ConfigGoogleCalendar.qml
+msgid ""
+"7. Copy the Client ID and Client Secret it shows you into the two fields "
 "below."
 msgstr ""
-"访问 <a href=\"%1\">%2</a> （会在浏览器中打开）。在你登录并授权访问你的日历"
-"后，请在下方粘贴网页提供的授权码。"
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
-msgid "Copy Link"
+msgid "Client ID:"
 msgstr ""
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
-msgid "Enter code here (Eg: %1)"
-msgstr "请在此输入授权码 （例如： %1）"
+msgid "Eg: 1234567890-abc...xyz.apps.googleusercontent.com"
+msgstr ""
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
-msgid "Submit"
-msgstr "提交"
+msgid "Client Secret:"
+msgstr ""
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
-msgid "Invalid Google Authorization Code"
-msgstr "无效的Google授权码"
+msgid "Eg: GOCSPX-..."
+msgstr ""
+
+#: ../contents/ui/config/ConfigGoogleCalendar.qml
+msgid "8. Login:"
+msgstr ""
+
+#: ../contents/ui/config/ConfigGoogleCalendar.qml
+msgid "Waiting for browser…"
+msgstr ""
+
+#: ../contents/ui/config/ConfigGoogleCalendar.qml
+msgid "Login with Google"
+msgstr ""
+
+#: ../contents/ui/config/ConfigGoogleCalendar.qml
+msgid "(fill in the Client ID and Client Secret above first)"
+msgstr ""
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 #: ../contents/ui/config/ConfigICal.qml
@@ -635,12 +723,32 @@ msgid "Agenda below the Calendar (Single Column)"
 msgstr ""
 
 #: ../contents/ui/config/ConfigTimezones.qml
-msgid "Tooltip"
-msgstr "选择"
+msgid "Local"
+msgstr ""
+
+#: ../contents/ui/config/ConfigTimezones.qml
+msgid "System time zone"
+msgstr ""
 
 #: ../contents/ui/config/ConfigTimezones.qml
 msgid "Cannot deselect Local time from the tooltip"
 msgstr "本地时间为必选项"
+
+#: ../contents/ui/config/ConfigTimezones.qml
+msgid "Search Time Zones"
+msgstr ""
+
+#: ../contents/ui/config/ConfigTimezones.qml
+msgid "Display time zone as:"
+msgstr ""
+
+#: ../contents/ui/config/ConfigTimezones.qml
+msgid "Time zone city"
+msgstr ""
+
+#: ../contents/ui/config/ConfigTimezones.qml
+msgid "Time zone code"
+msgstr ""
 
 #: ../contents/ui/config/ConfigWeather.qml
 msgid "Data"
@@ -726,6 +834,28 @@ msgstr "零下温度"
 #: ../contents/ui/config/ConfigWeather.qml
 msgid "Icons"
 msgstr "图标"
+
+#: ../contents/ui/config/GoogleLoginManager.qml
+msgid "Google login was cancelled."
+msgstr ""
+
+#: ../contents/ui/config/GoogleLoginManager.qml
+msgid ""
+"Could not start the local login listener (port %1 is already in use). Close "
+"whatever's using it and try again."
+msgstr ""
+
+#: ../contents/ui/config/GoogleLoginManager.qml
+msgid "Google login timed out. Please try again."
+msgstr ""
+
+#: ../contents/ui/config/GoogleLoginManager.qml
+msgid "Google login failed: %1"
+msgstr ""
+
+#: ../contents/ui/config/GoogleLoginManager.qml
+msgid "Google login failed: unexpected response from the local login listener."
+msgstr ""
 
 #: ../contents/ui/config/OpenWeatherMapCityDialog.qml
 #: ../contents/ui/config/WeatherCanadaCityDialog.qml
@@ -868,17 +998,15 @@ msgstr ""
 msgid "Weather API limit reached"
 msgstr ""
 
-#: ../contents/ui/Logic.qml
-msgid "Logged out of Google. Please login again."
+#: ../contents/ui/main.qml
+msgid "Copy to Clipboard"
 msgstr ""
 
+#. i18nd("plasma_applet_org.kde.plasma.digitalclock", "Set Time Format…")
+#. icon.name: "gnumeric-format-thousand-separator"
 #: ../contents/ui/main.qml
 msgid "Set Language…"
 msgstr "设置语言…"
-
-#: ../contents/ui/main.qml
-msgid "Set Locale…"
-msgstr "设置本地化…"
 
 #: ../contents/ui/MeteogramView.qml
 #, c-format
@@ -965,6 +1093,32 @@ msgstr "即将到来的事件"
 msgctxt "%1 = 15 minutes"
 msgid "Starting in %1"
 msgstr ""
+
+#~ msgid "To sync with Google Calendar"
+#~ msgstr "用以与Google日历同步"
+
+#~ msgid ""
+#~ "Visit <a href=\"%1\">%2</a> (opens in your web browser). After you login "
+#~ "and give permission to access your calendar, it will give you a code to "
+#~ "paste below."
+#~ msgstr ""
+#~ "访问 <a href=\"%1\">%2</a> （会在浏览器中打开）。在你登录并授权访问你的日"
+#~ "历后，请在下方粘贴网页提供的授权码。"
+
+#~ msgid "Enter code here (Eg: %1)"
+#~ msgstr "请在此输入授权码 （例如： %1）"
+
+#~ msgid "Submit"
+#~ msgstr "提交"
+
+#~ msgid "Invalid Google Authorization Code"
+#~ msgstr "无效的Google授权码"
+
+#~ msgid "Tooltip"
+#~ msgstr "选择"
+
+#~ msgid "Set Locale…"
+#~ msgstr "设置本地化…"
 
 #~ msgid ""
 #~ "Enable Debugging\n"
