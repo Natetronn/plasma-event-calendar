@@ -175,8 +175,7 @@ PlasmoidItem {
 		},
 		PlasmaCore.Action {
 			text: i18nd("plasma_applet_org.kde.plasma.digitalclock", "Adjust Date and Time…")
-			// icon.name: "clock"
-			icon.name: "preferences-system-time"
+			icon.name: "clock" // monochrome, like the rest of the menu
 			visible: KConfig.KAuthorized.authorize("kcm_clock")
 			onTriggered: KCMUtils.KCMLauncher.openSystemSettings("kcm_clock")
 		},
@@ -184,7 +183,7 @@ PlasmoidItem {
 			// text: i18nd("plasma_applet_org.kde.plasma.digitalclock", "Set Time Format…")
 			// icon.name: "gnumeric-format-thousand-separator"
 			text: i18n("Set Language…")
-			icon.name: "preferences-desktop-locale"
+			icon.name: "languages"
 			visible: KConfig.KAuthorized.authorizeControlModule("kcm_regionandlang")
 			onTriggered: KCMUtils.KCMLauncher.openSystemSettings("kcm_regionandlang")
 		}
