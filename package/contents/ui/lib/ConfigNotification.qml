@@ -30,7 +30,7 @@ ColumnLayout {
 		Item { implicitWidth: indentWidth } // indent
 		ConfigSound {
 			id: configSound
-			label: i18n("SFX:")
+			label: i18n("Sound:")
 			enabled: notificationEnabled
 		}
 	}

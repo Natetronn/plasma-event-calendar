@@ -44,7 +44,7 @@ ConfigPage {
 			ConfigString {
 				id: monthCurrentCustomTitleFormat
 				configKey: 'monthCurrentCustomTitleFormat'
-				placeholderText: i18nc("calendar title format for current month", "MMMM d, yyyy")
+				placeholderText: i18nc("calendar title format for current month", "MMMM yyyy")
 			}
 			QQC2.Label {
 				text: Qt.formatDateTime(new Date(), monthCurrentCustomTitleFormat.value)
@@ -104,23 +104,16 @@ ConfigPage {
 			]
 		}
 
+		// The default "Accent Outline" style has its own rounded cells; the radius only
+		// applies to the other two.
 		ConfigSlider {
+			visible: plasmoid.configuration.monthTodayStyle !== 'modern'
 			configKey: 'monthCellRadius'
 			minimumValue: 0
 			maximumValue: 1
-			before: i18n("Radius:")
+			before: i18n("Cell corner radius:")
 			after: "" + Math.round(value*100) + "%"
 			Layout.fillWidth: false
-		}
-
-		ConfigRadioButtonGroup {
-			id: selectedStyleGroup
-			label: i18n("Selected:")
-			QQC2.RadioButton {
-				text: i18n("Solid Color (Highlight)")
-				QQC2.ButtonGroup.group: selectedStyleGroup.exclusiveGroup
-				checked: true
-			}
 		}
 
 		ConfigRadioButtonGroup {

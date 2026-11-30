@@ -37,6 +37,8 @@ last release was v76 (below). By Nathan Doyle (@Natetronn).
 
 ### Since the port
 
+* Fix event reminder and event-start sounds never playing: their default was an old Oxygen
+  sound file that Plasma 6 systems don't have; use the freedesktop sound theme's.
 * Settings: Plasma 6's standard page style (titles, no boxed sections), matching colour icons
   in the sidebar, a Layout page that picks the popup layout (replacing the old pixel sizes
   and diagrams), and an Agenda page without the options that no longer did anything.

@@ -77,10 +77,11 @@ ConfigPage {
 	}
 
 	AppletConfig { id: config }
-	ColorGrid {
+	ConfigSection {
 		ConfigColor {
 			configKey: 'agendaInProgressColor'
-			label: i18n("Event in progress")
+			label: i18n("Event in progress:")
+			horizontalAlignment: Text.AlignLeft
 			defaultColor: config.agendaInProgressColorDefault
 		}
 	}

@@ -16,20 +16,14 @@ ConfigPage {
 	}
 
 	HeaderText {
-		text: i18n("Event Calendar Plugins")
+		text: i18n("Calendar sources")
 	}
 
-	ConfigSection {
-		QQC2.CheckBox {
-			text: i18n("Google Calendar")
-			checked: true
-			enabled: false
-		}
-	}
-
-
-	HeaderText {
-		text: i18n("Plasma Calendar Plugins")
+	QQC2.Label {
+		Layout.fillWidth: true
+		wrapMode: Text.Wrap
+		opacity: 0.7
+		text: i18n("Google Calendar and Google Tasks are set up on the Google Calendar page. Plasma's own calendar plugins:")
 	}
 
 	// From digitalclock's configCalendar.qml
@@ -57,13 +51,13 @@ ConfigPage {
 	}
 
 	HeaderText {
-		text: i18n("Misc")
+		text: i18n("Updates")
 	}
 	ColumnLayout {
 
 		ConfigSpinBox {
 			configKey: 'eventsPollInterval'
-			before: i18n("Refresh events every: ")
+			before: i18n("Check for new events every:")
 			suffix: i18nc("Polling interval in minutes", "min")
 			minimumValue: 5
 			maximumValue: 90
@@ -76,11 +70,11 @@ ConfigPage {
 
 	ConfigSection {
 		ConfigNotification {
-			label: i18n("Event Reminder")
+			label: i18n("Remind me before events")
 			notificationEnabledKey: 'eventReminderNotificationEnabled'
 			sfxEnabledKey: 'eventReminderSfxEnabled'
 			sfxPathKey: 'eventReminderSfxPath'
-			sfxPathDefaultValue: '/usr/share/sounds/Oxygen-Im-Nudge.ogg'
+			sfxPathDefaultValue: '/usr/share/sounds/freedesktop/stereo/message-new-instant.oga'
 
 			RowLayout {
 				spacing: 0
@@ -88,6 +82,7 @@ ConfigPage {
 				ConfigSpinBox {
 					configKey: 'eventReminderMinutesBefore'
 					suffix: i18nc("Polling interval in minutes", "min")
+					after: i18nc("remind this many minutes before the event", "before the event")
 					minimumValue: 1
 				}
 			}
@@ -96,11 +91,11 @@ ConfigPage {
 
 	ConfigSection {
 		ConfigNotification {
-			label: i18n("Event Starting")
+			label: i18n("Notify me when an event starts")
 			notificationEnabledKey: 'eventStartingNotificationEnabled'
 			sfxEnabledKey: 'eventStartingSfxEnabled'
 			sfxPathKey: 'eventStartingSfxPath'
-			sfxPathDefaultValue: '/usr/share/sounds/Oxygen-Im-Nudge.ogg'
+			sfxPathDefaultValue: '/usr/share/sounds/freedesktop/stereo/message-new-instant.oga'
 		}
 	}
 
