@@ -130,23 +130,29 @@ ConfigPage {
 		}
 		QQC2.Label {
 			Layout.fillWidth: true
-			text: i18n("3. <b>Important:</b> on the \"Audience\" tab, add your own Google account under \"Test users\" — skip this and login will fail with \"access_denied\". Leave publishing status as \"Testing\"; that's fine for personal use and needs no review from Google.")
+			text: i18n("3. On the \"Branding\" tab, fill in <b>Application home page</b> and <b>Application privacy policy link</b>, and add that site's domain under <b>Authorized domains</b>. Google won't let you publish the app without them. Any page you control works, eg. this widget's GitHub page (https://github.com/Natetronn/plasma-applet-eventcalendar) with github.com as the domain. Leave the logo empty, since a logo makes Google require a review. Click Save.")
+			wrapMode: Text.Wrap
+			textFormat: Text.RichText
+		}
+		QQC2.Label {
+			Layout.fillWidth: true
+			text: i18n("4. <b>Important:</b> on the \"Audience\" tab, click <b>Publish app</b> and confirm, so the publishing status is \"In production\". Don't leave it in \"Testing\": Google expires a Testing app's logins after 7 days, so you'd have to log in again every week. Personal use needs no review from Google, even though the confirm dialog mentions verification. When you log in, Google warns that the app isn't verified; click \"Advanced\" and then \"Go to (your app name)\" to continue.")
 			wrapMode: Text.Wrap
 			textFormat: Text.RichText
 		}
 		LinkText {
 			Layout.fillWidth: true
-			text: i18n("4. Open <a href=\"%1\">API Library</a> and enable the <b>Google Calendar API</b> and <b>Google Tasks API</b> for this project.", "https://console.cloud.google.com/apis/library")
+			text: i18n("5. Open <a href=\"%1\">API Library</a> and enable the <b>Google Calendar API</b> and <b>Google Tasks API</b> for this project.", "https://console.cloud.google.com/apis/library")
 			wrapMode: Text.Wrap
 		}
 		LinkText {
 			Layout.fillWidth: true
-			text: i18n("5. Open <a href=\"%1\">Clients</a>, click \"Create Client\", choose application type <b>Desktop app</b>, give it any name, and create it. (Desktop app clients don't need a redirect URI added — Google automatically allows any http://127.0.0.1:port address for this client type.)", "https://console.cloud.google.com/auth/clients")
+			text: i18n("6. Open <a href=\"%1\">Clients</a>, click \"Create Client\", choose application type <b>Desktop app</b>, give it any name, and create it. (Desktop app clients don't need a redirect URI added — Google automatically allows any http://127.0.0.1:port address for this client type.)", "https://console.cloud.google.com/auth/clients")
 			wrapMode: Text.Wrap
 		}
 		QQC2.Label {
 			Layout.fillWidth: true
-			text: i18n("6. Copy the Client ID and Client Secret it shows you into the two fields below.")
+			text: i18n("7. Copy the Client ID and Client Secret it shows you into the two fields below.")
 			wrapMode: Text.Wrap
 		}
 		RowLayout {
@@ -168,7 +174,7 @@ ConfigPage {
 
 		QQC2.Label {
 			Layout.fillWidth: true
-			text: i18n("7. Login:")
+			text: i18n("8. Login:")
 		}
 		RowLayout {
 			QQC2.Button {
