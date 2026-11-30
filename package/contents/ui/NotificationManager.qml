@@ -39,6 +39,9 @@ QtObject {
 		cmd.push('--metadata', '' + Date.now())
 		var sanitizedSummary = executable.sanitizeString(args.summary)
 		var sanitizedBody = executable.sanitizeString(args.body)
+		// "--" ends the options: event titles come from calendars (including other people's
+		// invitations), so a title like "--sound=..." must stay a title, not become an option.
+		cmd.push('--')
 		cmd.push(sanitizedSummary)
 		cmd.push(sanitizedBody)
 		executable.exec(cmd, function(cmd, exitCode, exitStatus, stdout, stderr) {

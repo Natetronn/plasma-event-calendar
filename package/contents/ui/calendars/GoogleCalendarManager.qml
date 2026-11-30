@@ -352,7 +352,7 @@ CalendarManager {
 			},
 			data: "",
 		}, function(err, data, xhr) {
-			console.log('createGCalEvent.response', err, data, xhr.status)
+			logger.debug('createGCalEvent.response', err, xhr.status)
 			if (!err && data && data.error) {
 				return callback(data, null, xhr)
 			}

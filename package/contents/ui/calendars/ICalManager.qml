@@ -30,11 +30,15 @@ CalendarManager {
 
 	function fetchEvents(calendarData, startTime, endTime, callback) {
 		logger.debug('ical.fetchEvents', calendarData.url)
-		var cmd = 'python3 ' + plasmoid.file("", "scripts/icsjson.py")
-		cmd += ' --url "' + calendarData.url + '"' // TODO proper argument wrapping
-		cmd += ' query'
-		cmd += ' ' + startTime.getFullYear() + '-' + (startTime.getMonth()+1) + '-' + startTime.getDate()
-		cmd += ' ' + endTime.getFullYear() + '-' + (endTime.getMonth()+1) + '-' + endTime.getDate()
+		// An array, so ExecUtil quotes every argument (the URL used to be pasted into the
+		// shell command inside plain double quotes, where $(...) would still run).
+		var cmd = [
+			'python3', plasmoid.file("", "scripts/icsjson.py"),
+			'--url', calendarData.url,
+			'query',
+			startTime.getFullYear() + '-' + (startTime.getMonth()+1) + '-' + startTime.getDate(),
+			endTime.getFullYear() + '-' + (endTime.getMonth()+1) + '-' + endTime.getDate(),
+		]
 		executable.exec(cmd, function(cmd, exitCode, exitStatus, stdout, stderr) {
 			if (exitCode) {
 				logger.log('ical.stderr', stderr)

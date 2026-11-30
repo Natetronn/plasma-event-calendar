@@ -82,7 +82,10 @@ Item {
 	// redirect flow instead, which Google recommends generally for desktop apps and has no
 	// such scope restriction. https://developers.google.com/identity/protocols/oauth2/native-app
 	readonly property int oauthLoopbackPort: 48212
-	readonly property string oauthResultFile: '/tmp/plasma-eventcalendar-oauth-result-' + oauthLoopbackPort
+	// A shell expression, not a literal path: the per-user runtime dir (mode 0700) instead of the
+	// shared /tmp, where another user could read or pre-create the file. Only ever used
+	// unquoted in our own commands; it contains nothing user-supplied.
+	readonly property string oauthResultFile: '"${XDG_RUNTIME_DIR:-$HOME/.cache}/plasma-eventcalendar-oauth-result"'
 	readonly property string oauthRedirectUri: 'http://127.0.0.1:' + oauthLoopbackPort
 	property bool loggingIn: false
 
@@ -126,9 +129,8 @@ Item {
 			'python3', scriptPath,
 			'--port', oauthLoopbackPort,
 			'--auth-url', authorizationCodeUrl,
-			'--result-file', oauthResultFile,
-		].map(oauthExecutable.wrapToken).join(' ')
-		oauthExecutable.exec('rm -f ' + oauthExecutable.wrapToken(oauthResultFile) + '; ' + launchCmd + ' > /dev/null 2>&1 &')
+		].map(oauthExecutable.wrapToken).join(' ') + ' --result-file ' + oauthResultFile
+		oauthExecutable.exec('rm -f ' + oauthResultFile + '; ' + launchCmd + ' > /dev/null 2>&1 &')
 		pollLoginResultTimer.attempts = 0
 		pollLoginResultTimer.start()
 	}
@@ -151,17 +153,19 @@ Item {
 				session.error(describeLoginError('timeout'))
 				return
 			}
-			oauthExecutable.exec('cat ' + oauthExecutable.wrapToken(oauthResultFile) + ' 2>/dev/null', function(cmd, exitCode, exitStatus, stdout, stderr) {
+			oauthExecutable.exec('cat ' + oauthResultFile + ' 2>/dev/null', function(cmd, exitCode, exitStatus, stdout, stderr) {
 				var line = stdout.trim()
 				if (!line) {
 					return // Not written yet; keep polling.
 				}
 				pollLoginResultTimer.stop()
 				loggingIn = false
-				oauthExecutable.exec('rm -f ' + oauthExecutable.wrapToken(oauthResultFile))
-				if (line.indexOf('CODE:') === 0) {
+				oauthExecutable.exec('rm -f ' + oauthResultFile)
+				var codeMatch = /^CODE:(\S+) VERIFIER:(\S+)$/.exec(line)
+				if (codeMatch) {
 					session.fetchAccessToken({
-						authorizationCode: line.substr('CODE:'.length),
+						authorizationCode: codeMatch[1],
+						codeVerifier: codeMatch[2],
 					})
 				} else if (line.indexOf('ERROR:') === 0) {
 					session.error(describeLoginError(line.substr('ERROR:'.length)))
@@ -180,11 +184,12 @@ Item {
 				client_id: plasmoid.configuration.latestClientId,
 				client_secret: plasmoid.configuration.latestClientSecret,
 				code: args.authorizationCode,
+				code_verifier: args.codeVerifier,
 				grant_type: 'authorization_code',
 				redirect_uri: oauthRedirectUri,
 			},
 		}, function(err, data, xhr) {
-			logger.debug('/oauth2/token Response', data)
+			// Never log the response: it holds the access and refresh tokens.
 
 			try {
 				data = JSON.parse(data)
@@ -224,7 +229,6 @@ Item {
 
 	function updateCalendarList() {
 		logger.debug('updateCalendarList')
-		logger.debug('accessToken', plasmoid.configuration.accessToken)
 		fetchGCalCalendars({
 			accessToken: plasmoid.configuration.accessToken,
 		}, function(err, data, xhr) {
@@ -256,7 +260,6 @@ Item {
 
 	function updateTasklistList() {
 		logger.debug('updateTasklistList')
-		logger.debug('accessToken', plasmoid.configuration.accessToken)
 		fetchGoogleTasklistList({
 			accessToken: plasmoid.configuration.accessToken,
 		}, function(err, data, xhr) {
@@ -277,7 +280,7 @@ Item {
 				"Authorization": "Bearer " + args.accessToken,
 			}
 		}, function(err, data, xhr) {
-			console.log('fetchGoogleTasklistList.response', err, data, xhr && xhr.status)
+			logger.debug('fetchGoogleTasklistList.response', err, xhr && xhr.status)
 			if (!err && data && data.error) {
 				return callback('fetchGoogleTasklistList error', data, xhr)
 			}

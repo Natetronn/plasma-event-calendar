@@ -34,6 +34,13 @@
 * Fix the Google access token's expiry time overflowing its 32-bit config field, which made
   every token look expired and caused a token refresh before every single Google request.
 * Fix the clock's hover tooltip showing as a tiny empty box on Plasma 6.
+* Harden Google login: the local login listener now checks an OAuth `state` value and uses
+  PKCE, ignores any request that isn't Google's redirect, escapes its error page, and writes
+  its result owner-only to the per-user runtime folder instead of the shared /tmp.
+* Never write Google access/refresh tokens to the log (even in debug mode), and only log
+  created events/tasks and task lists in debug mode.
+* Pass event titles to the notification helper after `--`, and quote the iCal command's
+  arguments, so calendar data can never be read as options or shell syntax.
 * New logo (in the style of plasma-audio-device-switcher's), used as the widget's icon in
   Add Widgets and on its About page.
 * State the licence explicitly, the same way as KDE projects: GPL-2.0-only OR GPL-3.0-only OR

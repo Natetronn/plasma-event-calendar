@@ -89,11 +89,11 @@ QtObject {
 					errorType = ErrorType.ServerError
 				}
 			} else {
-				logger.debug('onAccessToken', data)
+				// Never log data: it holds the new access token.
 				try {
 					googleApiSession.applyAccessToken(JSON.parse(data))
 				} catch (e) {
-					logger.log('Could not parse refreshed access token:', e, data)
+					logger.log('Could not parse refreshed access token:', e)
 					errMsg = i18n("Could not refresh the Google login. Will try again soon.")
 					errorType = ErrorType.ServerError
 				}

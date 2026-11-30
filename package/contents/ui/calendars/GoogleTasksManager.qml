@@ -385,7 +385,7 @@ CalendarManager {
 			},
 			data: taskData,
 		}, function(err, data, xhr) {
-			console.log('createGoogleTask.response', err, data, xhr.status)
+			logger.debug('createGoogleTask.response', err, xhr.status)
 			if (!err && data && data.error) {
 				return callback(data, null, xhr)
 			}
