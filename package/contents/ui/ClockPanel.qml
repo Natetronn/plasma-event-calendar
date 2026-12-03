@@ -20,13 +20,13 @@ ColumnLayout {
 		visible: page.currentIndex !== 2
 		Layout.fillWidth: true
 
-		Item {
-			Layout.fillWidth: true
-		}
 		PlasmaComponents3.Button {
 			icon.name: page.footerIcon
 			text: page.footerText
 			onClicked: page.footerAction()
+		}
+		Item {
+			Layout.fillWidth: true
 		}
 	}
 }
