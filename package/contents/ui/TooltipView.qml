@@ -22,8 +22,7 @@ Item {
 	readonly property string timezoneTimeFormat: Qt.locale().timeFormat(Locale.ShortFormat)
 
 	function timeForZone(zone) {
-		var compactRepresentationItem = Plasmoid.compactRepresentationItem
-		if (!compactRepresentationItem) {
+		if (!dataSource.data[zone] || !dataSource.data[zone]["DateTime"]) {
 			return ""
 		}
 

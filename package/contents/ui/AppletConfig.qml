@@ -12,7 +12,6 @@ import "lib/ColorUtil.js" as ColorUtil
 Item {
 	id: config
 
-	property bool showIconOutline: Plasmoid.configuration.showOutlines
 
 	property color alternateBackgroundColor: {
 		var textColor = Kirigami.Theme.textColor
@@ -31,11 +30,8 @@ Item {
 	property color agendaInProgressColorDefault: Kirigami.Theme.highlightColor
 	property color agendaInProgressColor: Plasmoid.configuration.agendaInProgressColor || agendaInProgressColorDefault
 
-	property int agendaColumnSpacing: 10
 	property int agendaDaySpacing: Plasmoid.configuration.agendaDaySpacing
 	property int agendaEventSpacing: Plasmoid.configuration.agendaEventSpacing
-	property int agendaWeatherColumnWidth: 60
-	property int agendaDateColumnWidth: 50 + agendaColumnSpacing * 2
 	property int eventIndicatorWidth: 4
 	// The agenda: day headings above each day, a time column before each event.
 	readonly property int agendaTimeColumnWidth: Kirigami.Units.gridUnit * 4

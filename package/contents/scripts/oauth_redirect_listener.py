@@ -51,6 +51,9 @@ ERROR_HTML = """<!DOCTYPE html><html><head><meta charset="utf-8"><title>Plasma E
 
 
 class RedirectHandler(http.server.BaseHTTPRequestHandler):
+	# Give up on a connection that opens but sends nothing, so it can't hold the port past the deadline.
+	timeout = 10
+
 	def do_GET(self):
 		query = urllib.parse.urlparse(self.path).query
 		params = urllib.parse.parse_qs(query)

@@ -14,7 +14,7 @@ QtObject {
 
 		var cmd = [
 			'python3',
-			Plasmoid.file("", "scripts/notification.py"),
+			('' + Qt.resolvedUrl("../scripts/notification.py")).replace('file://', ''),
 		]
 		if (args.appName) {
 			cmd.push('--app-name', args.appName)
