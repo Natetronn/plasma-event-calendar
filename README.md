@@ -33,7 +33,9 @@ This is a Plasma 6 port of [Chris Holland's](https://github.com/Zren/plasma-appl
 - **Focus (Pomodoro)**: focus sessions and short and long breaks behind the Clock button, with a
   notification at each phase end, optional auto-start and a count of today's sessions; lengths
   are set on the Layout page.
-- **Reminders**: notifications before events and when they start
+- **Reminders**: notifications before events and when they start. They are Plasma's own
+  notifications, so Do Not Disturb silences their sounds; in System Settings → Notifications they
+  are listed under "System Notifications", since a widget can't add an entry of its own.
 
 ## Screenshots
 
@@ -53,8 +55,7 @@ The Clock tab: timers, alarms and a focus timer.
 
 <img src="assets/screenshots/clock-timers.png" alt="Clock tab: Timers" width="31%"> <img src="assets/screenshots/clock-alarms.png" alt="Clock tab: Alarms" width="31%"> <img src="assets/screenshots/clock-focus.png" alt="Clock tab: Focus" width="31%">
 
-These pictures are design mock-ups with sample data (the sources are in
-[assets/designs](assets/designs)), not captures of the widget.
+These pictures use sample data; their sources are in [assets/designs](assets/designs).
 
 ## Requirements
 

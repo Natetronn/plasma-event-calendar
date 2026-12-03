@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+* The play button next to each sound on the settings page works again: it loads QtMultimedia
+  only when pressed, and pressing it again stops the sound.
+
 ## v1.0.2 - Dec 3 2026
 
 * Alarm and timer sounds stop as soon as you answer or close the notification (Dismiss, Snooze,

@@ -15,11 +15,31 @@ RowLayout {
 	property alias sfxPathValue: sfxPath.value
 	property alias sfxPathDefaultValue: sfxPath.defaultValue
 
-	// Importing QtMultimedia apparently segfaults both OpenSUSE and Kubuntu.
-	// https://github.com/Zren/plasma-applet-eventcalendar/issues/84
-	// https://github.com/Zren/plasma-applet-eventcalendar/issues/167
-	// property var sfxTest: Qt.createQmlObject("import QtMultimedia; Audio {}", configSound)
+	// The sound used by the play button. QtMultimedia is loaded only when the button is first
+	// pressed (importing it up front crashed some older Plasma 5 systems, issues #84 and #167),
+	// so a system without it just can't preview.
 	property var sfxTest: null
+	property bool sfxTestFailed: false
+
+	function playPreview() {
+		try {
+			if (!sfxTest) {
+				sfxTest = Qt.createQmlObject(
+					'import QtQuick\nimport QtMultimedia\nMediaPlayer { audioOutput: AudioOutput {} }',
+					configSound, 'SoundPreview')
+			}
+			if (sfxTest.playbackState === 1) { // already playing: a second press stops it
+				sfxTest.stop()
+				return
+			}
+			var path = '' + sfxPath.value
+			sfxTest.source = path.indexOf('/') === 0 ? 'file://' + path : path
+			sfxTest.play()
+		} catch (e) {
+			console.log('[eventcalendar] could not preview the sound: ' + e)
+			sfxTestFailed = true
+		}
+	}
 
 	spacing: 0
 	ConfigCheckBox {
@@ -27,11 +47,8 @@ RowLayout {
 	}
 	QQC2.Button {
 		icon.name: "media-playback-start-symbolic"
-		enabled: sfxEnabled && !!sfxTest
-		onClicked: {
-			sfxTest.source = sfxPath.value
-			sfxTest.play()
-		}
+		enabled: sfxEnabled && !sfxTestFailed
+		onClicked: configSound.playPreview()
 	}
 	ConfigString {
 		id: sfxPath
