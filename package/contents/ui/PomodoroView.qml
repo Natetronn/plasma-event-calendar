@@ -10,7 +10,8 @@ ColumnLayout {
 
 	readonly property color phaseColor: pomodoroModel.phase === 'focus' ? Kirigami.Theme.highlightColor : Kirigami.Theme.positiveTextColor
 
-	Item { Layout.fillHeight: true }
+	// fillWidth too: without one child that can grow, the column stops at its widest child
+	Item { Layout.fillWidth: true; Layout.fillHeight: true }
 
 	PlasmaComponents3.Label {
 		Layout.alignment: Qt.AlignHCenter
@@ -80,5 +81,6 @@ ColumnLayout {
 		}
 	}
 
-	Item { Layout.fillHeight: true }
+	// fillWidth too: without one child that can grow, the column stops at its widest child
+	Item { Layout.fillWidth: true; Layout.fillHeight: true }
 }
