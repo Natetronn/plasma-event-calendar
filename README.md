@@ -16,7 +16,7 @@ This is a Plasma 6 port of [Chris Holland's](https://github.com/Zren/plasma-appl
     footer for the timer, new events, refresh and settings
   - **Today first**: today's date and weather up top, the next hours' forecast, then the month
     and agenda
-  - **Compact**: one narrow column with Agenda, Month and Timer tabs, opening on an "Up next"
+  - **Compact**: one narrow column with Agenda, Month and Clock tabs, opening on an "Up next"
     card with your next event and today's weather
 - **Agenda**: your upcoming days at a glance, with start times, lengths, calendar colours and
   Google Meet links; add an event to any day from its heading
@@ -24,7 +24,10 @@ This is a Plasma 6 port of [Chris Holland's](https://github.com/Zren/plasma-appl
 - **Plasma's calendar plugins**, such as holidays and astronomical events
 - **Weather** from OpenWeatherMap (with your own free API key) or Environment Canada
 - **Clock**: customizable panel clock with extra time zones in its tooltip
-- **Timer**: a countdown timer with presets and an optional sound
+- **Timer and alarms**: a countdown timer with presets and an optional sound, extra labelled
+  timers you can pause, reset or extend, and alarms with a time, a label and repeat days. Alarms
+  and timers ring while the popup is closed; an alarm that came due while Plasma was off rings
+  as "missed" when it's back. (Extra timers and alarms are on the Compact layout's Clock tab.)
 - **Reminders**: notifications before events and when they start
 
 ## Screenshots
@@ -87,7 +90,7 @@ kpackagetool6 -t Plasma/Applet -r io.github.natetronn.eventcalendar
    search can't find it, try searching the web for
    [site:openweathermap.org/city](https://www.google.com/search?q=site%3Aopenweathermap.org%2Fcity+toronto)
    plus your city's name. Canadian cities can use Environment Canada instead, with no key.
-5. On the **Layout** page, choose the Standard or Compact layout.
+5. On the **Layout** page, choose a popup layout (Plasma-native, Today first or Compact).
 
 ## Building a release
 
@@ -112,14 +115,13 @@ Please open an issue on [GitHub](https://github.com/Natetronn/plasma-event-calen
 ## Credits
 
 Originally created by [Chris Holland](https://github.com/Zren/plasma-applet-eventcalendar)
-(@Zren) for Plasma 5, with contributions from many others (see the git history); the month view
-is adapted from KDE's Plasma calendar. Ported to Plasma 6 and maintained by Nathan Doyle, building
+(@Zren) for Plasma 5, with contributions from many others (see the git history). Ported to Plasma 6 and maintained by Nathan Doyle, building
 on Chris Holland's own unfinished `plasma6` branch and `kpac` porting tool.
 
 ## License
 
 GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL (the usual KDE licence: GPL version 2 or 3, or a later version accepted by KDE e.V.). See [`LICENSES/`](LICENSES/); [`LICENSE`](LICENSE) is the GPL-2.0 text. The widget's metadata names GPL-2.0, since Plasma's About page can only show a single licence.
 
-The original widget by Chris Holland was released under the GPL without naming a version, and the files adapted from KDE's Plasma calendar (`MonthView.qml`, `DaysCalendar.qml`, `DayDelegate.qml`, `ClockView.qml`) are GPL version 2 or later; their original copyright headers are kept as-is.
+The original widget by Chris Holland was released under the GPL without naming a version, and the files adapted from KDE's Plasma calendar (`ClockView.qml`) are GPL version 2 or later; their original copyright headers are kept as-is.
 
 The bundled [Weather Icons](https://erikflowers.github.io/weather-icons/) font (`package/contents/fonts/weathericons-regular-webfont.ttf`) by Erik Flowers and Lukas Bischoff is licensed separately under the SIL Open Font License 1.1; see [`LICENSES/OFL-1.1.txt`](LICENSES/OFL-1.1.txt).

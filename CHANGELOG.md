@@ -68,6 +68,21 @@ last release was v76 (below). By Nathan Doyle (@Natetronn).
   key not accepted yet, or the fetch error) instead of a "severe weather" icon.
 * Agenda: a Google Task with a blank title shows as "(No title)" instead of an empty row.
 * Agenda: with only a few events, they start at the top of the list instead of sitting at the bottom.
+* Alarms and more timers, on the Compact layout's new **Clock** tab (was Timer), which has a
+  Timers / Alarms switch:
+  - Alarms: a time, an optional label and repeat days (none = once), with an on/off switch.
+    They ring (notification with Snooze 10 min / Dismiss, and a sound) while the popup is
+    closed, and one that came due while Plasma was off or the computer asleep rings once when
+    Plasma is back, marked "missed".
+  - Extra timers under the main one: a label and a length, start / pause, +1 minute, reset,
+    delete. They keep running across restarting Plasma.
+  - New Alarms section on the Layout page for the alarm sound.
+* Fix every notification failing on Plasma 6 (event reminders, "event starting", timer
+  finished and the new alarms): the helper script's path came from `Plasmoid.file()`, which
+  Plasma 6 no longer has. Also fix the extra time zones in the clock tooltip showing no time.
+* Google login helper: give up on a connection that sends nothing after 10 seconds, so a stray
+  local connection can't hold its port past the login deadline.
+* Clock settings page shows a live preview of the panel clock above the options.
 * Settings clean-up:
   - Calendar page: remove the month style options (borders, week numbers, event badges, today
     style, corner radius, title format, "highlight current day"). The new month grid never
@@ -82,10 +97,12 @@ last release was v76 (below). By Nathan Doyle (@Natetronn).
     "Sans Serif" button, the HTML-styling presets and two paragraphs of jargon are gone; the
     fixed height and Line 2 height sit under a collapsed "Size" heading.
   - Layout page: each popup layout is a card with a picture of it, instead of a plain list.
+  - Drop about 35 unused settings from the config file's schema (leftovers of the old popup,
+    the old meteogram, and Google's old device-code login).
 * Modernise leftovers of the Plasma 5 era: sizes are no longer multiplied by the screen scale a
   second time (Qt 6 sizes already include it, so spacing, the date/time pickers and the agenda
   were oversized on scaled displays, and a few settings indents came out as `NaN`), the date
-  and time pickers drop `Qt5Compat.GraphicalEffects` for a Kirigami shadow, the forecast
+  and time pickers drop `Qt5Compat.GraphicalEffects` for a Kirigami shadow, the clock
   tooltip uses Kirigami's heading, and the old-layout code paths are gone (the unused video
   call button, `modernAgenda`, the old fallbacks).
 * Use Plasma 6's attached `Plasmoid` (`Plasmoid.configuration`, `Plasmoid.internalAction`, ...)
@@ -95,8 +112,6 @@ last release was v76 (below). By Nathan Doyle (@Natetronn).
 * Packaging: `pack.sh` no longer ships Python bytecode caches, and builds
   `plasma-event-calendar-v<version>.plasmoid`. Drop the widget name's translations (they were
   for "Event Calendar"; the new name now shows in every language).
-  - Drop about 35 unused settings from the config file's schema (leftovers of the old popup,
-    the old meteogram, and Google's old device-code login).
 * The widget is now called **Plasma Event Calendar** (in Add Widgets, menus and notifications).
 * Rename the project to plasma-event-calendar and the widget's ID to
   `io.github.natetronn.eventcalendar` (was `org.kde.plasma.eventcalendar`, which is KDE's
