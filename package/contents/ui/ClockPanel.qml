@@ -15,7 +15,9 @@ ColumnLayout {
 		Layout.fillHeight: true
 	}
 
+	// The Focus page has its own Start / Pause button.
 	RowLayout {
+		visible: page.currentIndex !== 2
 		Layout.fillWidth: true
 
 		Item {

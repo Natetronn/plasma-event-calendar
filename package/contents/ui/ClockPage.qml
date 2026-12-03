@@ -84,6 +84,9 @@ ColumnLayout {
 			}
 		}
 
-		PomodoroView {}
+		PomodoroView {
+			Layout.fillWidth: true
+			Layout.fillHeight: true
+		}
 	}
 }
