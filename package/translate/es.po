@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: eventcalendar\n"
 "Report-Msgid-Bugs-To: https://github.com/Natetronn/plasma-event-calendar\n"
-"POT-Creation-Date: 2026-12-03 10:42-0800\n"
+"POT-Creation-Date: 2026-12-03 11:01-0800\n"
 "PO-Revision-Date: 2017-06-10 HO:MI+ZONE\n"
 "Last-Translator: Kepa Badiola <badiol@yahoo.es>\n"
 "Language-Team: Spanish <LL@li.org>\n"
@@ -26,7 +26,7 @@ msgstr ""
 msgid "Plasmoid for a calendar+agenda with weather that syncs to Google Calendar."
 msgstr "Plasmoid para calendario + agenda con información del clima. Sincroniza con Google Calendar."
 
-#: ../contents/config/config.qml ../contents/ui/PopupCompact.qml
+#: ../contents/config/config.qml ../contents/ui/PopupCompact.qml ../contents/ui/PopupStandard.qml ../contents/ui/PopupToday.qml
 msgid "Clock"
 msgstr "Reloj"
 
@@ -486,12 +486,16 @@ msgid "Line 1:"
 msgstr "Línea 1:"
 
 #: ../contents/ui/config/ConfigGeneral.qml
-msgid "Preset:"
-msgstr "Predefinido"
+msgid "Presets:"
+msgstr ""
 
 #: ../contents/ui/config/ConfigGeneral.qml
 msgid "Bold"
 msgstr "Negrita"
+
+#: ../contents/ui/config/ConfigGeneral.qml
+msgid "Show a second line"
+msgstr ""
 
 #: ../contents/ui/config/ConfigGeneral.qml
 msgid "Line 2:"
@@ -701,7 +705,7 @@ msgstr ""
 msgid "Weather forecast"
 msgstr ""
 
-#: ../contents/ui/config/ConfigLayout.qml ../contents/ui/PopupStandard.qml ../contents/ui/PopupToday.qml ../contents/ui/TimerListModel.qml ../contents/ui/TimerModel.qml
+#: ../contents/ui/config/ConfigLayout.qml ../contents/ui/TimerListModel.qml ../contents/ui/TimerModel.qml
 msgid "Timer"
 msgstr "Temporizador"
 
@@ -1299,6 +1303,9 @@ msgstr ""
 #: ../contents/ui/WeatherStatus.qml
 msgid "Couldn't load the weather: %1"
 msgstr ""
+
+#~ msgid "Preset:"
+#~ msgstr "Predefinido"
 
 #~ msgid "Event Calendar"
 #~ msgstr "Calendario de Eventos"

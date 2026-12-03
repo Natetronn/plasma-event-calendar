@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: eventcalendar\n"
 "Report-Msgid-Bugs-To: https://github.com/Natetronn/plasma-event-calendar\n"
-"POT-Creation-Date: 2026-12-03 10:42-0800\n"
+"POT-Creation-Date: 2026-12-03 11:01-0800\n"
 "PO-Revision-Date: 2019-06-02 22:28+0300\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -29,6 +29,7 @@ msgid ""
 msgstr ""
 
 #: ../contents/config/config.qml ../contents/ui/PopupCompact.qml
+#: ../contents/ui/PopupStandard.qml ../contents/ui/PopupToday.qml
 msgid "Clock"
 msgstr "Saat"
 
@@ -498,12 +499,16 @@ msgid "Line 1:"
 msgstr "1. Satır:"
 
 #: ../contents/ui/config/ConfigGeneral.qml
-msgid "Preset:"
-msgstr "Ön Tanımlı:"
+msgid "Presets:"
+msgstr ""
 
 #: ../contents/ui/config/ConfigGeneral.qml
 msgid "Bold"
 msgstr "Kalın"
+
+#: ../contents/ui/config/ConfigGeneral.qml
+msgid "Show a second line"
+msgstr ""
 
 #: ../contents/ui/config/ConfigGeneral.qml
 msgid "Line 2:"
@@ -743,8 +748,7 @@ msgstr ""
 msgid "Weather forecast"
 msgstr ""
 
-#: ../contents/ui/config/ConfigLayout.qml ../contents/ui/PopupStandard.qml
-#: ../contents/ui/PopupToday.qml ../contents/ui/TimerListModel.qml
+#: ../contents/ui/config/ConfigLayout.qml ../contents/ui/TimerListModel.qml
 #: ../contents/ui/TimerModel.qml
 msgid "Timer"
 msgstr "Zamanlayıcı"
@@ -1367,6 +1371,9 @@ msgstr ""
 #: ../contents/ui/WeatherStatus.qml
 msgid "Couldn't load the weather: %1"
 msgstr ""
+
+#~ msgid "Preset:"
+#~ msgstr "Ön Tanımlı:"
 
 #~ msgid "Event Calendar"
 #~ msgstr "Etkinlik Takvimi"

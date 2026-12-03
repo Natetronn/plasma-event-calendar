@@ -104,21 +104,32 @@ ConfigPage {
 			text: '<a href="https://doc.qt.io/qt-6/qml-qtqml-qt.html#formatDateTime-method">' + i18n("Time Format Documentation") + '</a>'
 		}
 
-		ConfigSection {
+		// Labels in one column, the controls lined up in the other.
+		GridLayout {
+			Layout.fillWidth: true
+			columns: 2
+			columnSpacing: Kirigami.Units.largeSpacing
+			rowSpacing: Kirigami.Units.smallSpacing
+
+			component RowLabel: QQC2.Label {
+				Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
+				opacity: 0.8
+			}
+
+			RowLabel { text: i18n("Font:") }
 			ConfigFontFamily {
 				id: clockFontFamily
 				configKey: 'clockFontFamily'
-				before: i18n("Font:")
 			}
 
-		}
-
-		ConfigSection {
+			// Line 1
+			RowLabel {
+				text: i18n("Line 1:")
+				Layout.topMargin: Kirigami.Units.largeSpacing
+			}
 			RowLayout {
 				Layout.fillWidth: true
-				QQC2.Label {
-					text: i18n("Line 1:")
-				}
+				Layout.topMargin: Kirigami.Units.largeSpacing
 				ConfigString {
 					id: clockTimeFormat
 					configKey: 'clockTimeFormat1'
@@ -126,15 +137,14 @@ ConfigPage {
 				}
 				QQC2.Label {
 					text: Qt.formatDateTime(new Date(), line1TimeFormat)
+					opacity: 0.8
 				}
 			}
 
-			RowLayout {
+			RowLabel { text: i18n("Presets:") }
+			Flow {
 				Layout.fillWidth: true
-				Text { width: indentWidth } // indent
-				QQC2.Label {
-					text: i18n("Preset:")
-				}
+				spacing: Kirigami.Units.smallSpacing
 				QQC2.Button {
 					text: Qt.formatDateTime(new Date(), timeFormat12hour)
 					onClicked: clockTimeFormat.value = timeFormat12hour
@@ -155,23 +165,27 @@ ConfigPage {
 				}
 			}
 
-			RowLayout {
-				Layout.fillWidth: true
-				Text { width: indentWidth } // indent
-				ConfigCheckBox {
-					configKey: 'clockLineBold1'
-					text: i18n("Bold")
-				}
+			Item { implicitWidth: 1; implicitHeight: 1 }
+			ConfigCheckBox {
+				configKey: 'clockLineBold1'
+				text: i18n("Bold")
 			}
-		}
 
-		ConfigSection {
+			// Line 2
+			Item { implicitWidth: 1; implicitHeight: 1 }
+			ConfigCheckBox {
+				Layout.topMargin: Kirigami.Units.largeSpacing
+				configKey: 'clockShowLine2'
+				text: i18n("Show a second line")
+			}
+
+			RowLabel {
+				text: i18n("Line 2:")
+				enabled: page.cfgGet('clockShowLine2')
+			}
 			RowLayout {
 				Layout.fillWidth: true
-				ConfigCheckBox {
-					configKey: 'clockShowLine2'
-					text: i18n("Line 2:")
-				}
+				enabled: page.cfgGet('clockShowLine2')
 				ConfigString {
 					id: clockTimeFormat2
 					configKey: 'clockTimeFormat2'
@@ -179,15 +193,18 @@ ConfigPage {
 				}
 				QQC2.Label {
 					text: Qt.formatDateTime(new Date(), line2TimeFormat)
+					opacity: 0.8
 				}
 			}
 
-			RowLayout {
+			RowLabel {
+				text: i18n("Presets:")
+				enabled: page.cfgGet('clockShowLine2')
+			}
+			Flow {
 				Layout.fillWidth: true
-				Text { width: indentWidth } // indent
-				QQC2.Label {
-					text: i18n("Preset:")
-				}
+				enabled: page.cfgGet('clockShowLine2')
+				spacing: Kirigami.Units.smallSpacing
 				QQC2.Button {
 					property string dateFormat: {
 						// org.kde.plasma.digitalclock
@@ -214,18 +231,13 @@ ConfigPage {
 				}
 			}
 
-			RowLayout {
-				Layout.fillWidth: true
-				Text { width: indentWidth } // indent
-				ConfigCheckBox {
-					configKey: 'clockLineBold2'
-					text: i18n("Bold")
-				}
+			Item { implicitWidth: 1; implicitHeight: 1 }
+			ConfigCheckBox {
+				enabled: page.cfgGet('clockShowLine2')
+				configKey: 'clockLineBold2'
+				text: i18n("Bold")
 			}
-
 		}
-
-
 
 		QQC2.ToolButton {
 			id: sizeToggle
