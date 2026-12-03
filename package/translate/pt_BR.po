@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: eventcalendar\n"
 "Report-Msgid-Bugs-To: https://github.com/Natetronn/plasma-event-calendar\n"
-"POT-Creation-Date: 2026-12-03 10:35-0800\n"
+"POT-Creation-Date: 2026-12-03 10:42-0800\n"
 "PO-Revision-Date: 2021-10-19 20:30-0300\n"
 "Last-Translator: Bernardo Barzotto Zomer <bernardobarzottoz@gmail.com>\n"
 "Language-Team: Portuguese <kde-i18n-pt_BR@kde.org>\n"
@@ -824,18 +824,6 @@ msgstr ""
 #: ../contents/ui/config/ConfigTimezones.qml
 msgid "Cannot deselect Local time from the tooltip"
 msgstr "Não é possível desmarcar Hora local da dica de contexto"
-
-#: ../contents/ui/config/ConfigTimezones.qml
-msgid "Show time zones in the tooltip as:"
-msgstr ""
-
-#: ../contents/ui/config/ConfigTimezones.qml
-msgid "City"
-msgstr ""
-
-#: ../contents/ui/config/ConfigTimezones.qml
-msgid "Abbreviation (eg. PST)"
-msgstr ""
 
 #: ../contents/ui/config/ConfigWeather.qml
 msgid "Weather provider"

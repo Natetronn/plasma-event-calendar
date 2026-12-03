@@ -87,8 +87,8 @@ last release was v76 (below). By Nathan Doyle (@Natetronn).
 * Fix every notification failing on Plasma 6 (event reminders, "event starting", timer
   finished and the new alarms): the helper script's path came from `Plasmoid.file()`, which
   Plasma 6 no longer has. Also fix the extra time zones in the clock tooltip showing no time.
-* Clock tooltip: extra time zones now show the city ("Cairo") by default instead of an
-  ambiguous abbreviation ("EET"); the abbreviation is still a choice on the Time zones page.
+* Clock tooltip: extra time zones show the city and the zone code ("Cairo  8:41 PM EET") instead
+  of only an ambiguous abbreviation; the City / Abbreviation choice on the Time zones page is gone.
 * Google login helper: give up on a connection that sends nothing after 10 seconds, so a stray
   local connection can't hold its port past the login deadline.
 * Clock settings page shows a live preview of the panel clock above the options.

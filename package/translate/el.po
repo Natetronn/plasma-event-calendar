@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: eventcalendar\n"
 "Report-Msgid-Bugs-To: https://github.com/Natetronn/plasma-event-calendar\n"
-"POT-Creation-Date: 2026-12-03 10:35-0800\n"
+"POT-Creation-Date: 2026-12-03 10:42-0800\n"
 "PO-Revision-Date: 2018-06-07 01:37+0300\n"
 "Last-Translator: Chris P <skylin@protonmail.com>\n"
 "Language-Team: Chris P <skylin@protonmail.com>\n"
@@ -822,18 +822,6 @@ msgid "Cannot deselect Local time from the tooltip"
 msgstr ""
 "Δεν είναι δυνατή η κατάργηση της επιλογής Τοπική Ώρα από τη συμβουλή "
 "εργαλείου"
-
-#: ../contents/ui/config/ConfigTimezones.qml
-msgid "Show time zones in the tooltip as:"
-msgstr ""
-
-#: ../contents/ui/config/ConfigTimezones.qml
-msgid "City"
-msgstr ""
-
-#: ../contents/ui/config/ConfigTimezones.qml
-msgid "Abbreviation (eg. PST)"
-msgstr ""
 
 #: ../contents/ui/config/ConfigWeather.qml
 msgid "Weather provider"

@@ -33,7 +33,12 @@ Item {
 		// add the dataengine TZ offset to it
 		var dateTime = new Date(msUTC + (dataSource.data[zone]["Offset"] * 1000))
 
+		// "8:41 PM EET", plus the date when it isn't today there
 		var formattedTime = Qt.formatTime(dateTime, timezoneTimeFormat)
+		var code = dataSource.data[zone]["Timezone Abbreviation"]
+		if (code) {
+			formattedTime += " " + code
+		}
 
 		if (dateTime.getDay() != dataSource.data["Local"]["DateTime"].getDay()) {
 			formattedTime += " (" + Qt.formatDate(dateTime, Locale.ShortFormat) + ")"
@@ -44,9 +49,6 @@ Item {
 
 	function nameForZone(zone) {
 		var data = dataSource.data[zone] || {}
-		if (Plasmoid.configuration.displayTimezoneAsCode && data["Timezone Abbreviation"]) {
-			return data["Timezone Abbreviation"]
-		}
 		// "Africa/Cairo" -> "Cairo", from the engine's city when it has one, else from the id
 		var city = data["Timezone City"] || ('' + zone).split('/').pop().replace(/_/g, ' ')
 		return DigitalClock.TimeZonesI18n.i18nCity(city) || city

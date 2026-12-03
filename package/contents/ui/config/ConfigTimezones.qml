@@ -151,32 +151,4 @@ KCM.ScrollViewKCM {
 			}
 		}
 	}
-
-	QQC2.ButtonGroup { id: timezoneDisplayType }
-
-	footer: RowLayout {
-		spacing: Kirigami.Units.largeSpacing
-
-		QQC2.Label {
-			text: i18n("Show time zones in the tooltip as:")
-		}
-
-		QQC2.RadioButton {
-			id: timezoneCityRadio
-			text: i18n("City")
-			QQC2.ButtonGroup.group: timezoneDisplayType
-			checked: !Plasmoid.configuration.displayTimezoneAsCode
-			onClicked: Plasmoid.configuration.displayTimezoneAsCode = false
-		}
-
-		QQC2.RadioButton {
-			id: timezoneCodeRadio
-			text: i18n("Abbreviation (eg. PST)")
-			QQC2.ButtonGroup.group: timezoneDisplayType
-			checked: Plasmoid.configuration.displayTimezoneAsCode
-			onClicked: Plasmoid.configuration.displayTimezoneAsCode = true
-		}
-
-		Item { Layout.fillWidth: true }
-	}
 }
