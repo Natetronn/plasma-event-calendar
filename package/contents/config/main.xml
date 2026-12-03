@@ -375,6 +375,10 @@
 		<entry name="weatherUnits" type="string">
 			<default>metric</default>
 		</entry>
+		<entry name="weatherTodayRange" type="string">
+			<label>Today's lowest and highest temperature seen in earlier forecasts (JSON), so the high and low stay whole late in the day. Kept by the widget.</label>
+			<default></default>
+		</entry>
 		<!-- Deprecated in: v71 -->
 		<entry name="weather_app_id" type="string">
 			<default></default>

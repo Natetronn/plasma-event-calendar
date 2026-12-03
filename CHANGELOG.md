@@ -71,7 +71,8 @@ last release was v76 (below). By Nathan Doyle (@Natetronn).
 * Alarms, more timers and a Focus timer, with a Timers / Alarms / Focus switch: the Compact
   layout's new **Clock** tab (was Timer), the panel above the agenda in Plasma Native, and a
   popover under the header's clock button in Today First:
-  - Alarms: a time, an optional label and repeat days (none = once), with an on/off switch.
+  - Alarms: a time, an optional label and repeat days (none = once), with an on/off switch;
+    tap an alarm (or its pencil) to change it.
     They ring (notification with Snooze 10 min / Dismiss, and a sound) while the popup is
     closed, and one that came due while Plasma was off or the computer asleep rings once when
     Plasma is back, marked "missed".
@@ -92,6 +93,9 @@ last release was v76 (below). By Nathan Doyle (@Natetronn).
   changes away. The Clock page's live preview shows the pending values. Signing in to Google
   and picking Google calendars and task lists still take effect straight away, as that is an
   account action. Removed the unused "advanced" key editor.
+* Weather (OpenWeatherMap, free key): today's high and low no longer shrink to the evening's
+  range late in the day, as earlier forecasts' figures for today are kept; and the daily and
+  hourly updates share one request instead of asking twice.
 * Fix every notification failing on Plasma 6 (event reminders, "event starting", timer
   finished and the new alarms): the helper script's path came from `Plasmoid.file()`, which
   Plasma 6 no longer has. Also fix the extra time zones in the clock tooltip showing no time.

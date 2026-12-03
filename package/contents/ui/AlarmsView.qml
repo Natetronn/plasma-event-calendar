@@ -5,12 +5,14 @@ import org.kde.kirigami as Kirigami
 import org.kde.plasma.components as PlasmaComponents3
 import org.kde.plasma.plasmoid
 
-// The alarm list (time, label, repeat days, on/off switch, delete) and a form for a new alarm.
+// The alarm list (time, label, repeat days, on/off switch, edit, delete) and the form for a new
+// or edited alarm.
 ColumnLayout {
 	id: view
 	spacing: Kirigami.Units.smallSpacing
 
 	property bool adding: false
+	property int editingId: -1 // -1 = a new alarm
 	property date newTime: new Date()
 	property var newDays: []
 
@@ -20,6 +22,17 @@ ColumnLayout {
 		newTime = t
 		newDays = []
 		labelField.text = ''
+		editingId = -1
+		adding = true
+	}
+
+	function openEditForm(alarm) {
+		var t = new Date()
+		t.setHours(alarm.hour, alarm.minute, 0, 0)
+		newTime = t
+		newDays = alarm.days.slice()
+		labelField.text = alarm.label
+		editingId = alarm.id
 		adding = true
 	}
 
@@ -43,6 +56,14 @@ ColumnLayout {
 			implicitHeight: alarmRow.implicitHeight + Kirigami.Units.smallSpacing * 2
 			radius: Kirigami.Units.cornerRadius * 1.5
 			color: Qt.alpha(Kirigami.Theme.textColor, 0.05)
+
+			// Tap the alarm (not its switch or delete button) to change it.
+			TapHandler {
+				onTapped: view.openEditForm(modelData)
+			}
+			HoverHandler {
+				cursorShape: Qt.PointingHandCursor
+			}
 
 			RowLayout {
 				id: alarmRow
@@ -80,6 +101,15 @@ ColumnLayout {
 					checked: modelData.enabled
 					onToggled: alarmModel.setEnabled(modelData.id, checked)
 					Accessible.name: i18n("Alarm on")
+				}
+				PlasmaComponents3.ToolButton {
+					icon.name: "document-edit"
+					text: i18n("Edit")
+					display: PlasmaComponents3.AbstractButton.IconOnly
+					onClicked: view.openEditForm(modelData)
+					PlasmaComponents3.ToolTip.text: text
+					PlasmaComponents3.ToolTip.visible: hovered
+					PlasmaComponents3.ToolTip.delay: Kirigami.Units.toolTipDelay
 				}
 				PlasmaComponents3.ToolButton {
 					icon.name: "edit-delete"
@@ -162,7 +192,11 @@ ColumnLayout {
 				icon.name: "dialog-ok"
 				text: i18n("Save")
 				onClicked: {
-					alarmModel.addAlarm(view.newTime.getHours(), view.newTime.getMinutes(), labelField.text.trim(), view.newDays)
+					if (view.editingId >= 0) {
+						alarmModel.updateAlarm(view.editingId, view.newTime.getHours(), view.newTime.getMinutes(), labelField.text.trim(), view.newDays)
+					} else {
+						alarmModel.addAlarm(view.newTime.getHours(), view.newTime.getMinutes(), labelField.text.trim(), view.newDays)
+					}
 					view.adding = false
 				}
 			}

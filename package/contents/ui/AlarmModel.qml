@@ -52,6 +52,19 @@ QtObject {
 		save()
 	}
 
+	// Change an alarm's time, label and days; editing turns it back on.
+	function updateAlarm(id, hour, minute, label, days) {
+		var list = alarms.map(function(a) {
+			if (a.id === id) {
+				return { id: id, hour: hour, minute: minute, label: label || '', days: days || [], enabled: true }
+			}
+			return a
+		})
+		list.sort(function(a, b) { return (a.hour * 60 + a.minute) - (b.hour * 60 + b.minute) })
+		alarms = list
+		save()
+	}
+
 	function setEnabled(id, enabled) {
 		alarms = alarms.map(function(a) {
 			if (a.id === id) {
