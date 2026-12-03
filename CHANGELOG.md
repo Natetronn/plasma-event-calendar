@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## v1.0.1 - Dec 3 2026
 
 * Notifications (event reminders, timers, alarms and Focus) now go through Plasma's own
   KNotification instead of a Python script that needed PyGObject, libnotify and libcanberra.
