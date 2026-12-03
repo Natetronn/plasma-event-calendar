@@ -37,6 +37,24 @@
 		<entry name="timerRepeats" type="bool">
 			<default>false</default>
 		</entry>
+		<entry name="timersJson" type="string">
+			<!-- The extra timers (JSON): [{id, label, duration, state, finishedAt, remaining}] -->
+			<default>[]</default>
+		</entry>
+		<entry name="alarmsJson" type="string">
+			<!-- The alarms (JSON): [{id, hour, minute, label, days (0=Sun..6=Sat, empty = once), enabled}] -->
+			<default>[]</default>
+		</entry>
+		<entry name="alarmsLastCheck" type="double">
+			<!-- When alarms were last checked (ms), so ones due while Plasma was off ring as missed -->
+			<default>0</default>
+		</entry>
+		<entry name="alarmSfxEnabled" type="bool">
+			<default>true</default>
+		</entry>
+		<entry name="alarmSfxPath" type="string">
+			<default>/usr/share/sounds/freedesktop/stereo/alarm-clock-elapsed.oga</default>
+		</entry>
 		<entry name="clockFontFamily" type="string">
 			<default></default>
 		</entry>

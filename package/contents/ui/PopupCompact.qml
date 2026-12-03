@@ -68,7 +68,7 @@ PopupBase {
 						model: [
 							{ label: i18n("Agenda"), shown: true },
 							{ label: i18n("Month"), shown: true },
-							{ label: i18n("Timer"), shown: popup.showTimer },
+							{ label: i18n("Clock"), shown: popup.showTimer },
 						]
 						delegate: PlasmaComponents3.AbstractButton {
 							id: segment
@@ -178,21 +178,8 @@ PopupBase {
 				}
 			}
 
-			// Timer
-			// Centred in the tab: the popup keeps its height from tab to tab, so the timer sits in
-			// the middle of the space rather than at the top of an empty page.
-			ColumnLayout {
-				Item {
-					Layout.fillHeight: true
-				}
-				TimerView {
-					centered: true
-					Layout.fillWidth: true
-				}
-				Item {
-					Layout.fillHeight: true
-				}
-			}
+			// Clock: the timers and the alarms
+			ClockPage {}
 		}
 
 		// Footer: New event + when events were updated

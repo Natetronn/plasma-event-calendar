@@ -46,6 +46,54 @@ ConfigPage {
 		opacity: 0.7
 		text: i18n("These settings are for the clock shown when the widget is in a panel.")
 	}
+
+	// What the panel clock looks like with the settings below (a panel is about this tall).
+	Rectangle {
+		id: preview
+		Layout.fillWidth: true
+		Layout.preferredHeight: previewColumn.implicitHeight + Kirigami.Units.largeSpacing * 3
+		radius: Kirigami.Units.cornerRadius
+		color: Qt.alpha(Kirigami.Theme.textColor, 0.06)
+		border.width: 1
+		border.color: Qt.alpha(Kirigami.Theme.textColor, 0.15)
+
+		property date now: new Date()
+		readonly property bool showLine2: Plasmoid.configuration.clockShowLine2
+		readonly property int panelHeight: Math.max(Plasmoid.configuration.clockMaxHeight, Math.round(Kirigami.Units.gridUnit * 2.4))
+		readonly property real ratio: Plasmoid.configuration.clockLine2HeightRatio
+		readonly property string family: Plasmoid.configuration.clockFontFamily || Kirigami.Theme.defaultFont.family
+
+		Timer {
+			interval: 1000
+			running: true
+			repeat: true
+			onTriggered: preview.now = new Date()
+		}
+
+		Column {
+			id: previewColumn
+			anchors.centerIn: parent
+			spacing: 0
+
+			QQC2.Label {
+				anchors.horizontalCenter: parent.horizontalCenter
+				text: Qt.formatDateTime(preview.now, page.line1TimeFormat)
+				font.family: preview.family
+				font.weight: Plasmoid.configuration.clockLineBold1 ? Font.Bold : Font.Normal
+				font.pointSize: -1
+				font.pixelSize: Math.round(preview.showLine2 ? preview.panelHeight * (1 - preview.ratio) : preview.panelHeight * 0.71)
+			}
+			QQC2.Label {
+				visible: preview.showLine2
+				anchors.horizontalCenter: parent.horizontalCenter
+				text: Qt.formatDateTime(preview.now, page.line2TimeFormat)
+				font.family: preview.family
+				font.weight: Plasmoid.configuration.clockLineBold2 ? Font.Bold : Font.Normal
+				font.pointSize: -1
+				font.pixelSize: Math.round(preview.panelHeight * preview.ratio)
+			}
+		}
+	}
 	ColumnLayout {
 		HeaderText {
 			text: i18n("Time Format")

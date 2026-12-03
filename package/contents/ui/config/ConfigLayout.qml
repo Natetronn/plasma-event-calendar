@@ -27,7 +27,7 @@ ConfigPage {
 		readonly property var layouts: [
 			{ value: 'standard', image: 'standard', name: i18n("Plasma-native"), text: i18n("The month and a 5-day forecast beside the agenda") },
 			{ value: 'today', image: 'today', name: i18n("Today first"), text: i18n("Today's date and weather, the next hours, then the month and agenda") },
-			{ value: 'compact', image: 'compact', name: i18n("Compact"), text: i18n("One narrow column with Agenda, Month and Timer tabs") },
+			{ value: 'compact', image: 'compact', name: i18n("Compact"), text: i18n("One narrow column with Agenda, Month and Clock tabs") },
 		]
 
 		Repeater {
@@ -116,12 +116,33 @@ ConfigPage {
 		RowLayout {
 			Item { implicitWidth: page.indentWidth }
 			ConfigSound {
-				label: i18n("Sound:")
+				label: i18n("Timer sound:")
 				sfxEnabledKey: 'timerSfxEnabled'
 				sfxPathKey: 'timerSfxFilepath'
 				sfxPathDefaultValue: '/usr/share/sounds/freedesktop/stereo/complete.oga'
 				enabled: widgetShowTimer.checked
 			}
+		}
+	}
+
+	HeaderText {
+		text: i18n("Alarms")
+	}
+
+	QQC2.Label {
+		Layout.fillWidth: true
+		wrapMode: Text.Wrap
+		opacity: 0.7
+		font: Kirigami.Theme.smallFont
+		text: i18n("Alarms and extra timers are on the Clock tab of the Compact layout. They ring while the popup is closed.")
+	}
+
+	ConfigSection {
+		ConfigSound {
+			label: i18n("Alarm sound:")
+			sfxEnabledKey: 'alarmSfxEnabled'
+			sfxPathKey: 'alarmSfxPath'
+			sfxPathDefaultValue: '/usr/share/sounds/freedesktop/stereo/alarm-clock-elapsed.oga'
 		}
 	}
 
