@@ -83,8 +83,18 @@ git pull
 ./install.sh --restart
 ```
 
+### From a release
+
 It is also on the [KDE Store](https://store.kde.org/p/2383430/). (The Store's older "Event Calendar"
-listing is the original Plasma 5 version, not this port.)
+listing is the original Plasma 5 version, not this port.) Or download the `.plasmoid` from the
+[latest release](https://github.com/Natetronn/plasma-event-calendar/releases/latest) and install it
+(use `-u` instead of `-i` to upgrade):
+
+```sh
+kpackagetool6 -t Plasma/Applet -i plasma-event-calendar-v1.0.0.plasmoid
+```
+
+Then add the widget as described above.
 
 ### Uninstall
 
