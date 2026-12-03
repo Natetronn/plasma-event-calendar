@@ -185,7 +185,7 @@
 		</entry>
 		<entry name="displayTimezoneAsCode" type="Bool">
 			<label>Whether the timezone is displayed as a code i.e. "GMT" or full text i.e. "London".</label>
-			<default>true</default>
+			<default>false</default>
 		</entry>
 	</group>
 	

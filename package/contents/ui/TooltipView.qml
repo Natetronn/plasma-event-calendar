@@ -43,11 +43,13 @@ Item {
 	}
 
 	function nameForZone(zone) {
-		if (Plasmoid.configuration.displayTimezoneAsCode) {
-			return dataSource.data[zone]["Timezone Abbreviation"]
-		} else {
-			return DigitalClock.TimezonesI18n.i18nCity(dataSource.data[zone]["Timezone City"])
+		var data = dataSource.data[zone] || {}
+		if (Plasmoid.configuration.displayTimezoneAsCode && data["Timezone Abbreviation"]) {
+			return data["Timezone Abbreviation"]
 		}
+		// "Africa/Cairo" -> "Cairo", from the engine's city when it has one, else from the id
+		var city = data["Timezone City"] || ('' + zone).split('/').pop().replace(/_/g, ' ')
+		return DigitalClock.TimezonesI18n.i18nCity(city) || city
 	}
 
 	ColumnLayout {
