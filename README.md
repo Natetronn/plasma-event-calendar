@@ -3,7 +3,7 @@
 # Plasma Event Calendar
 
 A KDE Plasma 6 widget: a clock with a popup calendar, agenda and weather forecast that syncs with
-Google Calendar and Google Tasks.
+Google Calendar and Google Tasks, plus timers, alarms and a Pomodoro focus timer.
 
 This is a Plasma 6 port of [Chris Holland's](https://github.com/Zren/plasma-applet-eventcalendar)
 (@Zren) Event Calendar, which was written for Plasma 5 and is no longer maintained. See

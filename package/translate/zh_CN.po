@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: eventcalendar\n"
 "Report-Msgid-Bugs-To: https://github.com/Natetronn/plasma-event-calendar\n"
-"POT-Creation-Date: 2026-12-03 12:00-0800\n"
+"POT-Creation-Date: 2026-12-03 12:09-0800\n"
 "PO-Revision-Date: 2019-04-17 16:43+0800\n"
 "Last-Translator: Core小睿 <i@coreja.com>\n"
 "Language-Team: \n"
@@ -25,8 +25,10 @@ msgstr "Plasma Event Calendar"
 
 #: ../metadata.json
 msgid ""
-"Plasmoid for a calendar+agenda with weather that syncs to Google Calendar."
-msgstr "同步到 Google Calendar 的日历+日程 Plasmoid，带天气预报。"
+"Calendar and agenda with weather, timers, alarms and a Pomodoro focus timer; "
+"syncs with Google Calendar."
+msgstr ""
+"带天气、计时器、闹钟和番茄钟专注计时的日历与日程，可与 Google Calendar 同步。"
 
 #: ../contents/config/config.qml ../contents/ui/PopupCompact.qml
 #: ../contents/ui/PopupStandard.qml ../contents/ui/PopupToday.qml
@@ -1481,6 +1483,10 @@ msgstr "%1 in"
 msgctxt "rain amount in millimetres"
 msgid "%1 mm"
 msgstr "%1 毫米"
+
+#~ msgid ""
+#~ "Plasmoid for a calendar+agenda with weather that syncs to Google Calendar."
+#~ msgstr "同步到 Google Calendar 的日历+日程 Plasmoid，带天气预报。"
 
 #~ msgid "Preset:"
 #~ msgstr "预设："

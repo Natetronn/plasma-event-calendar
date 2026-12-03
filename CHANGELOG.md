@@ -111,6 +111,8 @@ last release was v76 (below). By Nathan Doyle (@Natetronn).
   amounts follow your units too (inches on imperial, where they were always millimetres), and
   Environment Canada's rain chance shows as a percentage instead of "mm". Environment Canada
   doesn't publish wind, so it shows none.
+* The About description and the README now mention the timers, alarms and the Pomodoro focus
+  timer (translated in all 20 languages).
 * New logo: an agenda page with colour-coded events, a sun and a rain cloud at its top corners
   and a tomato for Focus, in place of the plain calendar. The event colours and bars keep at
   least 3:1 contrast against the page. It is on the design boards, with a backup in

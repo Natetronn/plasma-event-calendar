@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: eventcalendar\n"
 "Report-Msgid-Bugs-To: https://github.com/Natetronn/plasma-event-calendar\n"
-"POT-Creation-Date: 2026-12-03 12:00-0800\n"
+"POT-Creation-Date: 2026-12-03 12:09-0800\n"
 "PO-Revision-Date: 2022-04-05 13:49+0200\n"
 "Last-Translator: Heimen Stoffels <vistausss@fastmail.com>\n"
 "Language-Team: Dutch <>\n"
@@ -25,10 +25,11 @@ msgstr "Plasma Event Calendar"
 
 #: ../metadata.json
 msgid ""
-"Plasmoid for a calendar+agenda with weather that syncs to Google Calendar."
+"Calendar and agenda with weather, timers, alarms and a Pomodoro focus timer; "
+"syncs with Google Calendar."
 msgstr ""
-"Een plasmoid met kalender, agenda en weer die synchroniseert met Google "
-"Agenda."
+"Kalender en agenda met weer, timers, alarmen en een Pomodoro-focustimer; "
+"synchroniseert met Google Agenda."
 
 #: ../contents/config/config.qml ../contents/ui/PopupCompact.qml
 #: ../contents/ui/PopupStandard.qml ../contents/ui/PopupToday.qml
@@ -1522,6 +1523,12 @@ msgstr "%1 in"
 msgctxt "rain amount in millimetres"
 msgid "%1 mm"
 msgstr "%1 mm"
+
+#~ msgid ""
+#~ "Plasmoid for a calendar+agenda with weather that syncs to Google Calendar."
+#~ msgstr ""
+#~ "Een plasmoid met kalender, agenda en weer die synchroniseert met Google "
+#~ "Agenda."
 
 #~ msgid "Preset:"
 #~ msgstr "Voorinstelling:"
