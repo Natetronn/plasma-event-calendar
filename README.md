@@ -13,7 +13,7 @@ This is a Plasma 6 port of [Chris Holland's](https://github.com/Zren/plasma-appl
 
 - **Three layouts**, picked in Configure → Layout:
   - **Plasma Native** (the default): the month and a 5-day forecast beside your agenda, with a
-    footer for the timer, new events, refresh and settings
+    footer for the clock (timers, alarms, focus), new events, refresh and settings
   - **Today First**: today's date and weather up top, the next hours' forecast, then the month
     and agenda
   - **Compact**: one narrow column with Agenda, Month and Clock tabs, opening on an "Up next"
@@ -86,7 +86,7 @@ kpackagetool6 -t Plasma/Applet -r io.github.natetronn.eventcalendar
 1. Right-click the clock → **Configure Plasma Event Calendar…** → **Google Calendar**.
 2. Google requires each user to have their own (free) login client. Follow the setup steps
    shown there to create one, then click **Login with Google**, which opens your browser.
-3. Choose which calendars and task lists to show, then click **Apply**.
+3. Choose which calendars and task lists to show.
 4. On the **Weather** page, get a free OpenWeatherMap API key (the steps are shown there; a new
    key can take an hour or two to start working), paste it in, and find your city. If the
    search can't find it, try searching the web for
