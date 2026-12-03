@@ -12,7 +12,7 @@ This is a Plasma 6 port of [Chris Holland's](https://github.com/Zren/plasma-appl
 ## Features
 
 - **Three layouts**, picked in Configure → Layout:
-  - **Plasma-native** (the default): the month and a 5-day forecast beside your agenda, with a
+  - **Plasma Native** (the default): the month and a 5-day forecast beside your agenda, with a
     footer for the timer, new events, refresh and settings
   - **Today first**: today's date and weather up top, the next hours' forecast, then the month
     and agenda
@@ -28,13 +28,16 @@ This is a Plasma 6 port of [Chris Holland's](https://github.com/Zren/plasma-appl
   timers you can pause, reset or extend, and alarms with a time, a label and repeat days. Alarms
   and timers ring while the popup is closed; an alarm that came due while Plasma was off rings
   as "missed" when it's back. (Extra timers and alarms are on the Compact layout's Clock tab.)
+- **Focus (Pomodoro)**: focus sessions and short and long breaks on the Compact layout's Clock
+  tab, with a notification at each phase end, optional auto-start and a count of today's
+  sessions; lengths are set on the Layout page.
 - **Reminders**: notifications before events and when they start
 
 ## Screenshots
 
-Plasma-native layout (the default):
+Plasma Native layout (the default):
 
-![Plasma-native layout: the month and a 5-day forecast beside the agenda](assets/screenshots/plasma-native.png)
+![Plasma Native layout: the month and a 5-day forecast beside the agenda](assets/screenshots/plasma-native.png)
 
 Today-first layout:
 
@@ -90,7 +93,7 @@ kpackagetool6 -t Plasma/Applet -r io.github.natetronn.eventcalendar
    search can't find it, try searching the web for
    [site:openweathermap.org/city](https://www.google.com/search?q=site%3Aopenweathermap.org%2Fcity+toronto)
    plus your city's name. Canadian cities can use Environment Canada instead, with no key.
-5. On the **Layout** page, choose a popup layout (Plasma-native, Today first or Compact).
+5. On the **Layout** page, choose a popup layout (Plasma Native, Today first or Compact).
 
 ## Building a release
 

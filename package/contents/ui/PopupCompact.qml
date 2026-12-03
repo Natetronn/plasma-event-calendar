@@ -88,7 +88,9 @@ PopupBase {
 							}
 							contentItem: PlasmaComponents3.Label {
 								id: segmentLabel
-								text: index === 2 && timerModel.running ? timerModel.formatTimer(timerModel.secondsLeft) : modelData.label
+								text: index === 2 && timerModel.running ? timerModel.formatTimer(timerModel.secondsLeft)
+									: index === 2 && pomodoroModel.running ? timerModel.formatTimer(pomodoroModel.secondsLeft)
+									: modelData.label
 								horizontalAlignment: Text.AlignHCenter
 								verticalAlignment: Text.AlignVCenter
 								font.weight: segment.selected ? Font.DemiBold : Font.Normal
@@ -190,11 +192,11 @@ PopupBase {
 			// "New event" on the agenda and month; "Add timer" / "New alarm" on the Clock tab.
 			PlasmaComponents3.Button {
 				readonly property bool onClock: popup.currentTab === 2
-				icon.name: "list-add"
-				text: !onClock ? i18n("New event") : clockPage.currentIndex === 0 ? i18n("Add timer") : i18n("New alarm")
+				icon.name: onClock ? clockPage.footerIcon : "list-add"
+				text: onClock ? clockPage.footerText : i18n("New event")
 				onClicked: {
 					if (onClock) {
-						clockPage.addNew()
+						clockPage.footerAction()
 					} else {
 						popup.currentTab = 0
 						agendaView.openNewEventForm(monthGrid.currentDate)

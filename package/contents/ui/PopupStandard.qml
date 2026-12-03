@@ -7,7 +7,7 @@ import org.kde.plasma.plasmoid
 import "lib"
 import "./weather/WeatherApi.js" as WeatherApi
 
-// Layout B, "Plasma-native" (the default), drawn from its design board: the month with a 5-day
+// Layout B, "Plasma Native" (the default), drawn from its design board: the month with a 5-day
 // forecast underneath on the left, the agenda on the right, and a footer toolbar (Timer, New
 // event, when events were updated, Refresh, Settings, Keep Open). The timer shows above the
 // agenda while it's toggled on from the footer, or while it's running.

@@ -25,7 +25,7 @@ ConfigPage {
 		spacing: Kirigami.Units.largeSpacing
 
 		readonly property var layouts: [
-			{ value: 'standard', image: 'standard', name: i18n("Plasma-native"), text: i18n("The month and a 5-day forecast beside the agenda") },
+			{ value: 'standard', image: 'standard', name: i18n("Plasma Native"), text: i18n("The month and a 5-day forecast beside the agenda") },
 			{ value: 'today', image: 'today', name: i18n("Today first"), text: i18n("Today's date and weather, the next hours, then the month and agenda") },
 			{ value: 'compact', image: 'compact', name: i18n("Compact"), text: i18n("One narrow column with Agenda, Month and Clock tabs") },
 		]
@@ -122,6 +122,53 @@ ConfigPage {
 				sfxPathDefaultValue: '/usr/share/sounds/freedesktop/stereo/complete.oga'
 				enabled: widgetShowTimer.checked
 			}
+		}
+	}
+
+	HeaderText {
+		text: i18n("Focus (Pomodoro)")
+	}
+
+	QQC2.Label {
+		Layout.fillWidth: true
+		wrapMode: Text.Wrap
+		opacity: 0.7
+		font: Kirigami.Theme.smallFont
+		text: i18n("The Focus page on the Compact layout's Clock tab runs focus sessions with short breaks, and a long break every few sessions. It uses the timer sound.")
+	}
+
+	ConfigSection {
+		ConfigSpinBox {
+			configKey: 'pomodoroFocusMinutes'
+			before: i18n("Focus session:")
+			suffix: i18nc("minutes", "min")
+			minimumValue: 1
+			maximumValue: 180
+		}
+		ConfigSpinBox {
+			configKey: 'pomodoroShortBreakMinutes'
+			before: i18n("Short break:")
+			suffix: i18nc("minutes", "min")
+			minimumValue: 1
+			maximumValue: 60
+		}
+		ConfigSpinBox {
+			configKey: 'pomodoroLongBreakMinutes'
+			before: i18n("Long break:")
+			suffix: i18nc("minutes", "min")
+			minimumValue: 1
+			maximumValue: 120
+		}
+		ConfigSpinBox {
+			configKey: 'pomodoroSessionsBeforeLongBreak'
+			before: i18n("Long break after every:")
+			after: i18n("focus sessions")
+			minimumValue: 1
+			maximumValue: 12
+		}
+		ConfigCheckBox {
+			configKey: 'pomodoroAutoStart'
+			text: i18n("Start the next phase by itself")
 		}
 	}
 

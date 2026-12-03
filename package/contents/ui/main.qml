@@ -33,6 +33,7 @@ PlasmoidItem {
 	TimerModel { id: timerModel }
 	TimerListModel { id: timerListModel }
 	AlarmModel { id: alarmModel }
+	PomodoroModel { id: pomodoroModel }
 	EventModel { id: eventModel }
 	UpcomingEvents { id: upcomingEvents }
 	AgendaModel {

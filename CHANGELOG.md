@@ -48,12 +48,12 @@ last release was v76 (below). By Nathan Doyle (@Natetronn).
   new layouts replace it, with a daily forecast, an hourly strip and today's weather instead.
 * Changing the popup layout in the settings takes effect straight away, without restarting Plasma.
 * Three new popup layouts, picked on the Layout settings page (and switched without restarting):
-  - **Plasma-native** (the default): the month and a 5-day forecast beside the agenda, with a
+  - **Plasma Native** (the default): the month and a 5-day forecast beside the agenda, with a
     footer for the timer, new events, refresh and settings, and when events were last updated.
   - **Today first**: today's date and current weather up top, the next hours' forecast with
     rain amounts, then a compact month beside the agenda (an "in 25 min" pill on the next
     event, and a Join button for video calls).
-  - **Compact**: one narrow column with Agenda / Month / Timer tabs, opening on an "Up next"
+  - **Compact**: one narrow column with Agenda / Month / Clock tabs, opening on an "Up next"
     card with the next event's countdown and today's weather trend.
 * A new month calendar for them, with fixed, readable sizes, today tinted (or circled) in the
   accent colour, and a dot per calendar colour on days with events.
@@ -68,8 +68,8 @@ last release was v76 (below). By Nathan Doyle (@Natetronn).
   key not accepted yet, or the fetch error) instead of a "severe weather" icon.
 * Agenda: a Google Task with a blank title shows as "(No title)" instead of an empty row.
 * Agenda: with only a few events, they start at the top of the list instead of sitting at the bottom.
-* Alarms and more timers, on the Compact layout's new **Clock** tab (was Timer), which has a
-  Timers / Alarms switch:
+* Alarms, more timers and a Focus timer, on the Compact layout's new **Clock** tab (was Timer),
+  which has a Timers / Alarms / Focus switch:
   - Alarms: a time, an optional label and repeat days (none = once), with an on/off switch.
     They ring (notification with Snooze 10 min / Dismiss, and a sound) while the popup is
     closed, and one that came due while Plasma was off or the computer asleep rings once when
@@ -77,8 +77,13 @@ last release was v76 (below). By Nathan Doyle (@Natetronn).
   - Extra timers under the main one: a label and a length, start / pause, +1 minute, reset,
     delete. They keep running across restarting Plasma.
   - New Alarms section on the Layout page for the alarm sound.
-  - The footer's button follows the tab: "New event" on Agenda and Month, "Add timer" or
-    "New alarm" on the Clock tab.
+  - Focus (Pomodoro): focus sessions and short and long breaks, with a countdown, dots for the
+    sessions in the set, and today's count. A notification and the timer sound mark each phase
+    end, the next phase can start by itself, and a running session survives restarting Plasma.
+    Lengths, sessions before a long break and auto-start are in a new Focus section on the
+    Layout page.
+  - The footer's button follows the tab: "New event" on Agenda and Month, "Add timer", "New
+    alarm" or "Start focus" on the Clock tab.
 * Fix every notification failing on Plasma 6 (event reminders, "event starting", timer
   finished and the new alarms): the helper script's path came from `Plasmoid.file()`, which
   Plasma 6 no longer has. Also fix the extra time zones in the clock tooltip showing no time.

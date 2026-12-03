@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: eventcalendar\n"
 "Report-Msgid-Bugs-To: https://github.com/Natetronn/plasma-event-calendar\n"
-"POT-Creation-Date: 2026-12-03 10:25-0800\n"
+"POT-Creation-Date: 2026-12-03 10:35-0800\n"
 "PO-Revision-Date: 2020-01-05 22:01+0300\n"
 "Last-Translator: aliger14 <aliger14@mail.ru>\n"
 "Language-Team: ru\n"
@@ -247,10 +247,6 @@ msgid "Delete"
 msgstr ""
 
 #: ../contents/ui/AlarmsView.qml
-msgid "New alarm"
-msgstr ""
-
-#: ../contents/ui/AlarmsView.qml
 msgid "Time:"
 msgstr ""
 
@@ -322,11 +318,32 @@ msgid "Too many web requests. Will try again soon."
 msgstr "Слишком много запросов. Чуть позже повторим."
 
 #: ../contents/ui/ClockPage.qml
+msgid "Add timer"
+msgstr ""
+
+#: ../contents/ui/ClockPage.qml
+msgid "New alarm"
+msgstr ""
+
+#: ../contents/ui/ClockPage.qml ../contents/ui/PomodoroView.qml
+#: ../contents/ui/TimerListView.qml
+msgid "Pause"
+msgstr ""
+
+#: ../contents/ui/ClockPage.qml
+msgid "Start focus"
+msgstr ""
+
+#: ../contents/ui/ClockPage.qml
 msgid "Timers"
 msgstr ""
 
 #: ../contents/ui/ClockPage.qml ../contents/ui/config/ConfigLayout.qml
 msgid "Alarms"
+msgstr ""
+
+#: ../contents/ui/ClockPage.qml ../contents/ui/PomodoroModel.qml
+msgid "Focus"
 msgstr ""
 
 #: ../contents/ui/config/ConfigAgenda.qml
@@ -451,6 +468,7 @@ msgid "Remind me before events"
 msgstr ""
 
 #: ../contents/ui/config/ConfigEvents.qml
+#: ../contents/ui/config/ConfigLayout.qml
 msgctxt "minutes"
 msgid "min"
 msgstr ""
@@ -696,7 +714,7 @@ msgid "Popup layout"
 msgstr ""
 
 #: ../contents/ui/config/ConfigLayout.qml
-msgid "Plasma-native"
+msgid "Plasma Native"
 msgstr ""
 
 #: ../contents/ui/config/ConfigLayout.qml
@@ -741,6 +759,40 @@ msgstr "Таймер"
 
 #: ../contents/ui/config/ConfigLayout.qml
 msgid "Timer sound:"
+msgstr ""
+
+#: ../contents/ui/config/ConfigLayout.qml
+msgid "Focus (Pomodoro)"
+msgstr ""
+
+#: ../contents/ui/config/ConfigLayout.qml
+msgid ""
+"The Focus page on the Compact layout's Clock tab runs focus sessions with "
+"short breaks, and a long break every few sessions. It uses the timer sound."
+msgstr ""
+
+#: ../contents/ui/config/ConfigLayout.qml
+msgid "Focus session:"
+msgstr ""
+
+#: ../contents/ui/config/ConfigLayout.qml
+msgid "Short break:"
+msgstr ""
+
+#: ../contents/ui/config/ConfigLayout.qml
+msgid "Long break:"
+msgstr ""
+
+#: ../contents/ui/config/ConfigLayout.qml
+msgid "Long break after every:"
+msgstr ""
+
+#: ../contents/ui/config/ConfigLayout.qml
+msgid "focus sessions"
+msgstr ""
+
+#: ../contents/ui/config/ConfigLayout.qml
+msgid "Start the next phase by itself"
 msgstr ""
 
 #: ../contents/ui/config/ConfigLayout.qml
@@ -1136,6 +1188,61 @@ msgstr ""
 msgid "No timed events this week"
 msgstr ""
 
+#: ../contents/ui/PomodoroModel.qml
+msgid "Short break"
+msgstr ""
+
+#: ../contents/ui/PomodoroModel.qml
+msgid "Long break"
+msgstr ""
+
+#: ../contents/ui/PomodoroModel.qml
+msgid "Focus session done"
+msgstr ""
+
+#: ../contents/ui/PomodoroModel.qml
+msgid "Break over"
+msgstr ""
+
+#: ../contents/ui/PomodoroModel.qml
+msgid "Take a %1 minute break"
+msgstr ""
+
+#: ../contents/ui/PomodoroModel.qml
+msgid "Time to focus: %1 minutes"
+msgstr ""
+
+#: ../contents/ui/PomodoroView.qml
+msgid "%1 focus session today"
+msgid_plural "%1 focus sessions today"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+#: ../contents/ui/PomodoroView.qml
+msgid "Resume"
+msgstr ""
+
+#: ../contents/ui/PomodoroView.qml ../contents/ui/TimerListView.qml
+msgid "Start"
+msgstr "Пуск"
+
+#: ../contents/ui/PomodoroView.qml
+msgid "Skip"
+msgstr ""
+
+#: ../contents/ui/PomodoroView.qml
+msgid "Go to the next phase without finishing this one"
+msgstr ""
+
+#: ../contents/ui/PomodoroView.qml ../contents/ui/TimerListView.qml
+msgid "Reset"
+msgstr ""
+
+#: ../contents/ui/PomodoroView.qml
+msgid "Back to a fresh focus session"
+msgstr ""
+
 #: ../contents/ui/PopupCompact.qml ../contents/ui/PopupStandard.qml
 #: ../contents/ui/PopupToday.qml
 msgid "Keep Open"
@@ -1188,23 +1295,7 @@ msgid "of %1"
 msgstr ""
 
 #: ../contents/ui/TimerListView.qml
-msgid "Pause"
-msgstr ""
-
-#: ../contents/ui/TimerListView.qml
-msgid "Start"
-msgstr "Пуск"
-
-#: ../contents/ui/TimerListView.qml
 msgid "Add a minute"
-msgstr ""
-
-#: ../contents/ui/TimerListView.qml
-msgid "Reset"
-msgstr ""
-
-#: ../contents/ui/TimerListView.qml
-msgid "Add another timer"
 msgstr ""
 
 #: ../contents/ui/TimerListView.qml

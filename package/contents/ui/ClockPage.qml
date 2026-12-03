@@ -7,23 +7,31 @@ ColumnLayout {
 	id: page
 	spacing: Kirigami.Units.largeSpacing
 
-	// 0 = Timers, 1 = Alarms; the popup's footer button follows it.
+	// 0 = Timers, 1 = Alarms, 2 = Focus; the popup's footer button follows the page.
 	readonly property int currentIndex: switcher.currentIndex
-	function addNew() {
-		if (switcher.currentIndex === 0) {
+	readonly property string footerText: currentIndex === 0 ? i18n("Add timer")
+		: currentIndex === 1 ? i18n("New alarm")
+		: pomodoroModel.running ? i18n("Pause") : i18n("Start focus")
+	readonly property string footerIcon: currentIndex === 2
+		? (pomodoroModel.running ? "media-playback-pause" : "media-playback-start") : "list-add"
+	function footerAction() {
+		if (currentIndex === 0) {
 			timerList.openForm()
-		} else {
+		} else if (currentIndex === 1) {
 			alarmsView.openForm()
+		} else {
+			pomodoroModel.toggle()
 		}
 	}
 
 	SegmentedControl {
 		id: switcher
 		Layout.alignment: Qt.AlignHCenter
-		Layout.preferredWidth: Math.round(Kirigami.Units.gridUnit * 14)
+		Layout.preferredWidth: Math.round(Kirigami.Units.gridUnit * 18)
 		model: [
 			{ label: i18n("Timers") },
 			{ label: i18n("Alarms") },
+			{ label: i18n("Focus") },
 		]
 	}
 
@@ -75,5 +83,7 @@ ColumnLayout {
 				width: alarmsFlick.width
 			}
 		}
+
+		PomodoroView {}
 	}
 }
