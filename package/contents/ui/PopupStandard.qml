@@ -8,8 +8,8 @@ import "lib"
 import "./weather/WeatherApi.js" as WeatherApi
 
 // Layout B, "Plasma Native" (the default), drawn from its design board: the month with a 5-day
-// forecast underneath on the left, the agenda on the right, and a footer toolbar (Timer, New
-// event, when events were updated, Refresh, Settings, Keep Open). The clock (timers, alarms and
+// forecast underneath on the left, the agenda on the right, and a footer toolbar (New event on
+// the left; when events were updated, Clock, Refresh, Settings, Keep Open on the right). The clock (timers, alarms and
 // focus) shows above the agenda while it's toggled on from the footer.
 PopupBase {
 	id: popup
@@ -134,16 +134,6 @@ PopupBase {
 				spacing: Kirigami.Units.smallSpacing
 
 				PlasmaComponents3.ToolButton {
-					id: timerButton
-					visible: popup.showTimer
-					checkable: true
-					icon.name: "chronometer"
-					text: timerModel.running ? timerModel.formatTimer(timerModel.secondsLeft)
-						: pomodoroModel.running ? timerModel.formatTimer(pomodoroModel.secondsLeft)
-						: i18n("Clock")
-				}
-
-				PlasmaComponents3.ToolButton {
 					icon.name: "list-add"
 					text: i18n("New event")
 					onClicked: agendaView.openNewEventForm(monthGrid.currentDate)
@@ -153,6 +143,16 @@ PopupBase {
 					Layout.fillWidth: true
 					horizontalAlignment: Text.AlignRight
 					Layout.rightMargin: Kirigami.Units.smallSpacing
+				}
+
+				PlasmaComponents3.ToolButton {
+					id: timerButton
+					visible: popup.showTimer
+					checkable: true
+					icon.name: "chronometer"
+					text: timerModel.running ? timerModel.formatTimer(timerModel.secondsLeft)
+						: pomodoroModel.running ? timerModel.formatTimer(pomodoroModel.secondsLeft)
+						: i18n("Clock")
 				}
 
 				PlasmaComponents3.ToolButton {

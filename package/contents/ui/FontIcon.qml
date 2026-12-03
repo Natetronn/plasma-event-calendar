@@ -8,7 +8,12 @@ Item {
 	width: 16
 	height: 16
 	property string source: ""
-	property alias color: iconText.color
+	// The sun is drawn in a sunny colour; every other icon in `color`. Set `tintSun: false` to
+	// keep the sun in `color` too.
+	property color color: Kirigami.Theme.textColor
+	property bool tintSun: true
+	// Breeze's yellow on dark themes; on light ones the theme's own "neutral" colour reads better.
+	readonly property color sunColor: Kirigami.Theme.textColor.hslLightness > 0.5 ? "#fdbc4b" : Kirigami.Theme.neutralTextColor
 	property bool showOutline: true
 	
 	// FontLoader {
@@ -18,7 +23,7 @@ Item {
 	PlasmaComponents3.Label {
 		id: iconText
 		text: ''
-		color: Kirigami.Theme.textColor
+		color: (parent.tintSun && parent.source === 'weather-clear') ? parent.sunColor : parent.color
 		style: showOutline ? Text.Outline : Text.Normal
 		styleColor: Kirigami.Theme.backgroundColor
 
