@@ -133,3 +133,70 @@ function findNextEvent(items, now, days) {
 function escapeHtml(text) {
 	return ('' + text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 }
+
+
+// Base64 of a string's UTF-8 bytes. Qt.atob()/Qt.btoa() on strings are deprecated in Qt 6 (their
+// output differs from the web API), and the settings store calendar lists as base64 JSON, so
+// this keeps that format: standard base64, UTF-8 inside.
+var base64Alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/'
+
+function base64Encode(text) {
+	var bytes = []
+	for (var i = 0; i < text.length; i++) {
+		var c = text.charCodeAt(i)
+		if (c >= 0xD800 && c < 0xDC00 && i + 1 < text.length) { // surrogate pair
+			c = 0x10000 + ((c - 0xD800) << 10) + (text.charCodeAt(++i) - 0xDC00)
+		}
+		if (c < 0x80) {
+			bytes.push(c)
+		} else if (c < 0x800) {
+			bytes.push(0xC0 | (c >> 6), 0x80 | (c & 63))
+		} else if (c < 0x10000) {
+			bytes.push(0xE0 | (c >> 12), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63))
+		} else {
+			bytes.push(0xF0 | (c >> 18), 0x80 | ((c >> 12) & 63), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63))
+		}
+	}
+	var out = ''
+	for (var j = 0; j < bytes.length; j += 3) {
+		var n = (bytes[j] << 16) | ((bytes[j + 1] || 0) << 8) | (bytes[j + 2] || 0)
+		out += base64Alphabet[(n >> 18) & 63] + base64Alphabet[(n >> 12) & 63]
+		out += j + 1 < bytes.length ? base64Alphabet[(n >> 6) & 63] : '='
+		out += j + 2 < bytes.length ? base64Alphabet[n & 63] : '='
+	}
+	return out
+}
+
+function base64Decode(data) {
+	var bytes = []
+	var bits = 0
+	var acc = 0
+	for (var i = 0; i < data.length; i++) {
+		var v = base64Alphabet.indexOf(data[i])
+		if (v < 0) {
+			continue // '=' padding, whitespace
+		}
+		acc = (acc << 6) | v
+		bits += 6
+		if (bits >= 8) {
+			bits -= 8
+			bytes.push((acc >> bits) & 255)
+		}
+	}
+	var text = ''
+	for (var k = 0; k < bytes.length; k++) {
+		var b = bytes[k]
+		var cp
+		if (b < 0x80) {
+			cp = b
+		} else if (b >= 0xF0) {
+			cp = ((b & 7) << 18) | ((bytes[++k] & 63) << 12) | ((bytes[++k] & 63) << 6) | (bytes[++k] & 63)
+		} else if (b >= 0xE0) {
+			cp = ((b & 15) << 12) | ((bytes[++k] & 63) << 6) | (bytes[++k] & 63)
+		} else {
+			cp = ((b & 31) << 6) | (bytes[++k] & 63)
+		}
+		text += String.fromCodePoint(cp)
+	}
+	return text
+}

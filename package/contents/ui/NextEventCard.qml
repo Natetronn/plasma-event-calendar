@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
 import org.kde.plasma.components as PlasmaComponents3
+import org.kde.plasma.plasmoid
 
 import "LocaleFuncs.js" as LocaleFuncs
 import "Shared.js" as Shared
@@ -65,7 +66,7 @@ Rectangle {
 	}
 	readonly property var hourly: ((logic.hourlyWeatherData && logic.hourlyWeatherData.list) || []).slice(0, 12)
 	readonly property var weatherNow: logic.currentWeatherData
-	readonly property bool showWeather: WeatherApi.weatherIsSetup(plasmoid.configuration) && plasmoid.configuration.widgetShowMeteogram && (!!weatherNow || !!todayForecast)
+	readonly property bool showWeather: WeatherApi.weatherIsSetup(Plasmoid.configuration) && Plasmoid.configuration.widgetShowMeteogram && (!!weatherNow || !!todayForecast)
 
 	function isWet(item) {
 		return !!item && !!item.iconName && /rain|shower|storm|snow|sleet|drizzle/.test(item.iconName)
@@ -146,7 +147,7 @@ Rectangle {
 			FontIcon {
 				source: (card.weatherNow && card.weatherNow.iconName) || (card.todayForecast && card.todayForecast.iconName) || ''
 				color: Kirigami.Theme.textColor
-				showOutline: plasmoid.configuration.showOutlines
+				showOutline: Plasmoid.configuration.showOutlines
 				height: Kirigami.Units.iconSizes.smallMedium * 1.25
 				Layout.preferredHeight: height
 				Layout.preferredWidth: height * 1.3

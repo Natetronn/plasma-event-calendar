@@ -1,4 +1,5 @@
 import QtQuick
+import org.kde.plasma.plasmoid
 
 import "../Shared.js" as Shared
 import "../lib/Async.js" as Async
@@ -12,7 +13,7 @@ CalendarManager {
 	calendarManagerId: "GoogleCalendar"
 
 	property var session
-	readonly property var calendarIdList: plasmoid.configuration.calendarIdList ? plasmoid.configuration.calendarIdList.split(',') : []
+	readonly property var calendarIdList: Plasmoid.configuration.calendarIdList ? Plasmoid.configuration.calendarIdList.split(',') : []
 
 	onFetchAllCalendars: {
 		fetchGoogleAccountData()
@@ -237,7 +238,7 @@ CalendarManager {
 		event.description = event.description || ""
 		event.backgroundColor = parseColor(calendar, event)
 		event.canEdit = (calendar.accessRole == 'writer' || calendar.accessRole == 'owner') && !event.recurringEventId // We cannot currently edit repeating events.
-		if (plasmoid.configuration.googleHideGoalsDesc
+		if (Plasmoid.configuration.googleHideGoalsDesc
 			&& event.organizer.email == "unknownorganizer@calendar.google.com"
 			&& event.organizer.displayName == "Google Calendar"
 		) {
@@ -253,7 +254,7 @@ CalendarManager {
 			// instances of a recurring event ("Could not open requested event") - same
 			// limitation as event.canEdit above, so skip the rewrite the same way and fall back
 			// to the default month-view link for those.
-			if (plasmoid.configuration.googleEventClickAction == 'WebEventView' && !event.recurringEventId) {
+			if (Plasmoid.configuration.googleEventClickAction == 'WebEventView' && !event.recurringEventId) {
 				// eid is URL-safe base64 (RFC 4648 section 5), whose alphabet includes '-' and '_'.
 				// \w matches '_' but not '-', so it silently truncated any eid containing a
 				// hyphen - which is common - producing a broken link that Google's edit-by-id
@@ -266,7 +267,7 @@ CalendarManager {
 						event.htmlLink = 'https://calendar.google.com/calendar/r/eventedit/' + eid
 					}
 				}
-			} else if (plasmoid.configuration.googleEventClickAction == 'WebMonthView') {
+			} else if (Plasmoid.configuration.googleEventClickAction == 'WebMonthView') {
 				// Default behavior
 			}
 		}
@@ -564,8 +565,8 @@ CalendarManager {
 
 	//--- CalendarManager
 	function getCalendarList() {
-		if (session.accessToken && plasmoid.configuration.calendarList) {
-			var calendarList = JSON.parse(Qt.atob(plasmoid.configuration.calendarList))
+		if (session.accessToken && Plasmoid.configuration.calendarList) {
+			var calendarList = JSON.parse(Shared.base64Decode(Plasmoid.configuration.calendarList))
 			for (var i = 0; i < calendarList.length; i++) {
 				var calendar = calendarList[i]
 				calendar.isTasklist = false

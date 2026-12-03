@@ -3,6 +3,7 @@ import QtQuick.Controls as QQC2
 import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
 import org.kde.plasma.components as PlasmaComponents3
+import org.kde.plasma.plasmoid
 
 import "LocaleFuncs.js" as LocaleFuncs
 import "Shared.js" as Shared
@@ -45,7 +46,7 @@ LinkRect {
 	// All-day events (including multi-day ones, which the string check above misses) have a
 	// start date but no start time.
 	readonly property bool isAllDayEvent: isAllDay || !!(model.start && model.start.date)
-	readonly property bool isCondensed: plasmoid.configuration.agendaCondensedAllDayEvent && isAllDay
+	readonly property bool isCondensed: Plasmoid.configuration.agendaCondensedAllDayEvent && isAllDay
 
 	// The design board this row follows: "plasma" (B), "today" (A) or "compact" (C).
 	readonly property string agendaStyle: agendaView.agendaStyle
@@ -264,7 +265,7 @@ LinkRect {
 
 			PlasmaComponents3.Label {
 				id: eventDescription
-				readonly property bool showProperty: plasmoid.configuration.agendaShowEventDescription && text
+				readonly property bool showProperty: Plasmoid.configuration.agendaShowEventDescription && text
 				// B shows descriptions (a call's goes on the detail line above); A and C don't.
 				visible: showProperty && !editEventForm.visible && agendaEventItem.agendaStyle === 'plasma' && !agendaEventItem.conferenceName
 				text: Shared.renderText(model.description)
@@ -276,7 +277,7 @@ LinkRect {
 				wrapMode: Text.Wrap // See warning at eventSummary.wrapMode
 
 				readonly property bool showInTooltip: !showProperty || truncated
-				maximumLineCount: plasmoid.configuration.agendaMaxDescriptionLines
+				maximumLineCount: Plasmoid.configuration.agendaMaxDescriptionLines
 				elide: Text.ElideRight
 
 				linkColor: Kirigami.Theme.highlightColor
@@ -327,14 +328,14 @@ LinkRect {
 
 		// A: a "Join" button for video calls; B: just the camera icon.
 		PlasmaComponents3.Button {
-			visible: agendaEventItem.agendaStyle === 'today' && !!agendaEventItem.externalLink && plasmoid.configuration.agendaShowEventHangoutLink && !editEventForm.visible
+			visible: agendaEventItem.agendaStyle === 'today' && !!agendaEventItem.externalLink && Plasmoid.configuration.agendaShowEventHangoutLink && !editEventForm.visible
 			Layout.alignment: Qt.AlignVCenter
 			icon.name: "camera-video"
 			text: i18nc("join a video call", "Join")
 			onClicked: Qt.openUrlExternally(agendaEventItem.externalLink)
 		}
 		PlasmaComponents3.ToolButton {
-			visible: agendaEventItem.agendaStyle === 'plasma' && !!agendaEventItem.externalLink && plasmoid.configuration.agendaShowEventHangoutLink && !editEventForm.visible
+			visible: agendaEventItem.agendaStyle === 'plasma' && !!agendaEventItem.externalLink && Plasmoid.configuration.agendaShowEventHangoutLink && !editEventForm.visible
 			Layout.alignment: Qt.AlignVCenter
 			icon.name: "camera-video"
 			display: PlasmaComponents3.AbstractButton.IconOnly

@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Controls as QQC2
 import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
+import org.kde.plasma.plasmoid
 
 import ".."
 import "../lib"
@@ -123,7 +124,7 @@ ConfigPage {
 		QQC2.ToolButton {
 			id: setupStepsToggle
 			checkable: true
-			checked: !plasmoid.configuration.latestClientId
+			checked: !Plasmoid.configuration.latestClientId
 			icon.name: checked ? "arrow-down" : "arrow-right"
 			text: i18n("Setup steps in Google Cloud (about 5 minutes)")
 		}
@@ -200,7 +201,7 @@ ConfigPage {
 		RowLayout {
 			QQC2.Button {
 				text: googleLoginManager.loggingIn ? i18n("Waiting for browser…") : i18n("Login with Google")
-				enabled: !googleLoginManager.loggingIn && !!plasmoid.configuration.latestClientId && !!plasmoid.configuration.latestClientSecret
+				enabled: !googleLoginManager.loggingIn && !!Plasmoid.configuration.latestClientId && !!Plasmoid.configuration.latestClientSecret
 				onClicked: googleLoginManager.login()
 			}
 			QQC2.BusyIndicator {
@@ -210,7 +211,7 @@ ConfigPage {
 				implicitHeight: implicitWidth
 			}
 			QQC2.Label {
-				visible: !googleLoginManager.loggingIn && (!plasmoid.configuration.latestClientId || !plasmoid.configuration.latestClientSecret)
+				visible: !googleLoginManager.loggingIn && (!Plasmoid.configuration.latestClientId || !Plasmoid.configuration.latestClientSecret)
 				text: i18n("(fill in the Client ID and Client Secret above first)")
 				color: readableNegativeTextColor
 			}

@@ -6,6 +6,7 @@ import org.kde.kcmutils as KCM
 
 import org.kde.kitemmodels as KItemModels
 import org.kde.plasma.workspace.timezoneselector as Workspace
+import org.kde.plasma.plasmoid
 
 import ".."
 import "../lib"
@@ -44,7 +45,7 @@ KCM.ScrollViewKCM {
 	}
 
 	function isSelected(tzid) {
-		return plasmoid.configuration.selectedTimeZones.indexOf(tzid) >= 0
+		return Plasmoid.configuration.selectedTimeZones.indexOf(tzid) >= 0
 	}
 
 	function rebuildTimeZoneListModel() {
@@ -76,14 +77,14 @@ KCM.ScrollViewKCM {
 			messageWidget.warn(i18n("Cannot deselect Local time from the tooltip"))
 			return
 		}
-		var selected = plasmoid.configuration.selectedTimeZones.slice()
+		var selected = Plasmoid.configuration.selectedTimeZones.slice()
 		var idx = selected.indexOf(tzid)
 		if (checked && idx === -1) {
 			selected.push(tzid)
 		} else if (!checked && idx >= 0) {
 			selected.splice(idx, 1)
 		}
-		plasmoid.configuration.selectedTimeZones = selected
+		Plasmoid.configuration.selectedTimeZones = selected
 
 		for (var i = 0; i < timeZoneListModel.count; i++) {
 			if (timeZoneListModel.get(i).tzid === tzid) {
@@ -164,16 +165,16 @@ KCM.ScrollViewKCM {
 			id: timezoneCityRadio
 			text: i18n("City")
 			QQC2.ButtonGroup.group: timezoneDisplayType
-			checked: !plasmoid.configuration.displayTimezoneAsCode
-			onClicked: plasmoid.configuration.displayTimezoneAsCode = false
+			checked: !Plasmoid.configuration.displayTimezoneAsCode
+			onClicked: Plasmoid.configuration.displayTimezoneAsCode = false
 		}
 
 		QQC2.RadioButton {
 			id: timezoneCodeRadio
 			text: i18n("Abbreviation (eg. PST)")
 			QQC2.ButtonGroup.group: timezoneDisplayType
-			checked: plasmoid.configuration.displayTimezoneAsCode
-			onClicked: plasmoid.configuration.displayTimezoneAsCode = true
+			checked: Plasmoid.configuration.displayTimezoneAsCode
+			onClicked: Plasmoid.configuration.displayTimezoneAsCode = true
 		}
 
 		Item { Layout.fillWidth: true }

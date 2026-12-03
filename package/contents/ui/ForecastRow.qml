@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
 import org.kde.plasma.components as PlasmaComponents3
+import org.kde.plasma.plasmoid
 
 import "Shared.js" as Shared
 import "./weather/WeatherApi.js" as WeatherApi
@@ -13,7 +14,7 @@ RowLayout {
 	spacing: Kirigami.Units.smallSpacing
 
 	property int maxDays: 5
-	readonly property bool isSetup: WeatherApi.weatherIsSetup(plasmoid.configuration)
+	readonly property bool isSetup: WeatherApi.weatherIsSetup(Plasmoid.configuration)
 	readonly property var days: {
 		var list = (logic.dailyWeatherData && logic.dailyWeatherData.list) || []
 		var today = new Date(timeModel.currentTime)
@@ -60,7 +61,7 @@ RowLayout {
 					i18n("<b>Night:</b> %1°", Math.round(t.night)),
 				].join('<br>')
 			}
-			onLeftClicked: WeatherApi.openCityUrl(plasmoid.configuration)
+			onLeftClicked: WeatherApi.openCityUrl(Plasmoid.configuration)
 
 			radius: Kirigami.Units.cornerRadius
 			backgroundColor: Qt.alpha(Kirigami.Theme.textColor, 0.05)
@@ -86,7 +87,7 @@ RowLayout {
 					Layout.topMargin: Math.round(Kirigami.Units.smallSpacing * 1.5)
 					source: tile.item.iconName || ''
 					color: Kirigami.Theme.textColor
-					showOutline: plasmoid.configuration.showOutlines
+					showOutline: Plasmoid.configuration.showOutlines
 					// The board's tiles use a ~24 px icon.
 					height: Math.round(Kirigami.Units.iconSizes.smallMedium * 1.1)
 					Layout.preferredHeight: height

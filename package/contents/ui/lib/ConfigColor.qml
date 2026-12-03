@@ -6,6 +6,7 @@ import QtQuick.Layouts
 import QtQuick.Dialogs
 import QtQuick.Window
 import org.kde.kirigami as Kirigami
+import org.kde.plasma.plasmoid
 
 import ".."
 
@@ -34,7 +35,7 @@ RowLayout {
 	property string defaultColor: ''
 	property string value: {
 		if (configKey) {
-			return plasmoid.configuration[configKey]
+			return Plasmoid.configuration[configKey]
 		} else {
 			return "#000"
 		}
@@ -55,9 +56,9 @@ RowLayout {
 		}
 		if (configKey) {
 			if (value == defaultColorValue) {
-				plasmoid.configuration[configKey] = ""
+				Plasmoid.configuration[configKey] = ""
 			} else {
-				plasmoid.configuration[configKey] = value
+				Plasmoid.configuration[configKey] = value
 			}
 		}
 	}

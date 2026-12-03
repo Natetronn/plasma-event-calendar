@@ -8,7 +8,7 @@
 // populateEnabledPluginsList() now take plugin ids instead of paths. KDE's own
 // kconf_update migration (migrate-calendar-to-plugin-id.py) only rewrites the
 // desktop's own "enabledCalendarPlugins" key in plasma-org.kde.plasma.desktop-appletsrc,
-// not third-party applets like this one, so plasmoid.configuration.enabledCalendarPlugins
+// not third-party applets like this one, so Plasmoid.configuration.enabledCalendarPlugins
 // (stored as bare "<id>.so" filenames since our own v72 migration, see config/main.xml)
 // needs to keep matching regardless of which format is on disk.
 

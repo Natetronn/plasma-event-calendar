@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
+import org.kde.plasma.plasmoid
 
 // The widget's full representation. Plasma creates it once, so instead of swapping Plasma's
 // fullRepresentation component (which isn't rebuilt when the setting changes), this loads the
@@ -36,7 +37,7 @@ Item {
 		id: layoutLoader
 		anchors.fill: parent
 		sourceComponent: {
-			switch (plasmoid.configuration.popupLayout) {
+			switch (Plasmoid.configuration.popupLayout) {
 				case 'compact':
 					return compactComponent
 				case 'today':

@@ -3,6 +3,7 @@ import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
 import org.kde.plasma.components as PlasmaComponents3
 import org.kde.plasma.private.digitalclock as DigitalClock
+import org.kde.plasma.plasmoid
 
 Item {
 	id: tooltipContentItem
@@ -21,7 +22,7 @@ Item {
 	readonly property string timezoneTimeFormat: Qt.locale().timeFormat(Locale.ShortFormat)
 
 	function timeForZone(zone) {
-		var compactRepresentationItem = plasmoid.compactRepresentationItem
+		var compactRepresentationItem = Plasmoid.compactRepresentationItem
 		if (!compactRepresentationItem) {
 			return ""
 		}
@@ -43,7 +44,7 @@ Item {
 	}
 
 	function nameForZone(zone) {
-		if (plasmoid.configuration.displayTimezoneAsCode) {
+		if (Plasmoid.configuration.displayTimezoneAsCode) {
 			return dataSource.data[zone]["Timezone Abbreviation"]
 		} else {
 			return DigitalClock.TimezonesI18n.i18nCity(dataSource.data[zone]["Timezone City"])
@@ -112,8 +113,8 @@ Item {
 					// be one Item with two Labels because that wouldn't work
 					// in a grid then
 					var timezones = []
-					for (var i = 0; i < plasmoid.configuration.selectedTimeZones.length; i++) {
-						var timezone = plasmoid.configuration.selectedTimeZones[i]
+					for (var i = 0; i < Plasmoid.configuration.selectedTimeZones.length; i++) {
+						var timezone = Plasmoid.configuration.selectedTimeZones[i]
 						if (timezone != 'Local') {
 							timezones.push(timezone)
 							timezones.push(timezone)

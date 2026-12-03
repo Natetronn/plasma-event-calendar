@@ -1,4 +1,5 @@
 import QtQuick
+import org.kde.plasma.plasmoid
 
 import "../Shared.js" as Shared
 import "../lib/Requests.js" as Requests
@@ -11,7 +12,7 @@ CalendarManager {
 	property var debugCalendar: null
 
 	function fetchDebugEvents() {
-		if (plasmoid.configuration.debugSampleEvents) {
+		if (Plasmoid.configuration.debugSampleEvents) {
 			debugCalendar = DebugFixtures.getSampleCalendar()
 			setCalendarData(debugCalendar.id, DebugFixtures.getSampleEventData())
 		} else {
@@ -22,7 +23,7 @@ CalendarManager {
 
 	// Note: Not in use
 	// Used to load dumped json events found in debug logs from file.
-	// fetchJsonEventsFile(plasmoid.file('', 'testevents.json'), 'testevents@gmail.com') // .../contents/testevents.json
+	// fetchJsonEventsFile(Plasmoid.file('', 'testevents.json'), 'testevents@gmail.com') // .../contents/testevents.json
 	function fetchJsonEventsFile(filename, calendarId) {
 		logger.debug('fetchJsonEventsFile', calendarId)
 		debugCalendarManager.asyncRequests += 1

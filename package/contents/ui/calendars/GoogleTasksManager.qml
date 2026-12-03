@@ -1,5 +1,6 @@
 import QtQuick
 import org.kde.kirigami as Kirigami
+import org.kde.plasma.plasmoid
 
 import "../Shared.js" as Shared
 import "../lib/Async.js" as Async
@@ -20,7 +21,7 @@ CalendarManager {
 	calendarManagerId: "GoogleTasks"
 
 	property var session
-	readonly property var tasklistIdList: plasmoid.configuration.tasklistIdList ? plasmoid.configuration.tasklistIdList.split(',') : []
+	readonly property var tasklistIdList: Plasmoid.configuration.tasklistIdList ? Plasmoid.configuration.tasklistIdList.split(',') : []
 
 	onFetchAllCalendars: {
 		fetchGoogleAccountData()
@@ -71,8 +72,8 @@ CalendarManager {
 	//-------------------------
 	// CalendarManager
 	function getCalendarList() {
-		if (session.accessToken && plasmoid.configuration.tasklistList) {
-			var tasklistList = JSON.parse(Qt.atob(plasmoid.configuration.tasklistList))
+		if (session.accessToken && Plasmoid.configuration.tasklistList) {
+			var tasklistList = JSON.parse(Shared.base64Decode(Plasmoid.configuration.tasklistList))
 			var calendarList = []
 			for (var i = 0; i < tasklistList.length; i++) {
 				var tasklist = tasklistList[i]

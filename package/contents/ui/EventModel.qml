@@ -1,4 +1,5 @@
 import QtQuick
+import org.kde.plasma.plasmoid
 
 import "./calendars"
 
@@ -14,7 +15,7 @@ CalendarManager {
 
 	Component.onCompleted: {
 		googleApiSession.accessTokenError.connect(error)
-		if (plasmoid.configuration.debugSampleEvents) {
+		if (Plasmoid.configuration.debugSampleEvents) {
 			// Screenshot mode: only the made-up sample events, never real calendars.
 			bindSignals(debugCalendarManager)
 		} else {
@@ -125,8 +126,8 @@ CalendarManager {
 
 	//--- CalendarManager: Event
 	function createEvent(calendarId, date, text) {
-		if (plasmoid.configuration.agendaNewEventRememberCalendar) {
-			plasmoid.configuration.agendaNewEventLastCalendarId = calendarId
+		if (Plasmoid.configuration.agendaNewEventRememberCalendar) {
+			Plasmoid.configuration.agendaNewEventLastCalendarId = calendarId
 		}
 
 		var calendarManager = getCalendarManager(calendarId)

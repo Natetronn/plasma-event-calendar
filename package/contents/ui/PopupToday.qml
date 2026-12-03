@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
 import org.kde.plasma.components as PlasmaComponents3
+import org.kde.plasma.plasmoid
 
 import "lib"
 import "Shared.js" as Shared
@@ -18,10 +19,10 @@ PopupBase {
 	agendaView: agendaView
 	messageWidget: errorMessageWidget
 	// The header and strip show the hourly forecast.
-	showMeteogram: plasmoid.configuration.widgetShowMeteogram
+	showMeteogram: Plasmoid.configuration.widgetShowMeteogram
 
-	readonly property bool showWeather: plasmoid.configuration.widgetShowMeteogram && WeatherApi.weatherIsSetup(plasmoid.configuration)
-	readonly property bool showTimer: plasmoid.configuration.widgetShowTimer
+	readonly property bool showWeather: Plasmoid.configuration.widgetShowMeteogram && WeatherApi.weatherIsSetup(Plasmoid.configuration)
+	readonly property bool showTimer: Plasmoid.configuration.widgetShowTimer
 	readonly property bool timerShown: showTimer && (timerButton.checked || timerModel.running)
 
 	readonly property var weatherNow: logic.currentWeatherData
@@ -86,7 +87,7 @@ PopupBase {
 				FontIcon {
 					source: (popup.weatherNow && popup.weatherNow.iconName) || (popup.todayForecast && popup.todayForecast.iconName) || ''
 					color: Kirigami.Theme.textColor
-					showOutline: plasmoid.configuration.showOutlines
+					showOutline: Plasmoid.configuration.showOutlines
 					height: Kirigami.Units.iconSizes.medium
 					Layout.preferredHeight: height
 					Layout.preferredWidth: height * 1.3
@@ -136,16 +137,16 @@ PopupBase {
 				}
 				HeaderButton {
 					icon.name: "application-menu"
-					text: plasmoid.internalAction("configure").text
-					onClicked: plasmoid.internalAction("configure").trigger()
+					text: Plasmoid.internalAction("configure").text
+					onClicked: Plasmoid.internalAction("configure").trigger()
 				}
 				HeaderButton {
 					visible: !popup.isDesktop
 					icon.name: "window-pin"
 					text: i18n("Keep Open")
 					checkable: true
-					checked: plasmoid.configuration.pin
-					onToggled: plasmoid.configuration.pin = checked
+					checked: Plasmoid.configuration.pin
+					onToggled: Plasmoid.configuration.pin = checked
 				}
 			}
 		}

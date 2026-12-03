@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Controls as QQC2
 import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
+import org.kde.plasma.plasmoid
 
 import ".."
 import "../lib"
@@ -17,7 +18,7 @@ ConfigPage {
 	property string timeFormat24hour: 'hh:mm'
 	property string timeFormat12hour: 'h:mm AP'
 
-	property bool showDebug: plasmoid.configuration.debugging
+	property bool showDebug: Plasmoid.configuration.debugging
 	property int indentWidth: 24
 
 	// Plasma's own volume shortcuts, which show its on-screen display. (dbus-send ships with
@@ -26,10 +27,10 @@ ConfigPage {
 	readonly property string volumeDownCommand: 'dbus-send --session --dest=org.kde.kglobalaccel /component/kmix org.kde.kglobalaccel.Component.invokeShortcut string:decrease_volume'
 	// 'none' | 'volume' | 'custom', worked out from what's saved.
 	readonly property string wheelMode: {
-		if (plasmoid.configuration.clockMouseWheel !== 'RunCommands') {
+		if (Plasmoid.configuration.clockMouseWheel !== 'RunCommands') {
 			return 'none'
 		}
-		if (plasmoid.configuration.clockMouseWheelUp === volumeUpCommand && plasmoid.configuration.clockMouseWheelDown === volumeDownCommand) {
+		if (Plasmoid.configuration.clockMouseWheelUp === volumeUpCommand && Plasmoid.configuration.clockMouseWheelDown === volumeDownCommand) {
 			return 'volume'
 		}
 		return 'custom'
@@ -222,7 +223,7 @@ ConfigPage {
 				text: i18n("Does nothing")
 				QQC2.ButtonGroup.group: clockMousewheelGroup
 				checked: page.wheelMode === 'none'
-				onClicked: plasmoid.configuration.clockMouseWheel = 'None'
+				onClicked: Plasmoid.configuration.clockMouseWheel = 'None'
 			}
 
 			QQC2.RadioButton {
@@ -230,9 +231,9 @@ ConfigPage {
 				QQC2.ButtonGroup.group: clockMousewheelGroup
 				checked: page.wheelMode === 'volume'
 				onClicked: {
-					plasmoid.configuration.clockMouseWheel = 'RunCommands'
-					plasmoid.configuration.clockMouseWheelUp = page.volumeUpCommand
-					plasmoid.configuration.clockMouseWheelDown = page.volumeDownCommand
+					Plasmoid.configuration.clockMouseWheel = 'RunCommands'
+					Plasmoid.configuration.clockMouseWheelUp = page.volumeUpCommand
+					Plasmoid.configuration.clockMouseWheelDown = page.volumeDownCommand
 				}
 			}
 
@@ -241,7 +242,7 @@ ConfigPage {
 				text: i18n("Runs a command of your own")
 				QQC2.ButtonGroup.group: clockMousewheelGroup
 				checked: page.wheelMode === 'custom'
-				onClicked: plasmoid.configuration.clockMouseWheel = 'RunCommands'
+				onClicked: Plasmoid.configuration.clockMouseWheel = 'RunCommands'
 			}
 			RowLayout {
 				Layout.fillWidth: true

@@ -5,6 +5,7 @@ import org.kde.kirigami as Kirigami
 import org.kde.plasma.components as PlasmaComponents3
 
 import org.kde.plasma.core as PlasmaCore
+import org.kde.plasma.plasmoid
 
 import "LocaleFuncs.js" as LocaleFuncs
 import "Shared.js" as Shared
@@ -36,8 +37,8 @@ ColumnLayout {
 	property var eventsByDay: ({})
 
 	// Configure > Calendar > First day of week (-1 = follow the locale). Qt: 0..6, Sunday = 0 or 7.
-	readonly property int firstDayOfWeek: plasmoid.configuration.firstDayOfWeek >= 0
-		? plasmoid.configuration.firstDayOfWeek
+	readonly property int firstDayOfWeek: Plasmoid.configuration.firstDayOfWeek >= 0
+		? Plasmoid.configuration.firstDayOfWeek
 		: Qt.locale().firstDayOfWeek % 7
 	readonly property int cellHeight: plasmaStyle ? Math.round(Kirigami.Units.gridUnit * 2.6) : Math.round(Kirigami.Units.gridUnit * 2.1)
 

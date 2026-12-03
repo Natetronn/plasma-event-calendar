@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
 import org.kde.plasma.components as PlasmaComponents3
+import org.kde.plasma.plasmoid
 
 import "LocaleFuncs.js" as LocaleFuncs
 import "./weather/WeatherApi.js" as WeatherApi
@@ -16,7 +17,7 @@ Rectangle {
 	readonly property var hours: ((logic.hourlyWeatherData && logic.hourlyWeatherData.list) || []).slice(0, maxColumns)
 	readonly property real maxRain: 2 // mm that fills the bar
 
-	visible: WeatherApi.weatherIsSetup(plasmoid.configuration) && hours.length > 0
+	visible: WeatherApi.weatherIsSetup(Plasmoid.configuration) && hours.length > 0
 	radius: Kirigami.Units.cornerRadius * 2
 	color: Qt.alpha(Kirigami.Theme.textColor, 0.05)
 	implicitHeight: columns.implicitHeight + Kirigami.Units.largeSpacing * 2
@@ -67,7 +68,7 @@ Rectangle {
 					Layout.alignment: Qt.AlignHCenter
 					source: modelData.iconName || ''
 					color: Kirigami.Theme.textColor
-					showOutline: plasmoid.configuration.showOutlines
+					showOutline: Plasmoid.configuration.showOutlines
 					height: Kirigami.Units.iconSizes.smallMedium
 					Layout.preferredHeight: height
 					Layout.preferredWidth: height * 1.3

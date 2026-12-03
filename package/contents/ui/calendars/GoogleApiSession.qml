@@ -1,4 +1,5 @@
 import QtQuick
+import org.kde.plasma.plasmoid
 
 import "../ErrorType.js" as ErrorType
 import "../lib/Requests.js" as Requests
@@ -6,7 +7,7 @@ import "../lib/Requests.js" as Requests
 QtObject {
 	id: googleApiSession
 
-	readonly property string accessToken: plasmoid.configuration.accessToken
+	readonly property string accessToken: Plasmoid.configuration.accessToken
 
 	// Google answers "invalid_grant" when a refresh token is expired or revoked (eg. the
 	// OAuth app was left in "Testing" status, whose logins Google expires after 7 days).
@@ -14,7 +15,7 @@ QtObject {
 	// died and fail fast instead of hitting Google every poll. Logging in again stores a
 	// different refresh token, which clears this automatically.
 	property string expiredRefreshToken: ''
-	readonly property bool loginExpired: expiredRefreshToken !== '' && expiredRefreshToken === plasmoid.configuration.refreshToken
+	readonly property bool loginExpired: expiredRefreshToken !== '' && expiredRefreshToken === Plasmoid.configuration.refreshToken
 
 	// Calendar and Tasks both check the token at the same time on every poll. Share one
 	// in-flight refresh between them instead of sending a request each.
@@ -35,7 +36,7 @@ QtObject {
 	// errCallback(msg, errorType) instead, so callers never fetch with an expired token.
 	function checkAccessToken(callback, errCallback) {
 		logger.debug('checkAccessToken')
-		if (plasmoid.configuration.accessTokenExpiresAt < Date.now() + 5000) {
+		if (Plasmoid.configuration.accessTokenExpiresAt < Date.now() + 5000) {
 			updateAccessToken(function(errMsg, errorType) {
 				if (errMsg) {
 					if (errCallback) {
@@ -51,7 +52,7 @@ QtObject {
 	}
 
 	function updateAccessToken(callback) {
-		var refreshToken = plasmoid.configuration.refreshToken
+		var refreshToken = Plasmoid.configuration.refreshToken
 		if (!refreshToken) {
 			return callback(i18n("Logged out of Google. Please login again."), ErrorType.AuthError)
 		}
@@ -167,9 +168,9 @@ QtObject {
 	}
 
 	function applyAccessToken(data) {
-		plasmoid.configuration.accessToken = data.access_token
-		plasmoid.configuration.accessTokenType = data.token_type
-		plasmoid.configuration.accessTokenExpiresAt = Date.now() + data.expires_in * 1000
+		Plasmoid.configuration.accessToken = data.access_token
+		Plasmoid.configuration.accessTokenType = data.token_type
+		Plasmoid.configuration.accessTokenExpiresAt = Date.now() + data.expires_in * 1000
 		newAccessToken()
 	}
 
@@ -179,9 +180,9 @@ QtObject {
 		Requests.post({
 			url: url,
 			data: {
-				client_id: plasmoid.configuration.sessionClientId,
-				client_secret: plasmoid.configuration.sessionClientSecret,
-				refresh_token: plasmoid.configuration.refreshToken,
+				client_id: Plasmoid.configuration.sessionClientId,
+				client_secret: Plasmoid.configuration.sessionClientSecret,
+				refresh_token: Plasmoid.configuration.refreshToken,
 				grant_type: 'refresh_token',
 			},
 		}, callback)

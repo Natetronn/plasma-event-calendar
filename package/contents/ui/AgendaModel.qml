@@ -1,4 +1,5 @@
 import QtQuick
+import org.kde.plasma.plasmoid
 
 import "Shared.js" as Shared
 
@@ -198,7 +199,7 @@ ListModel {
 			return
 		}
 
-		if (plasmoid.configuration.agendaPlaceOverdueTasksOnToday) {
+		if (Plasmoid.configuration.agendaPlaceOverdueTasksOnToday) {
 			for (var i = 0; i < data.items.length; i++) {
 				var eventItem = data.items[i]
 				if (eventItem.kind == 'tasks#task'
@@ -250,7 +251,7 @@ ListModel {
 
 		for (var i = 0; i < data.items.length; i++) {
 			var eventItem = data.items[i]
-			if (plasmoid.configuration.agendaBreakupMultiDayEvents) {
+			if (Plasmoid.configuration.agendaBreakupMultiDayEvents) {
 				// for Max(start, visibleMin) .. Min(end, visibleMax)
 				var lowerLimitDate = (agendaModel.clipEventsOutsideLimits && eventItem.startDateTime < agendaModel.visibleDateMin
 					? agendaModel.visibleDateMin

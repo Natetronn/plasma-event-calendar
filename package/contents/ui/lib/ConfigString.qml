@@ -3,6 +3,7 @@
 import QtQuick
 import QtQuick.Controls as QQC2
 import QtQuick.Layouts
+import org.kde.plasma.plasmoid
 
 QQC2.TextField {
 	id: configString
@@ -10,7 +11,7 @@ QQC2.TextField {
 
 	property string configKey: ''
 	property alias value: configString.text
-	readonly property string configValue: configKey ? plasmoid.configuration[configKey] : ""
+	readonly property string configValue: configKey ? Plasmoid.configuration[configKey] : ""
 	onConfigValueChanged: {
 		if (!configString.focus && value != configValue) {
 			value = configValue
@@ -37,7 +38,7 @@ QQC2.TextField {
 		interval: 300
 		onTriggered: {
 			if (configKey) {
-				plasmoid.configuration[configKey] = value
+				Plasmoid.configuration[configKey] = value
 			}
 		}
 	}

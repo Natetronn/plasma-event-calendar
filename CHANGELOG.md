@@ -88,6 +88,10 @@ last release was v76 (below). By Nathan Doyle (@Natetronn).
   and time pickers drop `Qt5Compat.GraphicalEffects` for a Kirigami shadow, the forecast
   tooltip uses Kirigami's heading, and the old-layout code paths are gone (the unused video
   call button, `modernAgenda`, the old fallbacks).
+* Use Plasma 6's attached `Plasmoid` (`Plasmoid.configuration`, `Plasmoid.internalAction`, ...)
+  everywhere instead of the old `plasmoid` global, replace the deprecated `Qt.atob`/`Qt.btoa`
+  (the stored calendar lists keep their format) and drop the old versioned `import QtQuick 2.0`
+  lines.
 * Packaging: `pack.sh` no longer ships Python bytecode caches, and builds
   `plasma-event-calendar-v<version>.plasmoid`. Drop the widget name's translations (they were
   for "Event Calendar"; the new name now shows in every language).

@@ -3,6 +3,7 @@ import QtQuick.Controls as QQC2
 import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
 import org.kde.plasma.components as PlasmaComponents3
+import org.kde.plasma.plasmoid
 
 import "Shared.js" as Shared
 
@@ -118,7 +119,7 @@ GridLayout {
 				Layout.fillWidth: true
 			}
 			PlasmaComponents3.Label {
-				visible: model.showWeather && plasmoid.configuration.widgetShowMeteogram
+				visible: model.showWeather && Plasmoid.configuration.widgetShowMeteogram
 				text: {
 					var temps = (isNaN(model.tempHigh) ? '?' : model.tempHigh + '°') + ' / ' + (isNaN(model.tempLow) ? '?' : model.tempLow + '°')
 					return agendaListItem.agendaStyle === 'today' && model.weatherText

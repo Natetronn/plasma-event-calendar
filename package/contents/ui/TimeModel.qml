@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 import org.kde.plasma.plasma5support as Plasma5Support
+import org.kde.plasma.plasmoid
 
 Item {
 	id: timeModel
@@ -8,7 +9,7 @@ Item {
 	property var currentTime: dataSource.data[timezone]["DateTime"]
 	property alias dataSource: dataSource
 	property var allTimezones: {
-		var timezones = plasmoid.configuration.selectedTimeZones.toString()
+		var timezones = Plasmoid.configuration.selectedTimeZones.toString()
 		if (timezones.length > 0) {
 			timezones = timezones.split(',')
 		} else {

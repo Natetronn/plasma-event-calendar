@@ -17,7 +17,7 @@ PlasmoidItem {
 	Logger {
 		id: logger
 		name: 'eventcalendar'
-		showDebug: plasmoid.configuration.debugging
+		showDebug: Plasmoid.configuration.debugging
 		// showDebug: true
 	}
 
@@ -129,29 +129,29 @@ PlasmoidItem {
 			}
 
 			function onScrollUp() {
-				if (plasmoid.configuration.clockMouseWheel === 'RunCommands') {
-					executable.exec(plasmoid.configuration.clockMouseWheelUp)
+				if (Plasmoid.configuration.clockMouseWheel === 'RunCommands') {
+					executable.exec(Plasmoid.configuration.clockMouseWheelUp)
 				}
 			}
 			function onScrollDown() {
-				if (plasmoid.configuration.clockMouseWheel === 'RunCommands') {
-					executable.exec(plasmoid.configuration.clockMouseWheelDown)
+				if (Plasmoid.configuration.clockMouseWheel === 'RunCommands') {
+					executable.exec(Plasmoid.configuration.clockMouseWheelDown)
 				}
 			}
 		}
 	}
 
-	// The popup: PopupHost loads the layout picked by plasmoid.configuration.popupLayout
+	// The popup: PopupHost loads the layout picked by Plasmoid.configuration.popupLayout
 	// (see PopupBase.qml) and swaps it live when the setting changes.
 	property Component popupComponent: PopupHost {
 		eventModel: root.eventModel
 		agendaModel: root.agendaModel
 	}
 
-	Plasmoid.backgroundHints: plasmoid.configuration.showBackground ? PlasmaCore.Types.DefaultBackground : PlasmaCore.Types.NoBackground
-	hideOnWindowDeactivate: !plasmoid.configuration.pin
+	Plasmoid.backgroundHints: Plasmoid.configuration.showBackground ? PlasmaCore.Types.DefaultBackground : PlasmaCore.Types.NoBackground
+	hideOnWindowDeactivate: !Plasmoid.configuration.pin
 
-	property bool isDesktopContainment: plasmoid.location == PlasmaCore.Types.Floating
+	property bool isDesktopContainment: Plasmoid.location == PlasmaCore.Types.Floating
 	preferredRepresentation: isDesktopContainment ? root.fullRepresentation : root.compactRepresentation
 	compactRepresentation: clockComponent
 	fullRepresentation: popupComponent
@@ -183,7 +183,7 @@ PlasmoidItem {
 	// 	interval: 400
 	// 	running: true
 	// 	onTriggered: {
-	// 		plasmoid.expanded = true
+	// 		Plasmoid.expanded = true
 	// 		root.Plasmoid.fullRepresentationItem.Layout.minimumWidth = 1000
 	// 		root.Plasmoid.fullRepresentationItem.Layout.minimumHeight = 600
 	// 	}

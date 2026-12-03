@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 import org.kde.plasma.core as PlasmaCore
+import org.kde.plasma.plasmoid
 
 import "Shared.js" as Shared
 
@@ -23,7 +24,7 @@ MouseArea {
 	property bool showMeteogram: false
 
 	// A desktop widget has no popup to keep open, so it gets no pin button.
-	readonly property bool isDesktop: plasmoid.location === PlasmaCore.Types.Floating
+	readonly property bool isDesktop: Plasmoid.location === PlasmaCore.Types.Floating
 
 	signal weatherUpdated()
 	// After the agenda and month view are repainted from new event data.
@@ -132,7 +133,7 @@ MouseArea {
 		}
 		function onDayDoubleClicked(dayData) {
 			var date = new Date(dayData.yearNumber, dayData.monthNumber - 1, dayData.dayNumber)
-			if (plasmoid.configuration.monthDayDoubleClick === 'GoogleCalWeb') {
+			if (Plasmoid.configuration.monthDayDoubleClick === 'GoogleCalWeb') {
 				Shared.openGoogleCalendarNewEventUrl(date)
 			}
 		}
@@ -144,8 +145,8 @@ MouseArea {
 		ignoreUnknownSignals: true
 		function onNewEventFormOpened(agendaItem, calendarSelector) {
 			var selectedCalendarId = ""
-			if (plasmoid.configuration.agendaNewEventRememberCalendar) {
-				selectedCalendarId = plasmoid.configuration.agendaNewEventLastCalendarId
+			if (Plasmoid.configuration.agendaNewEventRememberCalendar) {
+				selectedCalendarId = Plasmoid.configuration.agendaNewEventLastCalendarId
 			}
 			calendarSelector.populate(popupBase.eventModel.getCalendarList(), selectedCalendarId)
 		}

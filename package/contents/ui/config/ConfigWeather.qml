@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Controls as QQC2
 import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
+import org.kde.plasma.plasmoid
 
 import ".."
 import "../lib"
@@ -32,7 +33,7 @@ ConfigPage {
 		QQC2.ToolButton {
 			id: owmStepsToggle
 			checkable: true
-			checked: !plasmoid.configuration.openWeatherMapAppId
+			checked: !Plasmoid.configuration.openWeatherMapAppId
 			icon.name: checked ? "arrow-down" : "arrow-right"
 			text: i18n("How to get a free API key (about 2 minutes)")
 		}
@@ -89,7 +90,7 @@ ConfigPage {
 			}
 			QQC2.Button {
 				text: i18n("Find City…")
-				enabled: !!plasmoid.configuration.openWeatherMapAppId
+				enabled: !!Plasmoid.configuration.openWeatherMapAppId
 				onClicked: openWeatherMapCityDialog.open()
 				QQC2.ToolTip.text: i18n("Enter your API key first: the city search uses it.")
 				QQC2.ToolTip.visible: hovered && !enabled

@@ -1,6 +1,7 @@
 import QtQuick
 import org.kde.kirigami as Kirigami
 import org.kde.plasma.workspace.calendar as PlasmaCalendar
+import org.kde.plasma.plasmoid
 
 import "../lib"
 import "../Shared.js" as Shared
@@ -113,12 +114,12 @@ CalendarManager {
 	}
 
 	Component.onCompleted: {
-		PlasmaCalendarUtils.setEnabledPluginsByFilename(eventPluginsManager, plasmoid.configuration.enabledCalendarPlugins)
+		PlasmaCalendarUtils.setEnabledPluginsByFilename(eventPluginsManager, Plasmoid.configuration.enabledCalendarPlugins)
 	}
 	Connections {
-		target: plasmoid.configuration
+		target: Plasmoid.configuration
 		function onEnabledCalendarPluginsChanged() {
-			PlasmaCalendarUtils.setEnabledPluginsByFilename(eventPluginsManager, plasmoid.configuration.enabledCalendarPlugins)
+			PlasmaCalendarUtils.setEnabledPluginsByFilename(eventPluginsManager, Plasmoid.configuration.enabledCalendarPlugins)
 		}
 	}
 
@@ -129,10 +130,10 @@ CalendarManager {
 		days: 7
 		weeks: 6
 		firstDayOfWeek: {
-			if (plasmoid.configuration.firstDayOfWeek == -1) {
+			if (Plasmoid.configuration.firstDayOfWeek == -1) {
 				return Qt.locale().firstDayOfWeek
 			} else {
-				return plasmoid.configuration.firstDayOfWeek
+				return Plasmoid.configuration.firstDayOfWeek
 			}
 		}
 		today: timeModel.currentTime

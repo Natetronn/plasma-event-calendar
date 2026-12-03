@@ -3,12 +3,13 @@
 import QtQuick
 import QtQuick.Controls as QQC2
 import QtQuick.Layouts
+import org.kde.plasma.plasmoid
 
 RowLayout {
 	id: configSpinBox
 
 	property string configKey: ''
-	readonly property var configValue: configKey ? plasmoid.configuration[configKey] : 0
+	readonly property var configValue: configKey ? Plasmoid.configuration[configKey] : 0
 	// QQC2.SpinBox only works with integer "value"/"from"/"to", so decimals are handled by
 	// scaling to/from an internal integer via decimalFactor.
 	// https://doc.qt.io/qt-6/qml-qtquick-controls-spinbox.html#custom-values
@@ -62,7 +63,7 @@ RowLayout {
 		interval: 300
 		onTriggered: {
 			if (configKey) {
-				plasmoid.configuration[configKey] = configSpinBox.value
+				Plasmoid.configuration[configKey] = configSpinBox.value
 			}
 		}
 	}

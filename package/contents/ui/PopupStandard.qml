@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
 import org.kde.plasma.components as PlasmaComponents3
+import org.kde.plasma.plasmoid
 
 import "lib"
 import "./weather/WeatherApi.js" as WeatherApi
@@ -19,8 +20,8 @@ PopupBase {
 
 	readonly property int leftColumnWidth: Kirigami.Units.gridUnit * 22
 	readonly property int rightColumnWidth: Kirigami.Units.gridUnit * 23
-	readonly property bool showForecast: plasmoid.configuration.widgetShowMeteogram
-	readonly property bool showTimer: plasmoid.configuration.widgetShowTimer
+	readonly property bool showForecast: Plasmoid.configuration.widgetShowMeteogram
+	readonly property bool showTimer: Plasmoid.configuration.widgetShowTimer
 	readonly property bool timerShown: showTimer && (timerButton.checked || timerModel.running)
 
 	// Plasma remembers a popup's size, even across layout changes, so keep a minimum that
@@ -163,9 +164,9 @@ PopupBase {
 
 				PlasmaComponents3.ToolButton {
 					icon.name: "application-menu"
-					text: plasmoid.internalAction("configure").text
+					text: Plasmoid.internalAction("configure").text
 					display: PlasmaComponents3.AbstractButton.IconOnly
-					onClicked: plasmoid.internalAction("configure").trigger()
+					onClicked: Plasmoid.internalAction("configure").trigger()
 					PlasmaComponents3.ToolTip.text: text
 					PlasmaComponents3.ToolTip.visible: hovered
 					PlasmaComponents3.ToolTip.delay: Kirigami.Units.toolTipDelay
@@ -177,8 +178,8 @@ PopupBase {
 					text: i18n("Keep Open")
 					display: PlasmaComponents3.AbstractButton.IconOnly
 					checkable: true
-					checked: plasmoid.configuration.pin
-					onToggled: plasmoid.configuration.pin = checked
+					checked: Plasmoid.configuration.pin
+					onToggled: Plasmoid.configuration.pin = checked
 					PlasmaComponents3.ToolTip.text: text
 					PlasmaComponents3.ToolTip.visible: hovered
 					PlasmaComponents3.ToolTip.delay: Kirigami.Units.toolTipDelay

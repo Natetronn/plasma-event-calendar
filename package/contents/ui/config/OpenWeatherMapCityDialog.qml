@@ -3,6 +3,7 @@ import QtQuick.Controls as QQC2
 import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
 import org.kde.kitemmodels as KItemModels
+import org.kde.plasma.plasmoid
 
 import ".."
 import "../lib"
@@ -19,7 +20,7 @@ QQC2.Dialog {
 
 	Logger {
 		id: logger
-		showDebug: plasmoid.configuration.debugging
+		showDebug: Plasmoid.configuration.debugging
 	}
 
 	ListModel { id: cityListModel }
@@ -128,7 +129,7 @@ QQC2.Dialog {
 		if (q) {
 			chooseCityDialog.loadingCityList = true
 			fetchCityList({
-				appId: plasmoid.configuration.openWeatherMapAppId,
+				appId: Plasmoid.configuration.openWeatherMapAppId,
 				q: q,
 			}, function(err, data, xhr) {
 				if (err) return console.log('searchCityList.err', err, xhr && xhr.status, data)

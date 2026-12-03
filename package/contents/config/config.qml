@@ -1,6 +1,7 @@
 import QtQuick
 import org.kde.plasma.configuration
 import org.kde.plasma.workspace.calendar as PlasmaCalendar
+import org.kde.plasma.plasmoid
 
 import "../ui/calendars/PlasmaCalendarUtils.js" as PlasmaCalendarUtils
 
@@ -56,7 +57,7 @@ ConfigModel {
 		name: i18n("Advanced")
 		icon: "applications-development"
 		source: "lib/ConfigAdvanced.qml"
-		visible: plasmoid.configuration.debugging
+		visible: Plasmoid.configuration.debugging
 	}
 
 	property Instantiator __eventPlugins: Instantiator {
@@ -66,7 +67,7 @@ ConfigModel {
 			icon: model.decoration
 			source: model.configUi
 			readonly property string pluginFilename: PlasmaCalendarUtils.pluginIdToFilename(model.pluginId)
-			visible: plasmoid.configuration.enabledCalendarPlugins.indexOf(pluginFilename) > -1
+			visible: Plasmoid.configuration.enabledCalendarPlugins.indexOf(pluginFilename) > -1
 		}
 
 		onObjectAdded: function(index, object) { configModel.appendCategory(object) }

@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
 import org.kde.plasma.components as PlasmaComponents3
+import org.kde.plasma.plasmoid
 
 import "lib"
 
@@ -16,9 +17,9 @@ PopupBase {
 	agendaView: agendaView
 	messageWidget: errorMessageWidget
 	// The "Up next" card shows the current weather, which comes from the hourly forecast.
-	showMeteogram: plasmoid.configuration.widgetShowMeteogram
+	showMeteogram: Plasmoid.configuration.widgetShowMeteogram
 
-	readonly property bool showTimer: plasmoid.configuration.widgetShowTimer
+	readonly property bool showTimer: Plasmoid.configuration.widgetShowTimer
 	property int currentTab: 0
 
 	Layout.minimumWidth: Kirigami.Units.gridUnit * 19
@@ -100,9 +101,9 @@ PopupBase {
 
 			PlasmaComponents3.ToolButton {
 				icon.name: "application-menu"
-				text: plasmoid.internalAction("configure").text
+				text: Plasmoid.internalAction("configure").text
 				display: PlasmaComponents3.AbstractButton.IconOnly
-				onClicked: plasmoid.internalAction("configure").trigger()
+				onClicked: Plasmoid.internalAction("configure").trigger()
 				PlasmaComponents3.ToolTip.text: text
 				PlasmaComponents3.ToolTip.visible: hovered
 				PlasmaComponents3.ToolTip.delay: Kirigami.Units.toolTipDelay
@@ -114,8 +115,8 @@ PopupBase {
 				text: i18n("Keep Open")
 				display: PlasmaComponents3.AbstractButton.IconOnly
 				checkable: true
-				checked: plasmoid.configuration.pin
-				onToggled: plasmoid.configuration.pin = checked
+				checked: Plasmoid.configuration.pin
+				onToggled: Plasmoid.configuration.pin = checked
 				PlasmaComponents3.ToolTip.text: text
 				PlasmaComponents3.ToolTip.visible: hovered
 				PlasmaComponents3.ToolTip.delay: Kirigami.Units.toolTipDelay
@@ -169,7 +170,7 @@ PopupBase {
 
 				ForecastRow {
 					Layout.fillWidth: true
-					visible: plasmoid.configuration.widgetShowMeteogram && isSetup && days.length > 0
+					visible: Plasmoid.configuration.widgetShowMeteogram && isSetup && days.length > 0
 				}
 
 				WeatherStatus {

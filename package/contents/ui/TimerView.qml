@@ -4,6 +4,7 @@ import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
 import org.kde.plasma.core as PlasmaCore
 import org.kde.plasma.components as PlasmaComponents3
+import org.kde.plasma.plasmoid
 
 import "lib"
 import "LocaleFuncs.js" as LocaleFuncs
@@ -124,11 +125,11 @@ Item {
 				
 				PlasmaComponents3.ToolButton {
 					id: timerRepeatsButton
-					readonly property bool isChecked: plasmoid.configuration.timerRepeats // New property to avoid checked=pressed theming.
+					readonly property bool isChecked: Plasmoid.configuration.timerRepeats // New property to avoid checked=pressed theming.
 					icon.name: isChecked ? 'media-playlist-repeat' : 'gtk-stop'
 					text: topRow.contentsFit ? i18n("Repeat") : ""
 					onClicked: {
-						plasmoid.configuration.timerRepeats = !isChecked
+						Plasmoid.configuration.timerRepeats = !isChecked
 					}
 
 					PlasmaCore.ToolTipArea {
@@ -141,11 +142,11 @@ Item {
 
 				PlasmaComponents3.ToolButton {
 					id: timerSfxEnabledButton
-					readonly property bool isChecked: plasmoid.configuration.timerSfxEnabled // New property to avoid checked=pressed theming.
+					readonly property bool isChecked: Plasmoid.configuration.timerSfxEnabled // New property to avoid checked=pressed theming.
 					icon.name: isChecked ? 'audio-volume-high' : 'dialog-cancel'
 					text: topRow.contentsFit ? i18n("Sound") : ""
 					onClicked: {
-						plasmoid.configuration.timerSfxEnabled = !isChecked
+						Plasmoid.configuration.timerSfxEnabled = !isChecked
 					}
 
 					PlasmaCore.ToolTipArea {
@@ -231,7 +232,7 @@ Item {
 
 			// Repeat
 			var menuItem = newMenuItem()
-			menuItem.icon.name = plasmoid.configuration.timerRepeats ? 'media-playlist-repeat' : 'gtk-stop'
+			menuItem.icon.name = Plasmoid.configuration.timerRepeats ? 'media-playlist-repeat' : 'gtk-stop'
 			menuItem.text = i18n("Repeat")
 			menuItem.triggered.connect(function() {
 				timerRepeatsButton.clicked()
@@ -240,7 +241,7 @@ Item {
 
 			// Sound
 			var menuItem = newMenuItem()
-			menuItem.icon.name = plasmoid.configuration.timerSfxEnabled ? 'audio-volume-high' : 'gtk-stop'
+			menuItem.icon.name = Plasmoid.configuration.timerSfxEnabled ? 'audio-volume-high' : 'gtk-stop'
 			menuItem.text = i18n("Sound")
 			menuItem.triggered.connect(function() {
 				timerSfxEnabledButton.clicked()

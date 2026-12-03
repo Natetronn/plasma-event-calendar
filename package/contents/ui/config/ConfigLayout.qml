@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Controls as QQC2
 import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
+import org.kde.plasma.plasmoid
 
 import ".."
 import "../lib"
@@ -37,10 +38,10 @@ ConfigPage {
 				width: Kirigami.Units.gridUnit * 14
 				checkable: true
 				autoExclusive: true
-				checked: plasmoid.configuration.popupLayout === modelData.value
+				checked: Plasmoid.configuration.popupLayout === modelData.value
 				onClicked: {
 					checked = true
-					plasmoid.configuration.popupLayout = modelData.value
+					Plasmoid.configuration.popupLayout = modelData.value
 				}
 				padding: Kirigami.Units.largeSpacing
 

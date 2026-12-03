@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
 import org.kde.plasma.components as PlasmaComponents3
+import org.kde.plasma.plasmoid
 
 import "./weather/WeatherApi.js" as WeatherApi
 
@@ -10,9 +11,9 @@ import "./weather/WeatherApi.js" as WeatherApi
 PlasmaComponents3.Label {
 	id: status
 
-	readonly property bool isSetup: WeatherApi.weatherIsSetup(plasmoid.configuration)
+	readonly property bool isSetup: WeatherApi.weatherIsSetup(Plasmoid.configuration)
 	readonly property string message: {
-		if (!plasmoid.configuration.widgetShowMeteogram) {
+		if (!Plasmoid.configuration.widgetShowMeteogram) {
 			return ''
 		}
 		if (!isSetup) {

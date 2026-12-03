@@ -3,6 +3,7 @@
 import QtQuick
 import QtQuick.Controls as QQC2
 import QtQuick.Layouts
+import org.kde.plasma.plasmoid
 
 /*
 ** Example:
@@ -26,7 +27,7 @@ RowLayout {
 	property var exclusiveGroup: QQC2.ButtonGroup { id: radioButtonGroup }
 
 	property string configKey: ''
-	readonly property var configValue: configKey ? plasmoid.configuration[configKey] : ""
+	readonly property var configValue: configKey ? Plasmoid.configuration[configKey] : ""
 
 	property alias model: buttonRepeater.model
 
@@ -50,7 +51,7 @@ RowLayout {
 				onClicked: {
 					focus = true
 					if (configKey) {
-						plasmoid.configuration[configKey] = modelData.value
+						Plasmoid.configuration[configKey] = modelData.value
 					}
 				}
 			}
