@@ -18,7 +18,7 @@ ConfigPage {
 	property string timeFormat24hour: 'hh:mm'
 	property string timeFormat12hour: 'h:mm AP'
 
-	property bool showDebug: Plasmoid.configuration.debugging
+	property bool showDebug: page.cfgGet('debugging')
 	property int indentWidth: 24
 
 	// Plasma's own volume shortcuts, which show its on-screen display. (dbus-send ships with
@@ -27,10 +27,10 @@ ConfigPage {
 	readonly property string volumeDownCommand: 'dbus-send --session --dest=org.kde.kglobalaccel /component/kmix org.kde.kglobalaccel.Component.invokeShortcut string:decrease_volume'
 	// 'none' | 'volume' | 'custom', worked out from what's saved.
 	readonly property string wheelMode: {
-		if (Plasmoid.configuration.clockMouseWheel !== 'RunCommands') {
+		if (page.cfgGet('clockMouseWheel') !== 'RunCommands') {
 			return 'none'
 		}
-		if (Plasmoid.configuration.clockMouseWheelUp === volumeUpCommand && Plasmoid.configuration.clockMouseWheelDown === volumeDownCommand) {
+		if (page.cfgGet('clockMouseWheelUp') === volumeUpCommand && page.cfgGet('clockMouseWheelDown') === volumeDownCommand) {
 			return 'volume'
 		}
 		return 'custom'
@@ -58,10 +58,10 @@ ConfigPage {
 		border.color: Qt.alpha(Kirigami.Theme.textColor, 0.15)
 
 		property date now: new Date()
-		readonly property bool showLine2: Plasmoid.configuration.clockShowLine2
-		readonly property int panelHeight: Math.max(Plasmoid.configuration.clockMaxHeight, Math.round(Kirigami.Units.gridUnit * 2.4))
-		readonly property real ratio: Plasmoid.configuration.clockLine2HeightRatio
-		readonly property string family: Plasmoid.configuration.clockFontFamily || Kirigami.Theme.defaultFont.family
+		readonly property bool showLine2: page.cfgGet('clockShowLine2')
+		readonly property int panelHeight: Math.max(page.cfgGet('clockMaxHeight'), Math.round(Kirigami.Units.gridUnit * 2.4))
+		readonly property real ratio: page.cfgGet('clockLine2HeightRatio')
+		readonly property string family: page.cfgGet('clockFontFamily') || Kirigami.Theme.defaultFont.family
 
 		Timer {
 			interval: 1000
@@ -79,7 +79,7 @@ ConfigPage {
 				anchors.horizontalCenter: parent.horizontalCenter
 				text: Qt.formatDateTime(preview.now, page.line1TimeFormat)
 				font.family: preview.family
-				font.weight: Plasmoid.configuration.clockLineBold1 ? Font.Bold : Font.Normal
+				font.weight: page.cfgGet('clockLineBold1') ? Font.Bold : Font.Normal
 				font.pointSize: -1
 				font.pixelSize: Math.round(preview.showLine2 ? preview.panelHeight * (1 - preview.ratio) : preview.panelHeight * 0.71)
 			}
@@ -88,7 +88,7 @@ ConfigPage {
 				anchors.horizontalCenter: parent.horizontalCenter
 				text: Qt.formatDateTime(preview.now, page.line2TimeFormat)
 				font.family: preview.family
-				font.weight: Plasmoid.configuration.clockLineBold2 ? Font.Bold : Font.Normal
+				font.weight: page.cfgGet('clockLineBold2') ? Font.Bold : Font.Normal
 				font.pointSize: -1
 				font.pixelSize: Math.round(preview.panelHeight * preview.ratio)
 			}
@@ -271,7 +271,7 @@ ConfigPage {
 				text: i18n("Does nothing")
 				QQC2.ButtonGroup.group: clockMousewheelGroup
 				checked: page.wheelMode === 'none'
-				onClicked: Plasmoid.configuration.clockMouseWheel = 'None'
+				onClicked: page.cfgSet('clockMouseWheel', 'None')
 			}
 
 			QQC2.RadioButton {
@@ -279,9 +279,9 @@ ConfigPage {
 				QQC2.ButtonGroup.group: clockMousewheelGroup
 				checked: page.wheelMode === 'volume'
 				onClicked: {
-					Plasmoid.configuration.clockMouseWheel = 'RunCommands'
-					Plasmoid.configuration.clockMouseWheelUp = page.volumeUpCommand
-					Plasmoid.configuration.clockMouseWheelDown = page.volumeDownCommand
+					page.cfgSet('clockMouseWheel', 'RunCommands')
+					page.cfgSet('clockMouseWheelUp', page.volumeUpCommand)
+					page.cfgSet('clockMouseWheelDown', page.volumeDownCommand)
 				}
 			}
 
@@ -290,7 +290,7 @@ ConfigPage {
 				text: i18n("Runs a command of your own")
 				QQC2.ButtonGroup.group: clockMousewheelGroup
 				checked: page.wheelMode === 'custom'
-				onClicked: Plasmoid.configuration.clockMouseWheel = 'RunCommands'
+				onClicked: page.cfgSet('clockMouseWheel', 'RunCommands')
 			}
 			RowLayout {
 				Layout.fillWidth: true

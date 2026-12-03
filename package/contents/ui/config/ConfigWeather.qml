@@ -33,7 +33,7 @@ ConfigPage {
 		QQC2.ToolButton {
 			id: owmStepsToggle
 			checkable: true
-			checked: !Plasmoid.configuration.openWeatherMapAppId
+			checked: !page.cfgGet('openWeatherMapAppId')
 			icon.name: checked ? "arrow-down" : "arrow-right"
 			text: i18n("How to get a free API key (about 2 minutes)")
 		}
@@ -90,8 +90,11 @@ ConfigPage {
 			}
 			QQC2.Button {
 				text: i18n("Find City…")
-				enabled: !!Plasmoid.configuration.openWeatherMapAppId
-				onClicked: openWeatherMapCityDialog.open()
+				enabled: !!page.cfgGet('openWeatherMapAppId')
+				onClicked: {
+					page.cfgFlush() // the city search reads the saved API key
+					openWeatherMapCityDialog.open()
+				}
 				QQC2.ToolTip.text: i18n("Enter your API key first: the city search uses it.")
 				QQC2.ToolTip.visible: hovered && !enabled
 			}

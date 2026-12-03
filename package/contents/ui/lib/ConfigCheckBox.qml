@@ -11,6 +11,7 @@ QQC2.CheckBox {
 	id: configCheckBox
 
 	property string configKey: ''
-	checked: Plasmoid.configuration[configKey]
-	onClicked: Plasmoid.configuration[configKey] = !Plasmoid.configuration[configKey]
+	ConfigBinding { id: cfg; owner: configCheckBox; key: configCheckBox.configKey }
+	checked: !!cfg.value
+	onClicked: cfg.write(!cfg.value)
 }

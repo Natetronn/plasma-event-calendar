@@ -9,7 +9,8 @@ RowLayout {
 	id: configSpinBox
 
 	property string configKey: ''
-	readonly property var configValue: configKey ? Plasmoid.configuration[configKey] : 0
+	ConfigBinding { id: cfg; owner: configSpinBox; key: configSpinBox.configKey }
+	readonly property var configValue: configKey ? cfg.value : 0
 	// QQC2.SpinBox only works with integer "value"/"from"/"to", so decimals are handled by
 	// scaling to/from an internal integer via decimalFactor.
 	// https://doc.qt.io/qt-6/qml-qtquick-controls-spinbox.html#custom-values
@@ -21,7 +22,11 @@ RowLayout {
 	property real stepSize: 1
 	property string suffix: ""
 	property real value: configValue
-	onValueChanged: serializeTimer.start()
+	onValueChanged: {
+		if (configKey && value != configValue) {
+			cfg.write(value)
+		}
+	}
 
 	property alias before: labelBefore.text
 	property alias after: labelAfter.text
@@ -56,15 +61,5 @@ RowLayout {
 		id: labelAfter
 		text: ""
 		visible: text
-	}
-
-	Timer { // throttle
-		id: serializeTimer
-		interval: 300
-		onTriggered: {
-			if (configKey) {
-				Plasmoid.configuration[configKey] = configSpinBox.value
-			}
-		}
 	}
 }

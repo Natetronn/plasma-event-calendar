@@ -87,6 +87,11 @@ last release was v76 (below). By Nathan Doyle (@Natetronn).
     alarm" or "Start focus" on the Clock tab.
 * Today First: the popup now fits its content instead of leaving an empty band at the bottom,
   and the clock opens as a popover, so opening it no longer swaps out the hourly forecast.
+* Settings now work like Plasma's own: changes wait for **Apply** or **OK**, Apply lights up
+  once something has changed, and Cancel (or switching page and choosing Discard) throws the
+  changes away. The Clock page's live preview shows the pending values. Signing in to Google
+  and picking Google calendars and task lists still take effect straight away, as that is an
+  account action. Removed the unused "advanced" key editor.
 * Fix every notification failing on Plasma 6 (event reminders, "event starting", timer
   finished and the new alarms): the helper script's path came from `Plasmoid.file()`, which
   Plasma 6 no longer has. Also fix the extra time zones in the clock tooltip showing no time.

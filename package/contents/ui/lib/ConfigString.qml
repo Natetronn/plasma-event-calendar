@@ -11,7 +11,8 @@ QQC2.TextField {
 
 	property string configKey: ''
 	property alias value: configString.text
-	readonly property string configValue: configKey ? Plasmoid.configuration[configKey] : ""
+	ConfigBinding { id: cfg; owner: configString; key: configString.configKey }
+	readonly property string configValue: configKey ? ("" + cfg.value) : ""
 	onConfigValueChanged: {
 		if (!configString.focus && value != configValue) {
 			value = configValue
@@ -20,7 +21,11 @@ QQC2.TextField {
 	property string defaultValue: ""
 
 	text: configString.configValue
-	onTextChanged: serializeTimer.restart()
+	onTextChanged: {
+		if (configKey && value != configValue) {
+			cfg.write(value)
+		}
+	}
 
 	QQC2.ToolButton {
 		icon.name: "edit-clear"
@@ -31,15 +36,5 @@ QQC2.TextField {
 		anchors.bottom: parent.bottom
 
 		width: height
-	}
-
-	Timer { // throttle
-		id: serializeTimer
-		interval: 300
-		onTriggered: {
-			if (configKey) {
-				Plasmoid.configuration[configKey] = value
-			}
-		}
 	}
 }

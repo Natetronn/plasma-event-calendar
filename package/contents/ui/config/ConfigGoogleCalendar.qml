@@ -124,7 +124,7 @@ ConfigPage {
 		QQC2.ToolButton {
 			id: setupStepsToggle
 			checkable: true
-			checked: !Plasmoid.configuration.latestClientId
+			checked: !page.cfgGet('latestClientId')
 			icon.name: checked ? "arrow-down" : "arrow-right"
 			text: i18n("Setup steps in Google Cloud (about 5 minutes)")
 		}
@@ -201,8 +201,11 @@ ConfigPage {
 		RowLayout {
 			QQC2.Button {
 				text: googleLoginManager.loggingIn ? i18n("Waiting for browser…") : i18n("Login with Google")
-				enabled: !googleLoginManager.loggingIn && !!Plasmoid.configuration.latestClientId && !!Plasmoid.configuration.latestClientSecret
-				onClicked: googleLoginManager.login()
+				enabled: !googleLoginManager.loggingIn && !!page.cfgGet('latestClientId') && !!page.cfgGet('latestClientSecret')
+				onClicked: {
+					page.cfgFlush() // the login reads the saved Client ID and Secret
+					googleLoginManager.login()
+				}
 			}
 			QQC2.BusyIndicator {
 				visible: googleLoginManager.loggingIn
@@ -211,7 +214,7 @@ ConfigPage {
 				implicitHeight: implicitWidth
 			}
 			QQC2.Label {
-				visible: !googleLoginManager.loggingIn && (!Plasmoid.configuration.latestClientId || !Plasmoid.configuration.latestClientSecret)
+				visible: !googleLoginManager.loggingIn && (!page.cfgGet('latestClientId') || !page.cfgGet('latestClientSecret'))
 				text: i18n("(fill in the Client ID and Client Secret above first)")
 				color: readableNegativeTextColor
 			}

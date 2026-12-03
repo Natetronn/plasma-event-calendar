@@ -38,10 +38,10 @@ ConfigPage {
 				width: Kirigami.Units.gridUnit * 14
 				checkable: true
 				autoExclusive: true
-				checked: Plasmoid.configuration.popupLayout === modelData.value
+				checked: page.cfgGet('popupLayout') === modelData.value
 				onClicked: {
 					checked = true
-					Plasmoid.configuration.popupLayout = modelData.value
+					page.cfgSet('popupLayout', modelData.value)
 				}
 				padding: Kirigami.Units.largeSpacing
 

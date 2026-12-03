@@ -20,6 +20,8 @@ RowLayout {
 
 	Layout.fillWidth: true
 
+	ConfigBinding { id: cfg; owner: configSlider; key: configSlider.configKey }
+
 	QQC2.Label {
 		id: labelBefore
 		text: ""
@@ -30,9 +32,12 @@ RowLayout {
 		id: slider
 		Layout.fillWidth: configSlider.Layout.fillWidth
 
-		value: Plasmoid.configuration[configKey]
-		// onValueChanged: Plasmoid.configuration[configKey] = value
-		onValueChanged: serializeTimer.start()
+		value: cfg.value
+		onValueChanged: {
+			if (configKey && value != cfg.value) {
+				cfg.write(value)
+			}
+		}
 		to: 2147483647
 	}
 
@@ -40,11 +45,5 @@ RowLayout {
 		id: labelAfter
 		text: ""
 		visible: text
-	}
-
-	Timer { // throttle
-		id: serializeTimer
-		interval: 300
-		onTriggered: Plasmoid.configuration[configKey] = value
 	}
 }

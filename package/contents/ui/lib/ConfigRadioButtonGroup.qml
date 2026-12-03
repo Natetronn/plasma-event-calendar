@@ -27,7 +27,8 @@ RowLayout {
 	property var exclusiveGroup: QQC2.ButtonGroup { id: radioButtonGroup }
 
 	property string configKey: ''
-	readonly property var configValue: configKey ? Plasmoid.configuration[configKey] : ""
+	ConfigBinding { id: cfg; owner: configRadioButtonGroup; key: configRadioButtonGroup.configKey }
+	readonly property var configValue: configKey ? cfg.value : ""
 
 	property alias model: buttonRepeater.model
 
@@ -51,7 +52,7 @@ RowLayout {
 				onClicked: {
 					focus = true
 					if (configKey) {
-						Plasmoid.configuration[configKey] = modelData.value
+						cfg.write(modelData.value)
 					}
 				}
 			}

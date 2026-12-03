@@ -33,9 +33,10 @@ RowLayout {
 
 	property string configKey: ''
 	property string defaultColor: ''
+	ConfigBinding { id: cfg; owner: configColor; key: configColor.configKey }
 	property string value: {
 		if (configKey) {
-			return Plasmoid.configuration[configKey]
+			return "" + cfg.value
 		} else {
 			return "#000"
 		}
@@ -55,10 +56,9 @@ RowLayout {
 			textField.text = configColor.value
 		}
 		if (configKey) {
-			if (value == defaultColorValue) {
-				Plasmoid.configuration[configKey] = ""
-			} else {
-				Plasmoid.configuration[configKey] = value
+			var staged = value == defaultColorValue ? "" : value
+			if (staged != cfg.value) {
+				cfg.write(staged)
 			}
 		}
 	}

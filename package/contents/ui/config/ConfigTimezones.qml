@@ -35,6 +35,20 @@ KCM.ScrollViewKCM {
 		}
 	}
 
+	// Plasma's Apply / OK button writes the staged selection (see lib/ConfigPage.qml).
+	readonly property bool isConfigPage: true
+	property var cfgPending: ({})
+	property bool unsavedChanges: 'selectedTimeZones' in cfgPending
+	function cfgGet(key) {
+		return key in cfgPending ? cfgPending[key] : Plasmoid.configuration[key]
+	}
+	function saveConfig() {
+		for (var key in cfgPending) {
+			Plasmoid.configuration[key] = cfgPending[key]
+		}
+		cfgPending = {}
+	}
+
 	ListModel { id: timeZoneListModel }
 
 	function splitTimeZoneId(tzid) {
@@ -45,7 +59,7 @@ KCM.ScrollViewKCM {
 	}
 
 	function isSelected(tzid) {
-		return Plasmoid.configuration.selectedTimeZones.indexOf(tzid) >= 0
+		return page.cfgGet('selectedTimeZones').indexOf(tzid) >= 0
 	}
 
 	function rebuildTimeZoneListModel() {
@@ -77,14 +91,20 @@ KCM.ScrollViewKCM {
 			messageWidget.warn(i18n("Cannot deselect Local time from the tooltip"))
 			return
 		}
-		var selected = Plasmoid.configuration.selectedTimeZones.slice()
+		var selected = page.cfgGet('selectedTimeZones').slice()
 		var idx = selected.indexOf(tzid)
 		if (checked && idx === -1) {
 			selected.push(tzid)
 		} else if (!checked && idx >= 0) {
 			selected.splice(idx, 1)
 		}
-		Plasmoid.configuration.selectedTimeZones = selected
+		var pending = Object.assign({}, cfgPending)
+		if (JSON.stringify(selected) === JSON.stringify(Plasmoid.configuration.selectedTimeZones)) {
+			delete pending.selectedTimeZones
+		} else {
+			pending.selectedTimeZones = selected
+		}
+		cfgPending = pending
 
 		for (var i = 0; i < timeZoneListModel.count; i++) {
 			if (timeZoneListModel.get(i).tzid === tzid) {

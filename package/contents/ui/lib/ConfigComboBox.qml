@@ -34,7 +34,8 @@ RowLayout {
 	property string configKey: ''
 	readonly property var currentItem: comboBox.model[comboBox.currentIndex]
 	readonly property string value: currentItem ? currentItem[valueRole] : ""
-	readonly property string configValue: configKey ? Plasmoid.configuration[configKey] : ""
+	ConfigBinding { id: cfg; owner: configComboBox; key: configComboBox.configKey }
+	readonly property string configValue: configKey ? ("" + cfg.value) : ""
 	onConfigValueChanged: {
 		if (!comboBox.focus && value != configValue) {
 			selectValue(configValue)
@@ -75,7 +76,7 @@ RowLayout {
 				if (typeof item !== "undefined") {
 					var val = item[valueRole]
 					if (configKey && (typeof val !== "undefined") && populated) {
-						Plasmoid.configuration[configKey] = val
+						cfg.write(val)
 					}
 				}
 			}

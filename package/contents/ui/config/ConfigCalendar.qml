@@ -44,9 +44,9 @@ ConfigPage {
 					}
 
 					// The firstDayOfWeek enum starts at -1 instead of 0
-					currentIndex = Plasmoid.configuration.firstDayOfWeek + 1
+					currentIndex = page.cfgGet('firstDayOfWeek') + 1
 					currentIndexChanged.connect(function(){
-						Plasmoid.configuration.firstDayOfWeek = currentIndex - 1
+						page.cfgSet('firstDayOfWeek', currentIndex - 1)
 					})
 				}
 			}
@@ -75,7 +75,6 @@ ConfigPage {
 	}
 
 	// From digitalclock's configCalendar.qml
-	signal configurationChanged()
 	ConfigSection {
 		Repeater {
 			id: calendarPluginsRepeater
@@ -85,16 +84,15 @@ ConfigPage {
 				checked: model.checked
 				onClicked: {
 					model.checked = checked // needed for model's setData to be called
-					// page.configurationChanged()
-					page.saveConfig()
+					page.stagePlugins()
 				}
 			}
 		}
 	}
-	function saveConfig() {
-		Plasmoid.configuration.enabledCalendarPlugins = PlasmaCalendarUtils.pluginIdListToFilenameList(eventPluginsManager.enabledPlugins)
+	function stagePlugins() {
+		page.cfgSet('enabledCalendarPlugins', PlasmaCalendarUtils.pluginIdListToFilenameList(eventPluginsManager.enabledPlugins))
 	}
 	Component.onCompleted: {
-		PlasmaCalendarUtils.populateEnabledPluginsByFilename(eventPluginsManager, Plasmoid.configuration.enabledCalendarPlugins)
+		PlasmaCalendarUtils.populateEnabledPluginsByFilename(eventPluginsManager, page.cfgGet('enabledCalendarPlugins'))
 	}
 }
