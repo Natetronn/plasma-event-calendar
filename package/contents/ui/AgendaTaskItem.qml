@@ -108,10 +108,12 @@ LinkRect {
 
 			PlasmaComponents3.Label {
 				id: taskTitle
-				text: model.title
+				// Google Tasks allows blank titles (eg. the placeholder its "add a task" button
+				// creates); show them like untitled events instead of an empty row.
+				text: model.title || i18nc("task with no title", "(No title)")
 				color: Kirigami.Theme.textColor
 				font.strikeout: appletConfig.modernAgenda && model.isCompleted
-				opacity: appletConfig.modernAgenda && model.isCompleted ? 0.6 : 1
+				opacity: appletConfig.modernAgenda && model.isCompleted ? 0.6 : (model.title ? 1 : 0.6)
 				font.pointSize: -1
 				font.pixelSize: appletConfig.agendaFontSize
 				visible: !editTaskForm.visible

@@ -159,7 +159,9 @@ Item {
 		}
 
 		function scrollToY(offsetY) {
-			contentY = Math.min(offsetY, contentHeight-viewportHeight)
+			// Never below 0: with less content than room, a negative contentY pushes the list
+			// down so it sits at the bottom of the box.
+			contentY = Math.max(0, Math.min(offsetY, contentHeight-viewportHeight))
 		}
 
 		function positionViewAtBeginning() {
