@@ -49,7 +49,7 @@ Item {
 		}
 		// "Africa/Cairo" -> "Cairo", from the engine's city when it has one, else from the id
 		var city = data["Timezone City"] || ('' + zone).split('/').pop().replace(/_/g, ' ')
-		return DigitalClock.TimezonesI18n.i18nCity(city) || city
+		return DigitalClock.TimeZonesI18n.i18nCity(city) || city
 	}
 
 	ColumnLayout {
