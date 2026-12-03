@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: eventcalendar\n"
 "Report-Msgid-Bugs-To: https://github.com/Natetronn/plasma-event-calendar\n"
-"POT-Creation-Date: 2026-12-03 11:11-0800\n"
+"POT-Creation-Date: 2026-12-03 12:00-0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: yamato kobayashi <Kb_yamato@protonmail.com>\n"
 "Language-Team: \n"
@@ -955,15 +955,24 @@ msgstr "<b>夕方:</b> %1°"
 msgid "<b>Night:</b> %1°"
 msgstr "<b>夜:</b> %1°"
 
+#: ../contents/ui/ForecastRow.qml
+msgid "<b>Wind:</b> %1"
+msgstr "<b>風:</b> %1"
+
 #: ../contents/ui/HourlyStrip.qml
 msgctxt "the current hour in the forecast"
 msgid "Now"
 msgstr "現在"
 
+#: ../contents/ui/HourlyStrip.qml ../contents/ui/NextEventCard.qml
+msgctxt "label before the wind speed and direction"
+msgid "Wind: %1"
+msgstr "風: %1"
+
 #: ../contents/ui/HourlyStrip.qml
-msgctxt "rain amount in millimetres"
-msgid "%1 mm"
-msgstr "%1 mm"
+msgctxt "label before the rain amount"
+msgid "Rain: %1"
+msgstr "雨: %1"
 
 #: ../contents/ui/lib/ConfigFontFamily.qml
 msgctxt "Use default font"
@@ -1300,6 +1309,76 @@ msgstr "OpenWeatherMap が API キーを受け付けませんでした。新し�
 #: ../contents/ui/WeatherStatus.qml
 msgid "Couldn't load the weather: %1"
 msgstr "天気を読み込めませんでした: %1"
+
+#: ../contents/ui/weather/WeatherFormat.js
+msgctxt "wind speed, miles per hour"
+msgid "%1 mph"
+msgstr "%1 mph"
+
+#: ../contents/ui/weather/WeatherFormat.js
+msgctxt "wind speed, kilometres per hour"
+msgid "%1 km/h"
+msgstr "%1 km/h"
+
+#: ../contents/ui/weather/WeatherFormat.js
+msgctxt "compass direction, north"
+msgid "N"
+msgstr "北"
+
+#: ../contents/ui/weather/WeatherFormat.js
+msgctxt "compass direction, north-east"
+msgid "NE"
+msgstr "北東"
+
+#: ../contents/ui/weather/WeatherFormat.js
+msgctxt "compass direction, east"
+msgid "E"
+msgstr "東"
+
+#: ../contents/ui/weather/WeatherFormat.js
+msgctxt "compass direction, south-east"
+msgid "SE"
+msgstr "南東"
+
+#: ../contents/ui/weather/WeatherFormat.js
+msgctxt "compass direction, south"
+msgid "S"
+msgstr "南"
+
+#: ../contents/ui/weather/WeatherFormat.js
+msgctxt "compass direction, south-west"
+msgid "SW"
+msgstr "南西"
+
+#: ../contents/ui/weather/WeatherFormat.js
+msgctxt "compass direction, west"
+msgid "W"
+msgstr "西"
+
+#: ../contents/ui/weather/WeatherFormat.js
+msgctxt "compass direction, north-west"
+msgid "NW"
+msgstr "北西"
+
+#: ../contents/ui/weather/WeatherFormat.js
+msgctxt "wind with gusts, e.g. '↘ NW 14 km/h, gusts 25 km/h'"
+msgid "%1, gusts %2"
+msgstr "%1、突風 %2"
+
+#: ../contents/ui/weather/WeatherFormat.js
+msgctxt "chance of rain"
+msgid "%1%"
+msgstr "%1%"
+
+#: ../contents/ui/weather/WeatherFormat.js
+msgctxt "rain amount in inches"
+msgid "%1 in"
+msgstr "%1 in"
+
+#: ../contents/ui/weather/WeatherFormat.js
+msgctxt "rain amount in millimetres"
+msgid "%1 mm"
+msgstr "%1 mm"
 
 #~ msgid "Preset:"
 #~ msgstr "プリセット"

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: eventcalendar\n"
 "Report-Msgid-Bugs-To: https://github.com/Natetronn/plasma-event-calendar\n"
-"POT-Creation-Date: 2026-12-03 11:11-0800\n"
+"POT-Creation-Date: 2026-12-03 12:00-0800\n"
 "PO-Revision-Date: 2022-10-25 17:15+0900\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -1066,15 +1066,24 @@ msgstr "<b>저녁:</b> %1°"
 msgid "<b>Night:</b> %1°"
 msgstr "<b>밤:</b> %1°"
 
+#: ../contents/ui/ForecastRow.qml
+msgid "<b>Wind:</b> %1"
+msgstr "<b>바람:</b> %1"
+
 #: ../contents/ui/HourlyStrip.qml
 msgctxt "the current hour in the forecast"
 msgid "Now"
 msgstr "지금"
 
+#: ../contents/ui/HourlyStrip.qml ../contents/ui/NextEventCard.qml
+msgctxt "label before the wind speed and direction"
+msgid "Wind: %1"
+msgstr "바람: %1"
+
 #: ../contents/ui/HourlyStrip.qml
-msgctxt "rain amount in millimetres"
-msgid "%1 mm"
-msgstr "%1 mm"
+msgctxt "label before the rain amount"
+msgid "Rain: %1"
+msgstr "비: %1"
 
 #: ../contents/ui/lib/ConfigFontFamily.qml
 msgctxt "Use default font"
@@ -1422,6 +1431,76 @@ msgstr ""
 #: ../contents/ui/WeatherStatus.qml
 msgid "Couldn't load the weather: %1"
 msgstr "날씨를 불러올 수 없습니다: %1"
+
+#: ../contents/ui/weather/WeatherFormat.js
+msgctxt "wind speed, miles per hour"
+msgid "%1 mph"
+msgstr "%1 mph"
+
+#: ../contents/ui/weather/WeatherFormat.js
+msgctxt "wind speed, kilometres per hour"
+msgid "%1 km/h"
+msgstr "%1 km/h"
+
+#: ../contents/ui/weather/WeatherFormat.js
+msgctxt "compass direction, north"
+msgid "N"
+msgstr "북"
+
+#: ../contents/ui/weather/WeatherFormat.js
+msgctxt "compass direction, north-east"
+msgid "NE"
+msgstr "북동"
+
+#: ../contents/ui/weather/WeatherFormat.js
+msgctxt "compass direction, east"
+msgid "E"
+msgstr "동"
+
+#: ../contents/ui/weather/WeatherFormat.js
+msgctxt "compass direction, south-east"
+msgid "SE"
+msgstr "남동"
+
+#: ../contents/ui/weather/WeatherFormat.js
+msgctxt "compass direction, south"
+msgid "S"
+msgstr "남"
+
+#: ../contents/ui/weather/WeatherFormat.js
+msgctxt "compass direction, south-west"
+msgid "SW"
+msgstr "남서"
+
+#: ../contents/ui/weather/WeatherFormat.js
+msgctxt "compass direction, west"
+msgid "W"
+msgstr "서"
+
+#: ../contents/ui/weather/WeatherFormat.js
+msgctxt "compass direction, north-west"
+msgid "NW"
+msgstr "북서"
+
+#: ../contents/ui/weather/WeatherFormat.js
+msgctxt "wind with gusts, e.g. '↘ NW 14 km/h, gusts 25 km/h'"
+msgid "%1, gusts %2"
+msgstr "%1, 돌풍 %2"
+
+#: ../contents/ui/weather/WeatherFormat.js
+msgctxt "chance of rain"
+msgid "%1%"
+msgstr "%1%"
+
+#: ../contents/ui/weather/WeatherFormat.js
+msgctxt "rain amount in inches"
+msgid "%1 in"
+msgstr "%1 in"
+
+#: ../contents/ui/weather/WeatherFormat.js
+msgctxt "rain amount in millimetres"
+msgid "%1 mm"
+msgstr "%1 mm"
 
 #~ msgid "Preset:"
 #~ msgstr "프리셋:"

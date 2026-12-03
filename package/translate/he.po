@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: eventcalendar\n"
 "Report-Msgid-Bugs-To: https://github.com/Natetronn/plasma-event-calendar\n"
-"POT-Creation-Date: 2026-12-03 11:11-0800\n"
+"POT-Creation-Date: 2026-12-03 12:00-0800\n"
 "PO-Revision-Date: 2022-04-05 00:34+0300\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -1068,15 +1068,24 @@ msgstr "<b>ערב:</b> %1°"
 msgid "<b>Night:</b> %1°"
 msgstr "<b>לילה:</b> %1°"
 
+#: ../contents/ui/ForecastRow.qml
+msgid "<b>Wind:</b> %1"
+msgstr "<b>רוח:</b> %1"
+
 #: ../contents/ui/HourlyStrip.qml
 msgctxt "the current hour in the forecast"
 msgid "Now"
 msgstr "עכשיו"
 
+#: ../contents/ui/HourlyStrip.qml ../contents/ui/NextEventCard.qml
+msgctxt "label before the wind speed and direction"
+msgid "Wind: %1"
+msgstr "רוח: %1"
+
 #: ../contents/ui/HourlyStrip.qml
-msgctxt "rain amount in millimetres"
-msgid "%1 mm"
-msgstr "%1 מ״מ"
+msgctxt "label before the rain amount"
+msgid "Rain: %1"
+msgstr "גשם: %1"
 
 #: ../contents/ui/lib/ConfigFontFamily.qml
 msgctxt "Use default font"
@@ -1435,6 +1444,76 @@ msgstr ""
 #: ../contents/ui/WeatherStatus.qml
 msgid "Couldn't load the weather: %1"
 msgstr "לא ניתן לטעון את מזג האוויר: %1"
+
+#: ../contents/ui/weather/WeatherFormat.js
+msgctxt "wind speed, miles per hour"
+msgid "%1 mph"
+msgstr "%1 mph"
+
+#: ../contents/ui/weather/WeatherFormat.js
+msgctxt "wind speed, kilometres per hour"
+msgid "%1 km/h"
+msgstr "%1 קמ״ש"
+
+#: ../contents/ui/weather/WeatherFormat.js
+msgctxt "compass direction, north"
+msgid "N"
+msgstr "צ׳"
+
+#: ../contents/ui/weather/WeatherFormat.js
+msgctxt "compass direction, north-east"
+msgid "NE"
+msgstr "צ״מ"
+
+#: ../contents/ui/weather/WeatherFormat.js
+msgctxt "compass direction, east"
+msgid "E"
+msgstr "מ׳"
+
+#: ../contents/ui/weather/WeatherFormat.js
+msgctxt "compass direction, south-east"
+msgid "SE"
+msgstr "ד״מ"
+
+#: ../contents/ui/weather/WeatherFormat.js
+msgctxt "compass direction, south"
+msgid "S"
+msgstr "ד׳"
+
+#: ../contents/ui/weather/WeatherFormat.js
+msgctxt "compass direction, south-west"
+msgid "SW"
+msgstr "ד״ע"
+
+#: ../contents/ui/weather/WeatherFormat.js
+msgctxt "compass direction, west"
+msgid "W"
+msgstr "ע׳"
+
+#: ../contents/ui/weather/WeatherFormat.js
+msgctxt "compass direction, north-west"
+msgid "NW"
+msgstr "צ״ע"
+
+#: ../contents/ui/weather/WeatherFormat.js
+msgctxt "wind with gusts, e.g. '↘ NW 14 km/h, gusts 25 km/h'"
+msgid "%1, gusts %2"
+msgstr "%1, משבים %2"
+
+#: ../contents/ui/weather/WeatherFormat.js
+msgctxt "chance of rain"
+msgid "%1%"
+msgstr "%1%"
+
+#: ../contents/ui/weather/WeatherFormat.js
+msgctxt "rain amount in inches"
+msgid "%1 in"
+msgstr "%1 in"
+
+#: ../contents/ui/weather/WeatherFormat.js
+msgctxt "rain amount in millimetres"
+msgid "%1 mm"
+msgstr "%1 מ״מ"
 
 #~ msgid "Preset:"
 #~ msgstr "מערך:"

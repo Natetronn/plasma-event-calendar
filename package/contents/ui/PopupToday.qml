@@ -8,6 +8,7 @@ import org.kde.plasma.plasmoid
 import "lib"
 import "Shared.js" as Shared
 import "./weather/WeatherApi.js" as WeatherApi
+import "./weather/WeatherFormat.js" as WeatherFormat
 
 // Layout A, "Today First", drawn from its design board: today's date and the current weather in
 // a header (with New event, Timer, Settings and Keep Open as icons), the next hours' forecast as a

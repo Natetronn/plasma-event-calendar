@@ -5,17 +5,21 @@ import org.kde.plasma.components as PlasmaComponents3
 import org.kde.plasma.plasmoid
 
 import "LocaleFuncs.js" as LocaleFuncs
+import "./weather/WeatherFormat.js" as WeatherFormat
 import "./weather/WeatherApi.js" as WeatherApi
 
 // Layout A's hourly forecast strip, drawn from its design board: a rounded card with one column
 // per forecast step (12 at most): the time, an icon, the temperature, and a rain bar with the
-// amount when rain is expected.
+// amount when rain is expected. Hovering a column adds the wind.
 Rectangle {
 	id: strip
 
 	property int maxColumns: 12
 	readonly property var hours: ((logic.hourlyWeatherData && logic.hourlyWeatherData.list) || []).slice(0, maxColumns)
-	readonly property real maxRain: 2 // mm that fills the bar
+	// Environment Canada gives a chance in percent, OpenWeatherMap a depth in mm.
+	readonly property string rainUnits: WeatherApi.getRainUnits(Plasmoid.configuration)
+	readonly property real maxRain: rainUnits === '%' ? 100 : 2 // what fills the bar
+	readonly property string units: Plasmoid.configuration.weatherUnits
 
 	visible: WeatherApi.weatherIsSetup(Plasmoid.configuration) && hours.length > 0
 	radius: Kirigami.Units.cornerRadius * 2
@@ -58,6 +62,28 @@ Rectangle {
 
 				readonly property real rain: modelData.precipitation || 0
 
+				HoverHandler {
+					id: hover
+				}
+				PlasmaComponents3.ToolTip {
+					visible: hover.hovered && text !== ''
+					delay: Kirigami.Units.toolTipDelay
+					text: {
+						var lines = []
+						if (modelData.description) {
+							lines.push(modelData.description.charAt(0).toUpperCase() + modelData.description.slice(1))
+						}
+						var wind = WeatherFormat.windText(modelData, strip.units)
+						if (wind) {
+							lines.push(i18nc("label before the wind speed and direction", "Wind: %1", wind))
+						}
+						if (rain > 0) {
+							lines.push(i18nc("label before the rain amount", "Rain: %1", WeatherFormat.rainText(rain, strip.units, strip.rainUnits)))
+						}
+						return lines.join('\n')
+					}
+				}
+
 				PlasmaComponents3.Label {
 					Layout.alignment: Qt.AlignHCenter
 					text: strip.hourLabel(index)
@@ -93,7 +119,7 @@ Rectangle {
 				}
 				PlasmaComponents3.Label {
 					Layout.alignment: Qt.AlignHCenter
-					text: rain > 0 ? i18nc("rain amount in millimetres", "%1 mm", Math.round(rain * 10) / 10) : " "
+					text: rain > 0 ? WeatherFormat.rainText(rain, strip.units, strip.rainUnits) : " "
 					font.pixelSize: Math.round(Kirigami.Theme.smallFont.pixelSize * 0.85)
 					opacity: 0.6
 				}

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: eventcalendar\n"
 "Report-Msgid-Bugs-To: https://github.com/Natetronn/plasma-event-calendar\n"
-"POT-Creation-Date: 2026-12-03 11:11-0800\n"
+"POT-Creation-Date: 2026-12-03 12:00-0800\n"
 "PO-Revision-Date: 2021-03-16 12:00-0500\n"
 "Last-Translator: DMMLeal <dmleal.doc@gmail.com>\n"
 "Language: pt_PT\n"
@@ -955,15 +955,24 @@ msgstr "<b>Noite:</b> %1°"
 msgid "<b>Night:</b> %1°"
 msgstr "<b>Noite:</b> %1°"
 
+#: ../contents/ui/ForecastRow.qml
+msgid "<b>Wind:</b> %1"
+msgstr "<b>Vento:</b> %1"
+
 #: ../contents/ui/HourlyStrip.qml
 msgctxt "the current hour in the forecast"
 msgid "Now"
 msgstr "Agora"
 
+#: ../contents/ui/HourlyStrip.qml ../contents/ui/NextEventCard.qml
+msgctxt "label before the wind speed and direction"
+msgid "Wind: %1"
+msgstr "Vento: %1"
+
 #: ../contents/ui/HourlyStrip.qml
-msgctxt "rain amount in millimetres"
-msgid "%1 mm"
-msgstr "%1 mm"
+msgctxt "label before the rain amount"
+msgid "Rain: %1"
+msgstr "Chuva: %1"
 
 #: ../contents/ui/lib/ConfigFontFamily.qml
 msgctxt "Use default font"
@@ -1304,6 +1313,76 @@ msgstr "O OpenWeatherMap não aceitou a chave de API. As chaves novas podem demo
 #: ../contents/ui/WeatherStatus.qml
 msgid "Couldn't load the weather: %1"
 msgstr "Não foi possível carregar a meteorologia: %1"
+
+#: ../contents/ui/weather/WeatherFormat.js
+msgctxt "wind speed, miles per hour"
+msgid "%1 mph"
+msgstr "%1 mph"
+
+#: ../contents/ui/weather/WeatherFormat.js
+msgctxt "wind speed, kilometres per hour"
+msgid "%1 km/h"
+msgstr "%1 km/h"
+
+#: ../contents/ui/weather/WeatherFormat.js
+msgctxt "compass direction, north"
+msgid "N"
+msgstr "N"
+
+#: ../contents/ui/weather/WeatherFormat.js
+msgctxt "compass direction, north-east"
+msgid "NE"
+msgstr "NE"
+
+#: ../contents/ui/weather/WeatherFormat.js
+msgctxt "compass direction, east"
+msgid "E"
+msgstr "E"
+
+#: ../contents/ui/weather/WeatherFormat.js
+msgctxt "compass direction, south-east"
+msgid "SE"
+msgstr "SE"
+
+#: ../contents/ui/weather/WeatherFormat.js
+msgctxt "compass direction, south"
+msgid "S"
+msgstr "S"
+
+#: ../contents/ui/weather/WeatherFormat.js
+msgctxt "compass direction, south-west"
+msgid "SW"
+msgstr "SO"
+
+#: ../contents/ui/weather/WeatherFormat.js
+msgctxt "compass direction, west"
+msgid "W"
+msgstr "O"
+
+#: ../contents/ui/weather/WeatherFormat.js
+msgctxt "compass direction, north-west"
+msgid "NW"
+msgstr "NO"
+
+#: ../contents/ui/weather/WeatherFormat.js
+msgctxt "wind with gusts, e.g. '↘ NW 14 km/h, gusts 25 km/h'"
+msgid "%1, gusts %2"
+msgstr "%1, rajadas %2"
+
+#: ../contents/ui/weather/WeatherFormat.js
+msgctxt "chance of rain"
+msgid "%1%"
+msgstr "%1%"
+
+#: ../contents/ui/weather/WeatherFormat.js
+msgctxt "rain amount in inches"
+msgid "%1 in"
+msgstr "%1 in"
+
+#: ../contents/ui/weather/WeatherFormat.js
+msgctxt "rain amount in millimetres"
+msgid "%1 mm"
+msgstr "%1 mm"
 
 #~ msgid "Preset:"
 #~ msgstr "Predefinição"

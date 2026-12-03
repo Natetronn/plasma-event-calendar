@@ -44,7 +44,7 @@ a{color:#3daee9}a:hover{color:#7fcbf2}
         </sc-for>
       </div>
       <div style="flex-grow: 1"></div>
-      <div aria-label="5-day forecast" style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px">
+      <div aria-label="5-day forecast" style="position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px">
         <sc-for list="{{forecast}}" as="f" hint-placeholder-count="5">
           <div style="background: #292c30; border-radius: 8px; padding: 8px 4px; display: flex; flex-direction: column; align-items: center; gap: 4px">
             <div style="font-size: 12px; color: #a1a9b1">{{f.day}}</div>
@@ -57,6 +57,7 @@ a{color:#3daee9}a:hover{color:#7fcbf2}
             <div style="font-size: 13px"><span style="font-weight: 600">{{f.hi}}</span> <span style="color: #a1a9b1">{{f.lo}}</span></div>
           </div>
         </sc-for>
+        <div role="tooltip" style="position: absolute; left: 6%; bottom: calc(100% + 6px); z-index: 2; padding: 8px 11px; background: #31363b; border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; box-shadow: 0 6px 18px rgba(0,0,0,0.45); font-size: 12px; line-height: 1.55; white-space: nowrap"><div style="font-weight: 600">Light rain</div><div style="color: #c9d1d8">Morning: 11° · Day: 15° · Evening: 14°</div><div style="color: #c9d1d8">Wind: ↘ NW 14 km/h, gusts 32 km/h</div></div>
       </div>
     </section>
 

@@ -6,6 +6,7 @@ import org.kde.plasma.plasmoid
 
 import "Shared.js" as Shared
 import "./weather/WeatherApi.js" as WeatherApi
+import "./weather/WeatherFormat.js" as WeatherFormat
 
 // A row of daily forecast tiles (day, icon, high/low), used by the redesigned popups.
 // Clicking a tile opens the city's forecast in the browser.
@@ -50,16 +51,19 @@ RowLayout {
 			tooltipMainText: item.description || ''
 			// Morning / day / evening / night temperatures, when the provider has them.
 			tooltipSubText: {
+				var lines = []
 				var t = item.temp
-				if (!t || typeof t.morn === 'undefined') {
-					return ''
+				if (t && typeof t.morn !== 'undefined') {
+					lines.push(i18n("<b>Morning:</b> %1°", Math.round(t.morn)))
+					lines.push(i18n("<b>Day:</b> %1°", Math.round(t.day)))
+					lines.push(i18n("<b>Evening:</b> %1°", Math.round(t.eve)))
+					lines.push(i18n("<b>Night:</b> %1°", Math.round(t.night)))
 				}
-				return [
-					i18n("<b>Morning:</b> %1°", Math.round(t.morn)),
-					i18n("<b>Day:</b> %1°", Math.round(t.day)),
-					i18n("<b>Evening:</b> %1°", Math.round(t.eve)),
-					i18n("<b>Night:</b> %1°", Math.round(t.night)),
-				].join('<br>')
+				var wind = WeatherFormat.windText(item, Plasmoid.configuration.weatherUnits)
+				if (wind) {
+					lines.push(i18n("<b>Wind:</b> %1", wind))
+				}
+				return lines.join('<br>')
 			}
 			onLeftClicked: WeatherApi.openCityUrl(Plasmoid.configuration)
 

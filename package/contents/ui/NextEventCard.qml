@@ -7,6 +7,7 @@ import org.kde.plasma.plasmoid
 import "LocaleFuncs.js" as LocaleFuncs
 import "Shared.js" as Shared
 import "./weather/WeatherApi.js" as WeatherApi
+import "./weather/WeatherFormat.js" as WeatherFormat
 
 // Layout C's "Up next" card, drawn from its design board: a countdown pill and the time range,
 // the next event's title, then today's weather (now, how long the rain lasts, high and low) with
@@ -143,6 +144,17 @@ Rectangle {
 			visible: card.showWeather
 			Layout.fillWidth: true
 			spacing: Kirigami.Units.largeSpacing
+
+			// Hovering the weather shows the wind.
+			HoverHandler {
+				id: weatherHover
+			}
+			PlasmaComponents3.ToolTip {
+				readonly property string wind: WeatherFormat.windText(card.weatherNow || card.todayForecast, Plasmoid.configuration.weatherUnits)
+				visible: weatherHover.hovered && wind !== ''
+				delay: Kirigami.Units.toolTipDelay
+				text: i18nc("label before the wind speed and direction", "Wind: %1", wind)
+			}
 
 			FontIcon {
 				source: (card.weatherNow && card.weatherNow.iconName) || (card.todayForecast && card.todayForecast.iconName) || ''

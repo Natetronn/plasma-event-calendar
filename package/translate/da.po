@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: eventcalendar\n"
 "Report-Msgid-Bugs-To: https://github.com/Natetronn/plasma-event-calendar\n"
-"POT-Creation-Date: 2026-12-03 11:11-0800\n"
+"POT-Creation-Date: 2026-12-03 12:00-0800\n"
 "PO-Revision-Date: 2019-05-04 00:48-0400\n"
 "Last-Translator: Chris Darnell <chris@cedeel.com>\n"
 "Language-Team: Chris Darnell <chris@cedeel.com>\n"
@@ -1071,15 +1071,24 @@ msgstr "<b>Aften:</b> %1°"
 msgid "<b>Night:</b> %1°"
 msgstr "<b>Nat:</b> %1°"
 
+#: ../contents/ui/ForecastRow.qml
+msgid "<b>Wind:</b> %1"
+msgstr "<b>Vind:</b> %1"
+
 #: ../contents/ui/HourlyStrip.qml
 msgctxt "the current hour in the forecast"
 msgid "Now"
 msgstr "Nu"
 
+#: ../contents/ui/HourlyStrip.qml ../contents/ui/NextEventCard.qml
+msgctxt "label before the wind speed and direction"
+msgid "Wind: %1"
+msgstr "Vind: %1"
+
 #: ../contents/ui/HourlyStrip.qml
-msgctxt "rain amount in millimetres"
-msgid "%1 mm"
-msgstr "%1 mm"
+msgctxt "label before the rain amount"
+msgid "Rain: %1"
+msgstr "Regn: %1"
 
 #: ../contents/ui/lib/ConfigFontFamily.qml
 msgctxt "Use default font"
@@ -1430,6 +1439,76 @@ msgstr ""
 #: ../contents/ui/WeatherStatus.qml
 msgid "Couldn't load the weather: %1"
 msgstr "Kunne ikke indlæse vejret: %1"
+
+#: ../contents/ui/weather/WeatherFormat.js
+msgctxt "wind speed, miles per hour"
+msgid "%1 mph"
+msgstr "%1 mph"
+
+#: ../contents/ui/weather/WeatherFormat.js
+msgctxt "wind speed, kilometres per hour"
+msgid "%1 km/h"
+msgstr "%1 km/t"
+
+#: ../contents/ui/weather/WeatherFormat.js
+msgctxt "compass direction, north"
+msgid "N"
+msgstr "N"
+
+#: ../contents/ui/weather/WeatherFormat.js
+msgctxt "compass direction, north-east"
+msgid "NE"
+msgstr "NØ"
+
+#: ../contents/ui/weather/WeatherFormat.js
+msgctxt "compass direction, east"
+msgid "E"
+msgstr "Ø"
+
+#: ../contents/ui/weather/WeatherFormat.js
+msgctxt "compass direction, south-east"
+msgid "SE"
+msgstr "SØ"
+
+#: ../contents/ui/weather/WeatherFormat.js
+msgctxt "compass direction, south"
+msgid "S"
+msgstr "S"
+
+#: ../contents/ui/weather/WeatherFormat.js
+msgctxt "compass direction, south-west"
+msgid "SW"
+msgstr "SV"
+
+#: ../contents/ui/weather/WeatherFormat.js
+msgctxt "compass direction, west"
+msgid "W"
+msgstr "V"
+
+#: ../contents/ui/weather/WeatherFormat.js
+msgctxt "compass direction, north-west"
+msgid "NW"
+msgstr "NV"
+
+#: ../contents/ui/weather/WeatherFormat.js
+msgctxt "wind with gusts, e.g. '↘ NW 14 km/h, gusts 25 km/h'"
+msgid "%1, gusts %2"
+msgstr "%1, vindstød %2"
+
+#: ../contents/ui/weather/WeatherFormat.js
+msgctxt "chance of rain"
+msgid "%1%"
+msgstr "%1%"
+
+#: ../contents/ui/weather/WeatherFormat.js
+msgctxt "rain amount in inches"
+msgid "%1 in"
+msgstr "%1 in"
+
+#: ../contents/ui/weather/WeatherFormat.js
+msgctxt "rain amount in millimetres"
+msgid "%1 mm"
+msgstr "%1 mm"
 
 #~ msgid "Preset:"
 #~ msgstr "Forindstilling:"

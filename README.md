@@ -22,7 +22,8 @@ This is a Plasma 6 port of [Chris Holland's](https://github.com/Zren/plasma-appl
   Google Meet links; add an event to any day from its heading
 - **Google Calendar and Google Tasks**: view, add and edit events; tick off tasks
 - **Plasma's calendar plugins**, such as holidays and astronomical events
-- **Weather** from OpenWeatherMap (with your own free API key) or Environment Canada
+- **Weather** from OpenWeatherMap (with your own free API key) or Environment Canada; hover the forecast for the wind
+  (speed, direction and gusts), in km/h or mph to match your units
 - **Clock**: customizable panel clock with extra time zones in its tooltip
 - **Timer and alarms**: a countdown timer with presets and an optional sound, extra labelled
   timers you can pause, reset or extend, and alarms with a time, a label and repeat days. Alarms

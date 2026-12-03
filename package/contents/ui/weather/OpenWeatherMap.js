@@ -101,8 +101,15 @@ function dailyFromThreeHourly(data, seen, units) {
 			todayRange = { day: todayKey, units: units, min: min, max: max }
 		}
 		var midday = nearest(items, 13)
+		var gust = 0
+		for (var g = 0; g < items.length; g++) {
+			gust = Math.max(gust, (items[g].wind && items[g].wind.gust) || 0)
+		}
 		list.push({
 			dt: midday.dt,
+			windSpeed: midday.wind && midday.wind.speed,
+			windDeg: midday.wind && midday.wind.deg,
+			windGust: gust || undefined,
 			temp: {
 				min: min,
 				max: max,
@@ -164,6 +171,12 @@ function parseHourlyData(weatherData) {
 		var snow = forecastItem.snow && forecastItem.snow['3h'] || 0
 		var mm = rain + snow
 		forecastItem.precipitation = mm
+
+		if (forecastItem.wind) {
+			forecastItem.windSpeed = forecastItem.wind.speed
+			forecastItem.windDeg = forecastItem.wind.deg
+			forecastItem.windGust = forecastItem.wind.gust
+		}
 	}
 
 	return weatherData

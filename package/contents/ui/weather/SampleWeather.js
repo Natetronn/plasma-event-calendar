@@ -46,6 +46,9 @@ function hourlyData() {
 			iconName: rain[i] > 0 ? 'weather-showers' : (i === temps.length - 1 ? 'weather-clear' : 'weather-clouds'),
 			description: rain[i] > 0 ? 'light rain' : 'cloudy',
 			precipitation: rain[i],
+			windSpeed: 3 + (i % 4) * 0.8, // m/s
+			windDeg: 290 - i * 6,
+			windGust: i % 3 === 0 ? 7.5 : undefined,
 		})
 	}
 	return { list: list }

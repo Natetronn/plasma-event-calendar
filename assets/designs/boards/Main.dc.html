@@ -38,7 +38,7 @@ a{color:#3daee9}a:hover{color:#7fcbf2}
     </div>
   </header>
 
-  <section aria-label="Next 12 hours" style="margin: 0 20px; padding: 10px 6px; background: #292c30; border-radius: 10px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0">
+  <section aria-label="Next 12 hours" style="position: relative; margin: 0 20px; padding: 10px 6px; background: #292c30; border-radius: 10px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0">
     <sc-for list="{{hours}}" as="h" hint-placeholder-count="12">
       <div style="display: flex; flex-direction: column; align-items: center; gap: 4px">
         <div style="font-size: 11px; color: #a1a9b1">{{h.t}}</div>
@@ -56,6 +56,11 @@ a{color:#3daee9}a:hover{color:#7fcbf2}
         <div style="font-size: 10px; color: #8e979f">{{h.mm}}</div>
       </div>
     </sc-for>
+    <div role="tooltip" style="position: absolute; left: 50%; top: 100px; z-index: 2; padding: 8px 11px; background: #31363b; border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; box-shadow: 0 6px 18px rgba(0,0,0,0.45); font-size: 12px; line-height: 1.55; white-space: nowrap">
+      <div style="font-weight: 600">Light rain</div>
+      <div style="color: #c9d1d8">Wind: ↘ NW 14 km/h, gusts 32 km/h</div>
+      <div style="color: #c9d1d8">Rain: 1.5 mm</div>
+    </div>
   </section>
 
   <div style="display: flex; gap: 20px; padding: 16px 20px 18px 20px; flex-grow: 1; min-height: 0">

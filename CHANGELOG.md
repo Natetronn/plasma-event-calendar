@@ -104,6 +104,12 @@ last release was v76 (below). By Nathan Doyle (@Natetronn).
 * One rule for the buttons: actions that create something (New event, Add timer, New alarm,
   Start focus) sit at the left, and utilities (Clock, Refresh, Settings, Keep Open) at the
   right. Plasma Native's Clock button moved to the right side of its footer.
+* Weather: hover the forecast to see the wind (an arrow, the compass direction, the speed and
+  any gusts, in km/h, or in mph on imperial units) on every layout: the hourly columns and the
+  header on Today First, the day tiles on Plasma Native and Compact, and the Up next card. Rain
+  amounts follow your units too (inches on imperial, where they were always millimetres), and
+  Environment Canada's rain chance shows as a percentage instead of "mm". Environment Canada
+  doesn't publish wind, so it shows none.
 * New logo: an agenda page with colour-coded events, a sun and a rain cloud at its top corners
   and a tomato for Focus, in place of the plain calendar. The event colours and bars keep at
   least 3:1 contrast against the page. It is on the design boards, with a backup in
