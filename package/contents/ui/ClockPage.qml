@@ -7,6 +7,16 @@ ColumnLayout {
 	id: page
 	spacing: Kirigami.Units.largeSpacing
 
+	// 0 = Timers, 1 = Alarms; the popup's footer button follows it.
+	readonly property int currentIndex: switcher.currentIndex
+	function addNew() {
+		if (switcher.currentIndex === 0) {
+			timerList.openForm()
+		} else {
+			alarmsView.openForm()
+		}
+	}
+
 	SegmentedControl {
 		id: switcher
 		Layout.alignment: Qt.AlignHCenter
@@ -44,6 +54,7 @@ ColumnLayout {
 					Layout.fillWidth: true
 				}
 				TimerListView {
+					id: timerList
 					Layout.fillWidth: true
 				}
 				Item {

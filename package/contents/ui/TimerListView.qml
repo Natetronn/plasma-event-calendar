@@ -12,6 +12,12 @@ ColumnLayout {
 
 	property bool adding: false
 
+	// The popup footer's "Add timer" button calls this.
+	function openForm() {
+		adding = true
+		labelField.forceActiveFocus()
+	}
+
 	PlasmaComponents3.Label {
 		visible: timerListModel.timers.length > 0
 		Layout.topMargin: Kirigami.Units.largeSpacing
@@ -106,18 +112,6 @@ ColumnLayout {
 					PlasmaComponents3.ToolTip.delay: Kirigami.Units.toolTipDelay
 				}
 			}
-		}
-	}
-
-	PlasmaComponents3.Button {
-		visible: !view.adding
-		Layout.alignment: Qt.AlignHCenter
-		Layout.topMargin: Kirigami.Units.smallSpacing
-		icon.name: "list-add"
-		text: i18n("Add another timer")
-		onClicked: {
-			view.adding = true
-			labelField.forceActiveFocus()
 		}
 	}
 

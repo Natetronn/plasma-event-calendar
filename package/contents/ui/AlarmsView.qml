@@ -94,15 +94,6 @@ ColumnLayout {
 		}
 	}
 
-	PlasmaComponents3.Button {
-		visible: !view.adding
-		Layout.alignment: Qt.AlignHCenter
-		Layout.topMargin: Kirigami.Units.smallSpacing
-		icon.name: "list-add"
-		text: i18n("New alarm")
-		onClicked: view.openForm()
-	}
-
 	ColumnLayout {
 		visible: view.adding
 		Layout.fillWidth: true

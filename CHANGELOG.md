@@ -77,6 +77,8 @@ last release was v76 (below). By Nathan Doyle (@Natetronn).
   - Extra timers under the main one: a label and a length, start / pause, +1 minute, reset,
     delete. They keep running across restarting Plasma.
   - New Alarms section on the Layout page for the alarm sound.
+  - The footer's button follows the tab: "New event" on Agenda and Month, "Add timer" or
+    "New alarm" on the Clock tab.
 * Fix every notification failing on Plasma 6 (event reminders, "event starting", timer
   finished and the new alarms): the helper script's path came from `Plasmoid.file()`, which
   Plasma 6 no longer has. Also fix the extra time zones in the clock tooltip showing no time.

@@ -179,7 +179,7 @@ PopupBase {
 			}
 
 			// Clock: the timers and the alarms
-			ClockPage {}
+			ClockPage { id: clockPage }
 		}
 
 		// Footer: New event + when events were updated
@@ -187,12 +187,18 @@ PopupBase {
 			Layout.fillWidth: true
 			spacing: Kirigami.Units.smallSpacing
 
+			// "New event" on the agenda and month; "Add timer" / "New alarm" on the Clock tab.
 			PlasmaComponents3.Button {
+				readonly property bool onClock: popup.currentTab === 2
 				icon.name: "list-add"
-				text: i18n("New event")
+				text: !onClock ? i18n("New event") : clockPage.currentIndex === 0 ? i18n("Add timer") : i18n("New alarm")
 				onClicked: {
-					popup.currentTab = 0
-					agendaView.openNewEventForm(monthGrid.currentDate)
+					if (onClock) {
+						clockPage.addNew()
+					} else {
+						popup.currentTab = 0
+						agendaView.openNewEventForm(monthGrid.currentDate)
+					}
 				}
 			}
 
