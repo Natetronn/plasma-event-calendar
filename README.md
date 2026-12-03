@@ -14,8 +14,8 @@ This is a Plasma 6 port of [Chris Holland's](https://github.com/Zren/plasma-appl
 - **Three layouts**, picked in Configure → Layout:
   - **Plasma Native** (the default): the month and a 5-day forecast beside your agenda, with a
     footer for the clock (timers, alarms, focus), new events, refresh and settings
-  - **Today First**: today's date and weather up top, the next hours' forecast, then the month
-    and agenda
+  - **Today First**: today's date and weather up top, the next hours' forecast on a temperature
+    curve with the daily highs and lows underneath, then the month and agenda
   - **Compact**: one narrow column with Agenda, Month and Clock tabs, opening on an "Up next"
     card with your next event and today's weather
 - **Agenda**: your upcoming days at a glance, with start times, lengths, calendar colours and
@@ -94,7 +94,7 @@ listing is the original Plasma 5 version, not this port.) Or download the `.plas
 (use `-u` instead of `-i` to upgrade):
 
 ```sh
-kpackagetool6 -t Plasma/Applet -i plasma-event-calendar-v1.0.3.plasmoid
+kpackagetool6 -t Plasma/Applet -i plasma-event-calendar-v1.1.0.plasmoid
 ```
 
 Then add the widget as described above.

@@ -14,7 +14,7 @@ body:
     attributes:
       label: Widget version
       description: Right-click the clock → Configure Event Calendar… → About.
-      placeholder: "1.0.3"
+      placeholder: "1.1.0"
     validations:
       required: true
   - type: input

@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.1.0 - Dec 3 2026
+
+* Today First: the temperatures in the hourly strip now sit on a smooth curve, so you can see
+  at a glance whether it is warming or cooling. The curve follows the same hours as before and
+  uses a warm accent colour; hovering a column still shows the description, wind and rain.
+* Today First: a line under the hourly strip shows the high and low for today and the next four
+  days, each with a small icon and a tooltip with the description and wind.
+
 ## v1.0.3 - Dec 3 2026
 
 * The play button next to each sound on the settings page works again: it loads QtMultimedia
