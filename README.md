@@ -146,6 +146,10 @@ This port was developed with AI assistance (Claude Code) and tested by running i
 provided as-is, with no warranty (see the licence below): use it at your own risk. The translations
 were written by AI without a native-speaker review; corrections are welcome as issues.
 
+## Support
+
+The widget is free. If you find it useful and want to say thanks, you can [buy me a coffee on Ko-fi](https://ko-fi.com/natetronn). It's entirely optional.
+
 ## Credits
 
 Originally created by [Chris Holland](https://github.com/Zren/plasma-applet-eventcalendar)
