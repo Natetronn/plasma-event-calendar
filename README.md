@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/logo.svg" width="128" alt="Plasma Event Calendar logo"></p>
+<p align="center"><img src="assets/logo/logo.svg" width="128" alt="Plasma Event Calendar logo"></p>
 
 # Plasma Event Calendar
 
@@ -11,9 +11,11 @@ This is a Plasma 6 port of [Chris Holland's](https://github.com/Zren/plasma-appl
 
 ## Features
 
-- **Two layouts**, picked in Configure → Layout:
-  - **Standard**: the month and a 5-day forecast beside your agenda, with a toolbar for the
-    timer, new events, refresh and settings
+- **Three layouts**, picked in Configure → Layout:
+  - **Plasma-native** (the default): the month and a 5-day forecast beside your agenda, with a
+    footer for the timer, new events, refresh and settings
+  - **Today first**: today's date and weather up top, the next hours' forecast, then the month
+    and agenda
   - **Compact**: one narrow column with Agenda, Month and Timer tabs, opening on an "Up next"
     card with your next event and today's weather
 - **Agenda**: your upcoming days at a glance, with start times, lengths, calendar colours and
@@ -27,9 +29,13 @@ This is a Plasma 6 port of [Chris Holland's](https://github.com/Zren/plasma-appl
 
 ## Screenshots
 
-Standard layout:
+Plasma-native layout (the default):
 
-![Standard layout: the month and forecast beside the agenda](assets/screenshots/standard.png)
+![Plasma-native layout: the month and a 5-day forecast beside the agenda](assets/screenshots/plasma-native.png)
+
+Today-first layout:
+
+![Today-first layout: today's weather and the next hours above the month and agenda](assets/screenshots/today.png)
 
 Compact layout:
 
@@ -89,7 +95,7 @@ kpackagetool6 -t Plasma/Applet -r io.github.natetronn.eventcalendar
 ./pack.sh
 ```
 
-This creates `event-calendar-v<version>.plasmoid` from `package/`, using the version in
+This creates `plasma-event-calendar-v<version>.plasmoid` from `package/`, using the version in
 `package/metadata.json`, with the translations compiled in. It needs `jq`, `zip` and `msgfmt`
 (from gettext).
 

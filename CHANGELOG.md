@@ -62,6 +62,31 @@ last release was v76 (below). By Nathan Doyle (@Natetronn).
 * Weather: bring your own free OpenWeatherMap API key. The widget no longer ships the original
   author's key (every user's requests went through his account); the Weather page explains
   how to get one in a couple of minutes. Environment Canada still needs no key.
+* Weather: a free OpenWeatherMap key now gets a daily forecast. The 16-day daily endpoint
+  isn't on the free plan (it answers "401 Invalid API key"), so each day is built from the
+  free 5-day forecast instead. When there's no weather the popups now say why (not set up,
+  key not accepted yet, or the fetch error) instead of a "severe weather" icon.
+* Agenda: a Google Task with a blank title shows as "(No title)" instead of an empty row.
+* Agenda: with only a few events, they start at the top of the list instead of sitting at the bottom.
+* Settings clean-up:
+  - Calendar page: remove the month style options (borders, week numbers, event badges, today
+    style, corner radius, title format, "highlight current day"). The new month grid never
+    used them. "First day of the week" now applies to the popup's month, and the page also
+    holds the Plasma calendar plugins (holidays), moved from the Events page.
+  - General page is now **Clock**, with a note that it's for the panel clock. Scrolling over
+    the clock is a plain choice (nothing / change the volume / your own command), the old
+    `amixer` preset is gone, and the debugging note points at `journalctl` instead of
+    `~/.xsession-errors`.
+  - Agenda page: "Show overdue tasks under today" is now a setting (it was on, with no switch).
+  - Clock page: fewer knobs. The "Line 1" checkbox that couldn't be unticked, the misplaced
+    "Sans Serif" button, the HTML-styling presets and two paragraphs of jargon are gone; the
+    fixed height and Line 2 height sit under a collapsed "Size" heading.
+  - Layout page: each popup layout is a card with a picture of it, instead of a plain list.
+* Packaging: `pack.sh` no longer ships Python bytecode caches, and builds
+  `plasma-event-calendar-v<version>.plasmoid`. Drop the widget name's translations (they were
+  for "Event Calendar"; the new name now shows in every language).
+  - Drop about 35 unused settings from the config file's schema (leftovers of the old popup,
+    the old meteogram, and Google's old device-code login).
 * The widget is now called **Plasma Event Calendar** (in Add Widgets, menus and notifications).
 * Rename the project to plasma-event-calendar and the widget's ID to
   `io.github.natetronn.eventcalendar` (was `org.kde.plasma.eventcalendar`, which is KDE's

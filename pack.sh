@@ -18,7 +18,7 @@ if [ -z "$version" ] || [ -z "$id" ]; then
     exit 1
 fi
 
-out="$PWD/event-calendar-v$version.plasmoid"
+out="$PWD/plasma-event-calendar-v$version.plasmoid"
 rm -f "$out"  # zip would otherwise add to an existing archive
 
 # Work on a copy of package/, so compiled translations never end up in the source tree
@@ -34,6 +34,6 @@ for po in package/translate/*.po; do
 done
 
 # Everything except the translation sources and compiled QML caches
-(cd "$stage" && zip -qr "$out" . -x 'translate/*' '*.qmlc' '*.jsc')
+(cd "$stage" && zip -qr "$out" . -x 'translate/*' '*.qmlc' '*.jsc' '*/__pycache__/*')
 
 echo "Created $out"
