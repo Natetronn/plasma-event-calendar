@@ -106,7 +106,8 @@ last release was v76 (below). By Nathan Doyle (@Natetronn).
   right. Plasma Native's Clock button moved to the right side of its footer.
 * Weather: hover the forecast to see the wind (an arrow, the compass direction, the speed and
   any gusts, in km/h, or in mph on imperial units) on every layout: the hourly columns and the
-  header on Today First, the day tiles on Plasma Native and Compact, and the Up next card. Rain
+  header on Today First, the day tiles on Plasma Native and Compact, and the Up next card, which
+  also shows the wind as a line of its own. Rain
   amounts follow your units too (inches on imperial, where they were always millimetres), and
   Environment Canada's rain chance shows as a percentage instead of "mm". Environment Canada
   doesn't publish wind, so it shows none.

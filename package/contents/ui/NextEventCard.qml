@@ -191,6 +191,16 @@ Rectangle {
 					font: Kirigami.Theme.smallFont
 					elide: Text.ElideRight
 				}
+				// The wind, right on the card (it's also in the hover tooltip).
+				PlasmaComponents3.Label {
+					Layout.fillWidth: true
+					readonly property string wind: WeatherFormat.windText(card.weatherNow || card.todayForecast, Plasmoid.configuration.weatherUnits)
+					visible: wind !== ''
+					text: i18nc("label before the wind speed and direction", "Wind: %1", wind)
+					opacity: 0.65
+					font: Kirigami.Theme.smallFont
+					elide: Text.ElideRight
+				}
 			}
 
 			// Temperature over the next 12 hours.

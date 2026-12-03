@@ -17,8 +17,8 @@ design canvas ("Plasma Event Calendar — popup redesign directions" on claude.a
 | `Logo.dc.html` | The logo at 220 down to 16 px |
 
 The PNGs in `../screenshots/` are these renders, used by the README. They are design mock-ups
-with sample data, not captures of the running widget. The Today First, Plasma Native and
-Compact boards each show a wind tooltip.
+with sample data, not captures of the running widget. The Today First and Plasma Native
+boards show a wind tooltip, and the Compact board shows the wind line on its Up next card.
 
 `logo/` holds the logo's SVG source and PNGs at 512, 256, 128, 64 and 32 px; the copies the widget
 uses are `../logo/` and `package/contents/icons/logo.png`.
