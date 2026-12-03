@@ -13,6 +13,9 @@ ColumnLayout {
 		id: page
 		Layout.fillWidth: true
 		Layout.fillHeight: true
+		// Shrink to the panel instead of pushing the action button out of the frame.
+		Layout.minimumHeight: 0
+		Layout.preferredHeight: 0
 	}
 
 	// The Focus page has its own Start / Pause button.
@@ -20,13 +23,13 @@ ColumnLayout {
 		visible: page.currentIndex !== 2
 		Layout.fillWidth: true
 
+		Item {
+			Layout.fillWidth: true
+		}
 		PlasmaComponents3.Button {
 			icon.name: page.footerIcon
 			text: page.footerText
 			onClicked: page.footerAction()
-		}
-		Item {
-			Layout.fillWidth: true
 		}
 	}
 }

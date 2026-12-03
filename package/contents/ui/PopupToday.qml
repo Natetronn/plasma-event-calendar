@@ -231,7 +231,7 @@ PopupBase {
 		parent: popup
 		property double closedAt: 0
 		width: Kirigami.Units.gridUnit * 21
-		height: Kirigami.Units.gridUnit * 16
+		height: Kirigami.Units.gridUnit * 18
 		padding: Kirigami.Units.largeSpacing
 		closePolicy: QQC2.Popup.CloseOnEscape | QQC2.Popup.CloseOnPressOutside
 		onAboutToShow: {

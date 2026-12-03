@@ -8,6 +8,10 @@ ColumnLayout {
 	id: view
 	spacing: Kirigami.Units.largeSpacing
 
+	// Smaller type when the panel is short, so nothing runs out of the frame.
+	Layout.minimumHeight: 0
+	readonly property real fit: Math.max(0.55, Math.min(1, height / (Kirigami.Units.gridUnit * 14)))
+
 	readonly property color phaseColor: pomodoroModel.phase === 'focus' ? Kirigami.Theme.highlightColor : Kirigami.Theme.positiveTextColor
 
 	// fillWidth too: without one child that can grow, the column stops at its widest child
@@ -24,7 +28,7 @@ ColumnLayout {
 	PlasmaComponents3.Label {
 		Layout.alignment: Qt.AlignHCenter
 		text: timerModel.formatTimer(pomodoroModel.secondsLeft)
-		font.pixelSize: Math.round(Kirigami.Theme.defaultFont.pixelSize * 4)
+		font.pixelSize: Math.round(Kirigami.Theme.defaultFont.pixelSize * 4 * view.fit)
 		font.features: { "tnum": 1 }
 		opacity: pomodoroModel.state === 'paused' ? 0.55 : 1
 	}
@@ -55,7 +59,7 @@ ColumnLayout {
 
 	RowLayout {
 		Layout.alignment: Qt.AlignHCenter
-		Layout.topMargin: Kirigami.Units.largeSpacing
+		Layout.topMargin: Math.round(Kirigami.Units.largeSpacing * view.fit)
 		spacing: Kirigami.Units.smallSpacing
 
 		PlasmaComponents3.Button {
