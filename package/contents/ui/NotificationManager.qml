@@ -7,8 +7,8 @@ import org.kde.notification
 //   appIcon      icon name
 //   summary      title
 //   body         text (a small subset of HTML, as Plasma's notifications allow)
-//   soundFile    path or file:// URL of a sound (played by Plasma, so Do Not Disturb mutes it),
-//                or the name of a sound from the sound theme
+//   soundFile    path or file:// URL of a sound. It plays until it ends or the notification is
+//                answered or closed, and stays silent while Do Not Disturb mutes sounds.
 //   expireTimeout 0 keeps it until it's answered
 //   actions      ['id,Label', ...] buttons
 // callback(actionId) is called once: with the clicked button's id, or 'closed'. notify() returns
@@ -27,6 +27,14 @@ QtObject {
 
 			property var callback: null
 			property bool settled: false
+			property var sound: null
+
+			// A button or a click on the notification answers it: report that and take it away
+			// at once, rather than leaving it to Plasma.
+			function answer(actionId) {
+				settle(actionId)
+				close()
+			}
 
 			// Reports the outcome once, then frees the notification.
 			function settle(actionId) {
@@ -46,6 +54,15 @@ QtObject {
 			componentName: notificationManager.componentName
 			eventId: notificationManager.eventId
 			onClosed: {
+				try {
+					// (Already gone if the sound played to its end.)
+					if (sound) {
+						sound.stop()
+						sound.destroy()
+					}
+				} catch (e) {
+				}
+				sound = null
 				settle('closed')
 				destroy()
 			}
@@ -54,6 +71,48 @@ QtObject {
 
 	property Component actionComponent: Component {
 		NotificationAction {}
+	}
+
+	// Plasma can play a sound named in a notification, but it can't be stopped when the
+	// notification is answered, so the sound is played here. QtMultimedia and Plasma's
+	// notification settings are loaded only when a sound is wanted; where either is missing
+	// this falls back to Plasma playing the sound.
+	property var notificationSettings: null
+
+	function soundsMuted() {
+		try {
+			if (!notificationSettings) {
+				notificationSettings = Qt.createQmlObject(
+					'import org.kde.notificationmanager as NM\nNM.Settings {}',
+					notificationManager, 'NotificationSettings')
+			}
+			var until = notificationSettings.notificationsInhibitedUntil
+			return !!notificationSettings.notificationSoundsInhibited
+				|| !!notificationSettings.notificationsInhibitedByApplication
+				|| (until instanceof Date && !isNaN(until) && until.getTime() > Date.now())
+		} catch (e) {
+			return false
+		}
+	}
+
+	// Starts the sound and returns its player; null when it can't be played here.
+	function playSound(path) {
+		try {
+			var player = Qt.createQmlObject(
+				'import QtQuick\nimport QtMultimedia\n'
+				+ 'MediaPlayer {\n'
+				+ '  audioOutput: AudioOutput {}\n'
+				+ '  onMediaStatusChanged: if (mediaStatus === MediaPlayer.EndOfMedia'
+				+ ' || mediaStatus === MediaPlayer.InvalidMedia) destroy()\n'
+				+ '}',
+				notificationManager, 'NotificationSound')
+			player.source = 'file://' + path
+			player.play()
+			return player
+		} catch (e) {
+			console.log('[eventcalendar] could not play a sound: ' + e)
+			return null
+		}
 	}
 
 	function notify(args, callback) {
@@ -77,9 +136,16 @@ QtObject {
 			hints['x-kde-display-appname'] = args.appName
 		}
 		var sound = args.sound || args.soundFile
-		if (sound) {
+		if (sound && !soundsMuted()) {
 			sound = ('' + sound).replace(/^file:\/\//, '')
-			hints[sound.indexOf('/') === 0 ? 'sound-file' : 'sound-name'] = sound
+			if (sound.indexOf('/') === 0) {
+				n.sound = playSound(sound)
+				if (!n.sound) {
+					hints['sound-file'] = sound
+				}
+			} else {
+				hints['sound-name'] = sound
+			}
 		}
 		n.hints = hints
 
@@ -94,10 +160,15 @@ QtObject {
 			var id = parts.shift()
 			var label = parts.join(',')
 			var action = actionComponent.createObject(n, { label: label })
-			action.activated.connect(n.settle.bind(n, id))
+			action.activated.connect(n.answer.bind(n, id))
 			list.push(action)
 		}
 		n.actions = list
+
+		// Clicking the notification itself
+		var defaultAction = actionComponent.createObject(n, { label: '' })
+		defaultAction.activated.connect(n.answer.bind(n, 'default'))
+		n.defaultAction = defaultAction
 
 		n.sendEvent()
 		return n

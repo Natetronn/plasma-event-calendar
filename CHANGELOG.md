@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.0.2 - Dec 3 2026
+
+* Alarm and timer sounds stop as soon as you answer or close the notification (Dismiss, Snooze,
+  Repeat, or a click on it), instead of playing to the end. The widget now plays the sound
+  itself, and stays silent while Do Not Disturb is on.
+* Clicking a notification, or a button on it, closes it straight away.
+
 ## v1.0.1 - Dec 3 2026
 
 * Notifications (event reminders, timers, alarms and Focus) now go through Plasma's own
