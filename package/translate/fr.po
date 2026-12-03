@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: eventcalendar\n"
 "Report-Msgid-Bugs-To: https://github.com/Natetronn/plasma-event-calendar\n"
-"POT-Creation-Date: 2026-11-30 01:56-0800\n"
+"POT-Creation-Date: 2026-12-03 09:57-0800\n"
 "PO-Revision-Date: 2019-10-30 13:29+0900\n"
 "Last-Translator: Mathieu Provençal <mth.provencal@gmail.com>\n"
 "Language-Team: French <LL@li.org>\n"
@@ -20,8 +20,8 @@ msgstr ""
 
 #: ../metadata.json ../contents/ui/AgendaView.qml
 #: ../contents/ui/UpcomingEvents.qml
-msgid "Event Calendar"
-msgstr "Calendrier des événements"
+msgid "Plasma Event Calendar"
+msgstr ""
 
 #: ../metadata.json
 msgid ""
@@ -29,8 +29,8 @@ msgid ""
 msgstr ""
 
 #: ../contents/config/config.qml
-msgid "General"
-msgstr "Général"
+msgid "Clock"
+msgstr "Horloge"
 
 #: ../contents/config/config.qml
 msgid "Layout"
@@ -44,19 +44,15 @@ msgstr "Fuseaux horaires"
 msgid "Calendar"
 msgstr "Calendrier"
 
-#: ../contents/config/config.qml
+#: ../contents/config/config.qml ../contents/ui/PopupCompact.qml
 msgid "Agenda"
 msgstr "Agenda"
 
-#: ../contents/config/config.qml
+#: ../contents/config/config.qml ../contents/ui/config/ConfigAgenda.qml
 msgid "Events"
 msgstr "Événements"
 
-#: ../contents/config/config.qml ../contents/ui/config/ConfigEvents.qml
-msgid "ICalendar (.ics)"
-msgstr ""
-
-#: ../contents/config/config.qml ../contents/ui/config/ConfigEvents.qml
+#: ../contents/config/config.qml
 msgid "Google Calendar"
 msgstr "Google Calendar"
 
@@ -74,7 +70,46 @@ msgid "All Day"
 msgstr "Toute la journée"
 
 #: ../contents/ui/AgendaEventItem.qml
-msgid "Hangout"
+msgid "Video call"
+msgstr ""
+
+#: ../contents/ui/AgendaEventItem.qml
+msgid "All day"
+msgstr ""
+
+#: ../contents/ui/AgendaEventItem.qml
+msgctxt "event continues from an earlier day"
+msgid "Continues"
+msgstr ""
+
+#: ../contents/ui/AgendaEventItem.qml
+msgctxt "event is happening now"
+msgid "now"
+msgstr ""
+
+#: ../contents/ui/AgendaEventItem.qml
+msgctxt "event starts in %1 minutes"
+msgid "in %1 min"
+msgstr ""
+
+#: ../contents/ui/AgendaEventItem.qml
+msgctxt "event starts in %1 hours"
+msgid "in %1 h"
+msgstr ""
+
+#: ../contents/ui/AgendaEventItem.qml
+msgid "%1 day"
+msgid_plural "%1 days"
+msgstr[0] ""
+msgstr[1] ""
+
+#: ../contents/ui/AgendaEventItem.qml
+msgctxt "join a video call"
+msgid "Join"
+msgstr ""
+
+#: ../contents/ui/AgendaEventItem.qml
+msgid "Join %1"
 msgstr ""
 
 #: ../contents/ui/AgendaEventItem.qml ../contents/ui/AgendaTaskItem.qml
@@ -94,19 +129,71 @@ msgid "Edit in browser"
 msgstr "Modifier dans le navigateur"
 
 #: ../contents/ui/AgendaListItem.qml
-msgctxt "agenda date format line 1"
-msgid "MMM d"
-msgstr "MMM d"
+msgctxt "agenda day heading date format"
+msgid "dddd d MMMM"
+msgstr ""
 
 #: ../contents/ui/AgendaListItem.qml
-msgctxt "agenda date format line 2"
-msgid "ddd"
-msgstr "ddd"
+msgctxt "agenda heading for today, %1 = date"
+msgid "Today · %1"
+msgstr ""
+
+#: ../contents/ui/AgendaListItem.qml
+msgctxt "agenda heading for tomorrow, %1 = date"
+msgid "Tomorrow · %1"
+msgstr ""
+
+#: ../contents/ui/AgendaListItem.qml ../contents/ui/ForecastRow.qml
+#: ../contents/ui/MonthGrid.qml
+msgid "Today"
+msgstr ""
+
+#: ../contents/ui/AgendaListItem.qml ../contents/ui/NextEventCard.qml
+msgid "Tomorrow"
+msgstr ""
+
+#: ../contents/ui/AgendaListItem.qml
+msgctxt "agenda day heading short date, with weekday"
+msgid "ddd d MMM"
+msgstr ""
+
+#: ../contents/ui/AgendaListItem.qml
+msgctxt "agenda day heading short date"
+msgid "d MMM"
+msgstr ""
+
+#: ../contents/ui/AgendaListItem.qml
+msgid "Nothing scheduled"
+msgstr ""
+
+#: ../contents/ui/AgendaTaskItem.qml
+msgctxt "task due date"
+msgid "due today"
+msgstr ""
+
+#: ../contents/ui/AgendaTaskItem.qml
+msgctxt "task due date, %1 = date"
+msgid "due %1"
+msgstr ""
 
 #: ../contents/ui/AgendaTaskItem.qml ../contents/ui/LocaleFuncs.js
 msgctxt "short month+date format"
 msgid "MMM d"
 msgstr "MMM d"
+
+#: ../contents/ui/AgendaTaskItem.qml
+msgctxt "task with no title"
+msgid "(No title)"
+msgstr ""
+
+#: ../contents/ui/AgendaTaskItem.qml
+msgctxt "a task, %1 = due date text"
+msgid "Task · %1"
+msgstr ""
+
+#: ../contents/ui/AgendaTaskItem.qml
+msgid "Task"
+msgstr ""
 
 #: ../contents/ui/calendars/CalendarManager.qml
 msgctxt "event with no summary"
@@ -160,262 +247,114 @@ msgid "Too many web requests. Will try again soon."
 msgstr ""
 
 #: ../contents/ui/config/ConfigAgenda.qml
-msgid "Show agenda"
-msgstr "Afficher l'agenda"
+msgid "Text"
+msgstr "Texte"
 
 #: ../contents/ui/config/ConfigAgenda.qml
-msgid "Font Size:"
-msgstr "Taille de Police:"
+msgid "Font size:"
+msgstr ""
 
 #: ../contents/ui/config/ConfigAgenda.qml
 #: ../contents/ui/config/ConfigGeneral.qml
-#: ../contents/ui/config/ConfigLayout.qml
 msgid "px"
 msgstr "px"
 
 #: ../contents/ui/config/ConfigAgenda.qml
-msgid " (0px = <b>System Settings > Fonts > General</b>)"
-msgstr " (0px = <b>Configuration système > Police > Général</b>)"
-
-#: ../contents/ui/config/ConfigAgenda.qml
-msgid "Weather Icon"
-msgstr "Icône de météo"
-
-#: ../contents/ui/config/ConfigAgenda.qml
-msgid "Icon Outline"
-msgstr "Contour d'icône"
-
-#: ../contents/ui/config/ConfigAgenda.qml
-msgid "Weather Text"
-msgstr "Texte de la météo"
-
-#: ../contents/ui/config/ConfigAgenda.qml
-msgid "Position:"
-msgstr "Position:"
-
-#: ../contents/ui/config/ConfigAgenda.qml
-msgid "Left"
-msgstr "Gauche"
-
-#: ../contents/ui/config/ConfigAgenda.qml
-msgid "Right"
-msgstr "Droite"
-
-#: ../contents/ui/config/ConfigAgenda.qml
-msgid "Click Weather:"
-msgstr "Cliquer sur la météo:"
-
-#: ../contents/ui/config/ConfigAgenda.qml
-msgid "Open City Forecast In Browser"
-msgstr "Ouvrir le navigateur pour afficher les prévisions"
-
-#: ../contents/ui/config/ConfigAgenda.qml
-#: ../contents/ui/config/ConfigCalendar.qml
-msgid "Click Date:"
-msgstr "Cliquer sur la date:"
-
-#: ../contents/ui/config/ConfigAgenda.qml
-msgid "Open New Event In Browser"
-msgstr "Ouvrir un nouvel événement dans le navigateur"
-
-#: ../contents/ui/config/ConfigAgenda.qml
-msgid "Open New Event Form"
-msgstr "Ouvrir un nouveau formulaire d'événement"
-
-#: ../contents/ui/config/ConfigAgenda.qml
-msgid "Event description"
-msgstr "Description de l'événement"
-
-#: ../contents/ui/config/ConfigAgenda.qml
-msgid "Hide 'All Day' text"
+msgid "(0px = System Settings → Fonts → General)"
 msgstr ""
 
 #: ../contents/ui/config/ConfigAgenda.qml
-msgid "Google Hangouts link"
-msgstr "Lien Google Hangouts"
-
-#: ../contents/ui/config/ConfigAgenda.qml
-msgid "Click Event:"
-msgstr "Cliquer sur l'événement:"
-
-#: ../contents/ui/config/ConfigAgenda.qml
-msgid "Open Event In Browser"
-msgstr "Ouverture de l'événement dans le navigateur"
-
-#: ../contents/ui/config/ConfigAgenda.qml
-msgid "Show multi-day events:"
-msgstr "Afficher les événements qui s'étalent sur plusieurs jours:"
-
-#: ../contents/ui/config/ConfigAgenda.qml
-msgid "On all days"
-msgstr "Tous les jours"
-
-#: ../contents/ui/config/ConfigAgenda.qml
-msgid "Only on the first and current day"
-msgstr "Seulement le premier et pour la journée en cours"
-
-#: ../contents/ui/config/ConfigAgenda.qml
-msgid "Remember selected calendar in New Event Form"
-msgstr ""
-"Se souvenir du calendrier sélectionné lors de la création d'un nouvel "
-"événement"
-
-#: ../contents/ui/config/ConfigAgenda.qml
-msgid "Current Month"
-msgstr "Mois en cours"
-
-#: ../contents/ui/config/ConfigAgenda.qml
-msgid "Always show next 14 days"
-msgstr "Toujours afficher les 14 prochains jours"
-
-#: ../contents/ui/config/ConfigAgenda.qml
-msgid "Hide completed events"
-msgstr "Cacher les événements complétés"
-
-#: ../contents/ui/config/ConfigAgenda.qml
-msgid "Show all events of the current day (including completed events)"
-msgstr ""
-"Afficher tous les événements de la journée (incluant les événements "
-"complétés)"
-
-#: ../contents/ui/config/ConfigAgenda.qml
-#: ../contents/ui/config/ConfigWeather.qml
-msgid "Colors"
-msgstr "Couleurs"
-
-#: ../contents/ui/config/ConfigAgenda.qml
-msgid "In Progress"
-msgstr "En cours"
-
-#: ../contents/ui/config/ConfigAgenda.qml
-msgid "Day Spacing:"
+msgid "Show event descriptions"
 msgstr ""
 
 #: ../contents/ui/config/ConfigAgenda.qml
-msgid "Event Spacing:"
+msgid "Hide the details line under all-day events"
+msgstr ""
+
+#: ../contents/ui/config/ConfigAgenda.qml
+msgid "Show video call links (Google Meet)"
+msgstr ""
+
+#: ../contents/ui/config/ConfigAgenda.qml
+msgid "Multi-day events:"
+msgstr ""
+
+#: ../contents/ui/config/ConfigAgenda.qml
+msgid "Show on every day"
+msgstr ""
+
+#: ../contents/ui/config/ConfigAgenda.qml
+msgid "Show on the first day and today"
+msgstr ""
+
+#: ../contents/ui/config/ConfigAgenda.qml
+msgid "Show overdue tasks under today"
+msgstr ""
+
+#: ../contents/ui/config/ConfigAgenda.qml
+msgid "New event form remembers the last calendar used"
+msgstr ""
+
+#: ../contents/ui/config/ConfigAgenda.qml
+msgid "Spacing and Colors"
+msgstr ""
+
+#: ../contents/ui/config/ConfigAgenda.qml
+msgid "Between days:"
+msgstr ""
+
+#: ../contents/ui/config/ConfigAgenda.qml
+msgid "Between events:"
+msgstr ""
+
+#: ../contents/ui/config/ConfigAgenda.qml
+msgid "Event in progress:"
+msgstr ""
+
+#: ../contents/ui/config/ConfigCalendar.qml ../contents/ui/PopupCompact.qml
+msgid "Month"
 msgstr ""
 
 #: ../contents/ui/config/ConfigCalendar.qml
-msgid "Show calendar"
-msgstr "Afficher le calendrier"
-
-#: ../contents/ui/config/ConfigCalendar.qml
-msgid "Scroll to event in Agenda"
-msgstr "Défiler jusqu'à l'événement dans l'agenda"
-
-#: ../contents/ui/config/ConfigCalendar.qml
-msgid "Double-click on Date:"
-msgstr "Double-cliquer sur la date:"
-
-#: ../contents/ui/config/ConfigCalendar.qml
-msgid "New Google Calendar Event (Web Browser)"
+msgid "First day of the week:"
 msgstr ""
 
 #: ../contents/ui/config/ConfigCalendar.qml
-msgid "Do Nothing"
+msgid "Follow my language and region settings"
 msgstr ""
 
 #: ../contents/ui/config/ConfigCalendar.qml
-#: ../contents/ui/config/ConfigWeather.qml
-msgid "Style"
-msgstr "Style"
-
-#: ../contents/ui/config/ConfigCalendar.qml
-msgid "Current Month Title:"
-msgstr ""
-
-#: ../contents/ui/config/ConfigCalendar.qml ../contents/ui/MonthView.qml
-msgctxt "calendar title format for current month"
-msgid "MMMM d, yyyy"
-msgstr "d MMMM yyyy"
-
-#: ../contents/ui/config/ConfigCalendar.qml
-msgid "Show Borders"
-msgstr "Afficher les contours"
-
-#: ../contents/ui/config/ConfigCalendar.qml
-msgid "Show Week Numbers"
-msgstr "Afficher les numéros de semaine"
-
-#: ../contents/ui/config/ConfigCalendar.qml
-msgid "Highlight Current Day / Week"
+msgid "Double-clicking a day:"
 msgstr ""
 
 #: ../contents/ui/config/ConfigCalendar.qml
-msgid "First day of week:"
-msgstr "Premier jour de la semaine:"
+msgid "Starts a new event in Google Calendar (opens your browser)"
+msgstr ""
 
 #: ../contents/ui/config/ConfigCalendar.qml
-msgid "Default"
-msgstr "Défaut"
-
-#: ../contents/ui/config/ConfigCalendar.qml
-msgid "Event Badge:"
-msgstr "Badge d'événement:"
-
-#: ../contents/ui/config/ConfigCalendar.qml
-msgid "Theme"
-msgstr "Thème"
-
-#: ../contents/ui/config/ConfigCalendar.qml
-msgid "Dots (3 Maximum)"
-msgstr "Points (maximum 3)"
-
-#: ../contents/ui/config/ConfigCalendar.qml
-msgid "Bottom Bar (Event Color)"
-msgstr "Barre inférieure (couleur d'événement)"
-
-#: ../contents/ui/config/ConfigCalendar.qml
-msgid "Bottom Bar (Highlight)"
-msgstr "Barre inférieure (surlignée)"
-
-#: ../contents/ui/config/ConfigCalendar.qml
-msgid "Count"
-msgstr "Compteur"
-
-#: ../contents/ui/config/ConfigCalendar.qml
-msgid "Radius:"
-msgstr "Rayon:"
-
-#: ../contents/ui/config/ConfigCalendar.qml
-msgid "Selected:"
-msgstr "Sélectionné:"
-
-#: ../contents/ui/config/ConfigCalendar.qml
-msgid "Solid Color (Highlight)"
-msgstr "Couleur unie (surlignée)"
-
-#: ../contents/ui/config/ConfigCalendar.qml
-msgid "Today:"
-msgstr "Aujourd'hui"
-
-#: ../contents/ui/config/ConfigCalendar.qml
-msgid "Solid Color (Inverted)"
-msgstr "Couleur unie (inversée)"
-
-#: ../contents/ui/config/ConfigCalendar.qml
-msgid "Big Number"
-msgstr "Grand nombre"
-
-#: ../contents/ui/config/ConfigEvents.qml
-msgid "Event Calendar Plugins"
-msgstr "Plugins du calendrier d'événement"
-
-#: ../contents/ui/config/ConfigEvents.qml
-msgid "Plasma Calendar Plugins"
-msgstr "Plugins du Calendrier Plasma"
-
-#: ../contents/ui/config/ConfigEvents.qml
 #: ../contents/ui/config/ConfigGeneral.qml
-msgid "Misc"
-msgstr "Divers"
+msgid "Does nothing"
+msgstr ""
+
+#: ../contents/ui/config/ConfigCalendar.qml
+msgid "Calendar sources"
+msgstr ""
+
+#: ../contents/ui/config/ConfigCalendar.qml
+msgid ""
+"Google Calendar and Google Tasks are set up on the Google Calendar page. "
+"Plasma's own calendar plugins, such as holidays:"
+msgstr ""
 
 #: ../contents/ui/config/ConfigEvents.qml
-msgid "Refresh events every: "
-msgstr "Rafraîchir les événements toutes les: "
+msgid "Updates"
+msgstr ""
 
 #: ../contents/ui/config/ConfigEvents.qml
-#: ../contents/ui/config/ConfigWeather.qml
+msgid "Check for new events every:"
+msgstr ""
+
+#: ../contents/ui/config/ConfigEvents.qml
 msgctxt "Polling interval in minutes"
 msgid "min"
 msgstr "min"
@@ -425,41 +364,26 @@ msgid "Notifications"
 msgstr "Notifications"
 
 #: ../contents/ui/config/ConfigEvents.qml
-msgid "Event Reminder"
+msgid "Remind me before events"
 msgstr ""
 
 #: ../contents/ui/config/ConfigEvents.qml
-msgid "Event Starting"
-msgstr "L'événement commence"
-
-#: ../contents/ui/config/ConfigGeneral.qml
-msgid "Widgets"
-msgstr "Widgets"
-
-#: ../contents/ui/config/ConfigGeneral.qml
-msgid ""
-"Show/Hide widgets above the calendar. Toggle Agenda/Calendar on their "
-"respective tabs."
+msgctxt "minutes"
+msgid "min"
 msgstr ""
-"Afficher/Masquer les widgets au-dessus du calendrier. Basculer entre Agenda/"
-"Calendrier sur leurs onglets respectifs."
+
+#: ../contents/ui/config/ConfigEvents.qml
+msgctxt "remind this many minutes before the event"
+msgid "before the event"
+msgstr ""
+
+#: ../contents/ui/config/ConfigEvents.qml
+msgid "Notify me when an event starts"
+msgstr ""
 
 #: ../contents/ui/config/ConfigGeneral.qml
-msgid "Meteogram"
-msgstr "Météogramme"
-
-#: ../contents/ui/config/ConfigGeneral.qml ../contents/ui/TimerModel.qml
-msgid "Timer"
-msgstr "Minuterie"
-
-#: ../contents/ui/config/ConfigGeneral.qml
-#: ../contents/ui/lib/ConfigNotification.qml
-msgid "SFX:"
-msgstr "SFX:"
-
-#: ../contents/ui/config/ConfigGeneral.qml
-msgid "Clock"
-msgstr "Horloge"
+msgid "These settings are for the clock shown when the widget is in a panel."
+msgstr ""
 
 #: ../contents/ui/config/ConfigGeneral.qml
 msgid "Time Format"
@@ -470,35 +394,8 @@ msgid "Time Format Documentation"
 msgstr ""
 
 #: ../contents/ui/config/ConfigGeneral.qml
-msgid ""
-"The default font for the Breeze theme is Noto Sans which is hard to read "
-"with small text. Try using the Sans Serif font if you find the text too "
-"small when adding a second line."
-msgstr ""
-"La police qu'utilise Breeze par défaut est Noto Sans, mais les petits "
-"caractères sont difficiles à lire. Essayer Sans Serif si la deuxième ligne "
-"paraît illisible."
-
-#: ../contents/ui/config/ConfigGeneral.qml
-msgid ""
-"You can also use %1 or %2 to style a section. Note the single quotes around "
-"the tags are used to bypass the time format."
-msgstr ""
-"Vous pouvez également utiliser %1 ou %2 pour styliser la section. Notez que "
-"l'utilisation de guillemets simples autour des balises est utilisée pour "
-"contourner le format horaire."
-
-#: ../contents/ui/config/ConfigGeneral.qml
 msgid "Font:"
 msgstr "Police"
-
-#: ../contents/ui/config/ConfigGeneral.qml
-msgid "Fixed Clock Height: "
-msgstr "Aujuster la hauteur de l'horloge: "
-
-#: ../contents/ui/config/ConfigGeneral.qml
-msgid " (0px = scale to fit)"
-msgstr " (0px = adapter à l'échelle)"
 
 #: ../contents/ui/config/ConfigGeneral.qml
 msgid "Line 1:"
@@ -517,56 +414,62 @@ msgid "Line 2:"
 msgstr "Ligne 2"
 
 #: ../contents/ui/config/ConfigGeneral.qml
-msgid "Height:"
-msgstr "Hauteur:"
+msgid "Size"
+msgstr ""
 
 #: ../contents/ui/config/ConfigGeneral.qml
-msgid "Mouse Wheel"
-msgstr "Molette de la souris"
+msgid "Fixed clock height:"
+msgstr ""
 
 #: ../contents/ui/config/ConfigGeneral.qml
-msgid "Run Commands"
-msgstr "Exécuter"
+msgid "(0px = scale to fit)"
+msgstr ""
 
 #: ../contents/ui/config/ConfigGeneral.qml
-msgid "Scroll Up:"
-msgstr "Défiler vers le haut:"
+msgid "Line 2 height:"
+msgstr ""
 
 #: ../contents/ui/config/ConfigGeneral.qml
-msgid "Scroll Down:"
-msgstr "Défiler vers le bas:"
+msgid "Scrolling over the clock"
+msgstr ""
 
 #: ../contents/ui/config/ConfigGeneral.qml
-msgid "Volume (No UI) (amixer)"
-msgstr "Volume (sans notification) (amixer)"
+msgid "Changes the volume (with Plasma's on-screen display)"
+msgstr ""
 
 #: ../contents/ui/config/ConfigGeneral.qml
-msgid "Volume (UI) (qdbus)"
-msgstr "Volume (avec notification) (qdbus)"
+msgid "Runs a command of your own"
+msgstr ""
 
 #: ../contents/ui/config/ConfigGeneral.qml
-msgid "Desktop Widget: Show background"
-msgstr "Widget de bureau: Afficher le fond d'écran"
+msgid "Scroll up:"
+msgstr ""
 
 #: ../contents/ui/config/ConfigGeneral.qml
-msgid "Debugging"
-msgstr "Débogage"
+msgid "Scroll down:"
+msgstr ""
 
 #: ../contents/ui/config/ConfigGeneral.qml
-msgid "Debugging will log sensitive information to:"
-msgstr "L'information est inscrite dans:"
+msgid "Troubleshooting"
+msgstr ""
 
 #: ../contents/ui/config/ConfigGeneral.qml
-msgid "Enable Debugging"
-msgstr "Activer le débogage"
+msgid ""
+"Debug logging can record sensitive information, such as calendar details. "
+"Read it with %1."
+msgstr ""
+
+#: ../contents/ui/config/ConfigGeneral.qml
+msgid "Log debugging details"
+msgstr ""
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid "Login"
 msgstr "Connexion"
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
-msgid "Currently Synched."
-msgstr "Synchronisé"
+msgid "Logged in. Your calendars sync automatically."
+msgstr ""
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid "Logout"
@@ -579,8 +482,12 @@ msgstr ""
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid ""
-"Google no longer allows widgets to share one login client, so you need your "
-"own (free). Follow these steps in order:"
+"Google requires each user to have their own (free) login client. Set one up "
+"once in Google Cloud, then paste its Client ID and Client Secret below."
+msgstr ""
+
+#: ../contents/ui/config/ConfigGoogleCalendar.qml
+msgid "Setup steps in Google Cloud (about 5 minutes)"
 msgstr ""
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
@@ -654,10 +561,6 @@ msgid "Eg: GOCSPX-..."
 msgstr ""
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
-msgid "8. Login:"
-msgstr ""
-
-#: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid "Waiting for browser…"
 msgstr ""
 
@@ -670,11 +573,11 @@ msgid "(fill in the Client ID and Client Secret above first)"
 msgstr ""
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
-#: ../contents/ui/config/ConfigICal.qml
 msgid "Calendars"
 msgstr "Calendriers"
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
+#: ../contents/ui/PopupStandard.qml
 msgid "Refresh"
 msgstr "Rafraîchir"
 
@@ -702,32 +605,69 @@ msgstr ""
 msgid "Hide \"This event was added from Goals in Google Calendar\" description"
 msgstr ""
 
-#: ../contents/ui/config/ConfigICal.qml
-msgid "Add Calendar"
-msgstr "Ajouter un calendrier"
-
-#: ../contents/ui/config/ConfigICal.qml
-msgid "New Calendar"
-msgstr "Nouveau calendrier"
-
-#: ../contents/ui/config/ConfigICal.qml
-msgid "Calendar Label"
-msgstr "Étiquette"
-
-#: ../contents/ui/config/ConfigICal.qml
-msgid "Browse"
-msgstr "Naviguer"
-
-#: ../contents/ui/config/ConfigICal.qml
-msgid "iCalendar (*.ics)"
-msgstr "iCalendar (*.ics)"
-
 #: ../contents/ui/config/ConfigLayout.qml
-msgid "Calendar to the left of the Agenda (Two Columns)"
+msgid "Popup layout"
 msgstr ""
 
 #: ../contents/ui/config/ConfigLayout.qml
-msgid "Agenda below the Calendar (Single Column)"
+msgid "Plasma-native"
+msgstr ""
+
+#: ../contents/ui/config/ConfigLayout.qml
+msgid "The month and a 5-day forecast beside the agenda"
+msgstr ""
+
+#: ../contents/ui/config/ConfigLayout.qml
+msgid "Today first"
+msgstr ""
+
+#: ../contents/ui/config/ConfigLayout.qml
+msgid "Today's date and weather, the next hours, then the month and agenda"
+msgstr ""
+
+#: ../contents/ui/config/ConfigLayout.qml
+msgid "Compact"
+msgstr ""
+
+#: ../contents/ui/config/ConfigLayout.qml
+msgid "One narrow column with Agenda, Month and Timer tabs"
+msgstr ""
+
+#: ../contents/ui/config/ConfigLayout.qml
+msgid ""
+"Plasma remembers the popup's size. If a layout opens at an awkward size, "
+"drag its edge once to resize it."
+msgstr ""
+
+#: ../contents/ui/config/ConfigLayout.qml
+msgid "Show in the popup"
+msgstr ""
+
+#: ../contents/ui/config/ConfigLayout.qml
+msgid "Weather forecast"
+msgstr ""
+
+#: ../contents/ui/config/ConfigLayout.qml ../contents/ui/PopupCompact.qml
+#: ../contents/ui/PopupStandard.qml ../contents/ui/PopupToday.qml
+#: ../contents/ui/TimerModel.qml
+msgid "Timer"
+msgstr "Minuterie"
+
+#: ../contents/ui/config/ConfigLayout.qml
+#: ../contents/ui/lib/ConfigNotification.qml
+msgid "Sound:"
+msgstr ""
+
+#: ../contents/ui/config/ConfigLayout.qml
+msgid "Desktop widget"
+msgstr ""
+
+#: ../contents/ui/config/ConfigLayout.qml
+msgid "Show a background when placed on the desktop"
+msgstr ""
+
+#: ../contents/ui/config/ConfigTimezones.qml
+msgid "Search time zones…"
 msgstr ""
 
 #: ../contents/ui/config/ConfigTimezones.qml
@@ -743,66 +683,80 @@ msgid "Cannot deselect Local time from the tooltip"
 msgstr "Impossible de désélectionner l'heure locale dans l'info-bulle"
 
 #: ../contents/ui/config/ConfigTimezones.qml
-msgid "Search Time Zones"
+msgid "Show time zones in the tooltip as:"
 msgstr ""
 
 #: ../contents/ui/config/ConfigTimezones.qml
-msgid "Display time zone as:"
+msgid "City"
 msgstr ""
 
 #: ../contents/ui/config/ConfigTimezones.qml
-msgid "Time zone city"
-msgstr ""
-
-#: ../contents/ui/config/ConfigTimezones.qml
-msgid "Time zone code"
+msgid "Abbreviation (eg. PST)"
 msgstr ""
 
 #: ../contents/ui/config/ConfigWeather.qml
-msgid "Data"
-msgstr "Données"
+msgid "Weather provider"
+msgstr ""
 
 #: ../contents/ui/config/ConfigWeather.qml
-msgid "API App Id:"
-msgstr "API Ajouter Id:"
+msgid "OpenWeatherMap: worldwide, needs a free API key"
+msgstr ""
 
 #: ../contents/ui/config/ConfigWeather.qml
-msgid "City Id:"
-msgstr "Id de la ville"
+msgid "Environment Canada: Canadian cities, no key needed"
+msgstr ""
 
 #: ../contents/ui/config/ConfigWeather.qml
-msgid "Eg: 5983720"
-msgstr "Ex: 5983720"
+msgid "How to get a free API key (about 2 minutes)"
+msgstr ""
 
 #: ../contents/ui/config/ConfigWeather.qml
-msgid "Find City"
-msgstr "Trouver une ville"
+msgid "1. Create a free account at <a href=\"%1\">openweathermap.org</a>."
+msgstr ""
 
 #: ../contents/ui/config/ConfigWeather.qml
-msgid "Eg: on-14"
-msgstr "Ex: on-14"
+msgid ""
+"2. Open your <a href=\"%1\">API keys</a> page and copy the key (the free "
+"plan is enough)."
+msgstr ""
 
 #: ../contents/ui/config/ConfigWeather.qml
-msgid "Settings"
-msgstr "Paramètres"
+msgid ""
+"3. Paste it below, then find your city. A brand new key can take an hour or "
+"two before it starts working."
+msgstr ""
 
 #: ../contents/ui/config/ConfigWeather.qml
-msgid "Update forecast every: "
-msgstr "Mise à jour des prévisions toutes les: "
+msgid "API key:"
+msgstr ""
 
 #: ../contents/ui/config/ConfigWeather.qml
-msgid "Show next "
-msgstr "Montrer "
+msgid "Paste your OpenWeatherMap API key"
+msgstr ""
 
 #: ../contents/ui/config/ConfigWeather.qml
-msgid " hour"
-msgid_plural " hours"
-msgstr[0] " heure"
-msgstr[1] " heures"
+msgid "City:"
+msgstr ""
 
 #: ../contents/ui/config/ConfigWeather.qml
-msgid " in the meteogram."
-msgstr " dans le météogramme."
+msgid "City id, eg: 5983720"
+msgstr ""
+
+#: ../contents/ui/config/ConfigWeather.qml
+msgid "Find City…"
+msgstr ""
+
+#: ../contents/ui/config/ConfigWeather.qml
+msgid "Enter your API key first: the city search uses it."
+msgstr ""
+
+#: ../contents/ui/config/ConfigWeather.qml
+msgid "City id, eg: on-14"
+msgstr ""
+
+#: ../contents/ui/config/ConfigWeather.qml
+msgid "Display"
+msgstr ""
 
 #: ../contents/ui/config/ConfigWeather.qml
 msgid "Units:"
@@ -821,28 +775,8 @@ msgid "Kelvin"
 msgstr "Kelvin"
 
 #: ../contents/ui/config/ConfigWeather.qml
-msgid "Text"
-msgstr "Texte"
-
-#: ../contents/ui/config/ConfigWeather.qml
-msgid "Grid"
-msgstr "Grille"
-
-#: ../contents/ui/config/ConfigWeather.qml
-msgid "Rain"
-msgstr "Pluie"
-
-#: ../contents/ui/config/ConfigWeather.qml
-msgid "Positive Temp"
-msgstr "Température positive"
-
-#: ../contents/ui/config/ConfigWeather.qml
-msgid "Negative Temp"
-msgstr "Température négative"
-
-#: ../contents/ui/config/ConfigWeather.qml
-msgid "Icons"
-msgstr "Icônes"
+msgid "Outline weather icons (easier to see on busy wallpapers)"
+msgstr ""
 
 #: ../contents/ui/config/GoogleLoginManager.qml
 msgid "Google login was cancelled."
@@ -935,9 +869,31 @@ msgstr "&Annuler"
 msgid "Add due date"
 msgstr ""
 
-#: ../contents/ui/lib/AppletVersion.qml
-msgid "<b>Version:</b> %1"
-msgstr "<b>Version:</b> %1"
+#: ../contents/ui/ForecastRow.qml
+msgid "<b>Morning:</b> %1°"
+msgstr ""
+
+#: ../contents/ui/ForecastRow.qml
+msgid "<b>Day:</b> %1°"
+msgstr ""
+
+#: ../contents/ui/ForecastRow.qml
+msgid "<b>Evening:</b> %1°"
+msgstr ""
+
+#: ../contents/ui/ForecastRow.qml
+msgid "<b>Night:</b> %1°"
+msgstr ""
+
+#: ../contents/ui/HourlyStrip.qml
+msgctxt "the current hour in the forecast"
+msgid "Now"
+msgstr ""
+
+#: ../contents/ui/HourlyStrip.qml
+msgctxt "rain amount in millimetres"
+msgid "%1 mm"
+msgstr ""
 
 #: ../contents/ui/lib/ConfigFontFamily.qml
 msgctxt "Use default font"
@@ -1003,6 +959,23 @@ msgctxt "short form for %1 seconds"
 msgid "%1s"
 msgstr "%1s"
 
+#: ../contents/ui/LocaleFuncs.js
+msgid "%1 min"
+msgid_plural "%1 min"
+msgstr[0] ""
+msgstr[1] ""
+
+#: ../contents/ui/LocaleFuncs.js
+msgid "%1 hour"
+msgid_plural "%1 hours"
+msgstr[0] ""
+msgstr[1] ""
+
+#: ../contents/ui/LocaleFuncs.js
+msgctxt "duration: hours, minutes"
+msgid "%1 h %2 min"
+msgstr ""
+
 #: ../contents/ui/Logic.qml
 msgid "Weather API limit reached"
 msgstr ""
@@ -1017,38 +990,65 @@ msgstr ""
 msgid "Set Language…"
 msgstr "Régler la langue…"
 
-#: ../contents/ui/MeteogramView.qml
-#, c-format
-msgid "%1mm"
-msgstr "%1mm"
+#: ../contents/ui/MonthGrid.qml
+msgid "(No title)"
+msgstr ""
 
-#: ../contents/ui/MonthView.qml
-msgctxt "calendar title format for other months of current year"
-msgid "MMMM"
-msgstr "MMMM"
+#: ../contents/ui/MonthGrid.qml
+msgid "Previous month"
+msgstr ""
 
-#: ../contents/ui/MonthView.qml
-msgctxt "calendar title format for months not from current year"
-msgid "MMMM, yyyy"
-msgstr "MMMM, yyyy"
+#: ../contents/ui/MonthGrid.qml
+msgid "Next month"
+msgstr ""
 
 #: ../contents/ui/NewEventForm.qml
 msgid "Eg: 9am-5pm Work"
 msgstr "Ex: 9am-5pm Ouvré"
 
-#: ../contents/ui/PopupView.qml
-msgid ""
-"Weather not configured.\n"
-"Go to Weather in the config and set your city,\n"
-"and/or disable the meteogram to hide this area."
+#: ../contents/ui/NextEventCard.qml
+msgctxt "event is happening now"
+msgid "Now"
 msgstr ""
-"Météo non paramétrée.\n"
-"Aller sélectionner votre ville dans les paramètres Météo,\n"
-"et/ou désactiver l'affichage du météogramme."
 
-#: ../contents/ui/PopupView.qml
-msgid "Error fetching weather."
-msgstr "Erreur lors de la récupération de la météo"
+#: ../contents/ui/NextEventCard.qml
+msgctxt "event starts in %1 minutes"
+msgid "In %1 min"
+msgstr ""
+
+#: ../contents/ui/NextEventCard.qml
+msgctxt "event starts in %1 hours"
+msgid "In %1 h"
+msgstr ""
+
+#: ../contents/ui/NextEventCard.qml
+msgctxt "%1 = time"
+msgid "Rain until %1"
+msgstr ""
+
+#: ../contents/ui/NextEventCard.qml
+msgctxt "today's high and low temperatures"
+msgid "high %1°, low %2°"
+msgstr ""
+
+#: ../contents/ui/NextEventCard.qml
+msgid "No timed events this week"
+msgstr ""
+
+#: ../contents/ui/PopupCompact.qml ../contents/ui/PopupStandard.qml
+#: ../contents/ui/PopupToday.qml
+msgid "Keep Open"
+msgstr ""
+
+#: ../contents/ui/PopupCompact.qml ../contents/ui/PopupStandard.qml
+#: ../contents/ui/PopupToday.qml
+msgid "New event"
+msgstr ""
+
+#: ../contents/ui/PopupToday.qml
+msgctxt "today's date in the header"
+msgid "d MMMM"
+msgstr ""
 
 #: ../contents/ui/TimerInputView.qml
 msgid "&Start"
@@ -1102,6 +1102,387 @@ msgstr "Événements à venir"
 msgctxt "%1 = 15 minutes"
 msgid "Starting in %1"
 msgstr ""
+
+#: ../contents/ui/UpdatedLabel.qml
+msgctxt "events were fetched"
+msgid "Updated just now"
+msgstr ""
+
+#: ../contents/ui/UpdatedLabel.qml
+msgctxt "events were fetched"
+msgid "Updated %1 min ago"
+msgid_plural "Updated %1 min ago"
+msgstr[0] ""
+msgstr[1] ""
+
+#: ../contents/ui/UpdatedLabel.qml
+msgctxt "events were fetched at %1"
+msgid "Updated at %1"
+msgstr ""
+
+#: ../contents/ui/WeatherStatus.qml
+msgid ""
+"Set up the weather (a free API key and your city) on the Weather settings "
+"page to see the forecast here."
+msgstr ""
+
+#: ../contents/ui/WeatherStatus.qml
+msgid ""
+"OpenWeatherMap didn't accept the API key. New keys can take an hour or two "
+"to start working; otherwise check the key on the Weather settings page."
+msgstr ""
+
+#: ../contents/ui/WeatherStatus.qml
+msgid "Couldn't load the weather: %1"
+msgstr ""
+
+#~ msgid "Event Calendar"
+#~ msgstr "Calendrier des événements"
+
+#~ msgid "General"
+#~ msgstr "Général"
+
+#~ msgctxt "agenda date format line 1"
+#~ msgid "MMM d"
+#~ msgstr "MMM d"
+
+#~ msgctxt "agenda date format line 2"
+#~ msgid "ddd"
+#~ msgstr "ddd"
+
+#~ msgid "Show agenda"
+#~ msgstr "Afficher l'agenda"
+
+#~ msgid "Font Size:"
+#~ msgstr "Taille de Police:"
+
+#~ msgid " (0px = <b>System Settings > Fonts > General</b>)"
+#~ msgstr " (0px = <b>Configuration système > Police > Général</b>)"
+
+#~ msgid "Weather Icon"
+#~ msgstr "Icône de météo"
+
+#~ msgid "Icon Outline"
+#~ msgstr "Contour d'icône"
+
+#~ msgid "Weather Text"
+#~ msgstr "Texte de la météo"
+
+#~ msgid "Position:"
+#~ msgstr "Position:"
+
+#~ msgid "Left"
+#~ msgstr "Gauche"
+
+#~ msgid "Right"
+#~ msgstr "Droite"
+
+#~ msgid "Click Weather:"
+#~ msgstr "Cliquer sur la météo:"
+
+#~ msgid "Open City Forecast In Browser"
+#~ msgstr "Ouvrir le navigateur pour afficher les prévisions"
+
+#~ msgid "Click Date:"
+#~ msgstr "Cliquer sur la date:"
+
+#~ msgid "Open New Event In Browser"
+#~ msgstr "Ouvrir un nouvel événement dans le navigateur"
+
+#~ msgid "Open New Event Form"
+#~ msgstr "Ouvrir un nouveau formulaire d'événement"
+
+#~ msgid "Event description"
+#~ msgstr "Description de l'événement"
+
+#~ msgid "Google Hangouts link"
+#~ msgstr "Lien Google Hangouts"
+
+#~ msgid "Click Event:"
+#~ msgstr "Cliquer sur l'événement:"
+
+#~ msgid "Open Event In Browser"
+#~ msgstr "Ouverture de l'événement dans le navigateur"
+
+#~ msgid "Show multi-day events:"
+#~ msgstr "Afficher les événements qui s'étalent sur plusieurs jours:"
+
+#~ msgid "On all days"
+#~ msgstr "Tous les jours"
+
+#~ msgid "Only on the first and current day"
+#~ msgstr "Seulement le premier et pour la journée en cours"
+
+#~ msgid "Remember selected calendar in New Event Form"
+#~ msgstr ""
+#~ "Se souvenir du calendrier sélectionné lors de la création d'un nouvel "
+#~ "événement"
+
+#~ msgid "Current Month"
+#~ msgstr "Mois en cours"
+
+#~ msgid "Always show next 14 days"
+#~ msgstr "Toujours afficher les 14 prochains jours"
+
+#~ msgid "Hide completed events"
+#~ msgstr "Cacher les événements complétés"
+
+#~ msgid "Show all events of the current day (including completed events)"
+#~ msgstr ""
+#~ "Afficher tous les événements de la journée (incluant les événements "
+#~ "complétés)"
+
+#~ msgid "Colors"
+#~ msgstr "Couleurs"
+
+#~ msgid "In Progress"
+#~ msgstr "En cours"
+
+#~ msgid "Show calendar"
+#~ msgstr "Afficher le calendrier"
+
+#~ msgid "Scroll to event in Agenda"
+#~ msgstr "Défiler jusqu'à l'événement dans l'agenda"
+
+#~ msgid "Double-click on Date:"
+#~ msgstr "Double-cliquer sur la date:"
+
+#~ msgid "Style"
+#~ msgstr "Style"
+
+#~ msgctxt "calendar title format for current month"
+#~ msgid "MMMM d, yyyy"
+#~ msgstr "d MMMM yyyy"
+
+#~ msgid "Show Borders"
+#~ msgstr "Afficher les contours"
+
+#~ msgid "Show Week Numbers"
+#~ msgstr "Afficher les numéros de semaine"
+
+#~ msgid "First day of week:"
+#~ msgstr "Premier jour de la semaine:"
+
+#~ msgid "Default"
+#~ msgstr "Défaut"
+
+#~ msgid "Event Badge:"
+#~ msgstr "Badge d'événement:"
+
+#~ msgid "Theme"
+#~ msgstr "Thème"
+
+#~ msgid "Dots (3 Maximum)"
+#~ msgstr "Points (maximum 3)"
+
+#~ msgid "Bottom Bar (Event Color)"
+#~ msgstr "Barre inférieure (couleur d'événement)"
+
+#~ msgid "Bottom Bar (Highlight)"
+#~ msgstr "Barre inférieure (surlignée)"
+
+#~ msgid "Count"
+#~ msgstr "Compteur"
+
+#~ msgid "Radius:"
+#~ msgstr "Rayon:"
+
+#~ msgid "Selected:"
+#~ msgstr "Sélectionné:"
+
+#~ msgid "Solid Color (Highlight)"
+#~ msgstr "Couleur unie (surlignée)"
+
+#~ msgid "Today:"
+#~ msgstr "Aujourd'hui"
+
+#~ msgid "Solid Color (Inverted)"
+#~ msgstr "Couleur unie (inversée)"
+
+#~ msgid "Big Number"
+#~ msgstr "Grand nombre"
+
+#~ msgid "Event Calendar Plugins"
+#~ msgstr "Plugins du calendrier d'événement"
+
+#~ msgid "Plasma Calendar Plugins"
+#~ msgstr "Plugins du Calendrier Plasma"
+
+#~ msgid "Misc"
+#~ msgstr "Divers"
+
+#~ msgid "Refresh events every: "
+#~ msgstr "Rafraîchir les événements toutes les: "
+
+#~ msgid "Event Starting"
+#~ msgstr "L'événement commence"
+
+#~ msgid "Widgets"
+#~ msgstr "Widgets"
+
+#~ msgid ""
+#~ "Show/Hide widgets above the calendar. Toggle Agenda/Calendar on their "
+#~ "respective tabs."
+#~ msgstr ""
+#~ "Afficher/Masquer les widgets au-dessus du calendrier. Basculer entre "
+#~ "Agenda/Calendrier sur leurs onglets respectifs."
+
+#~ msgid "Meteogram"
+#~ msgstr "Météogramme"
+
+#~ msgid "SFX:"
+#~ msgstr "SFX:"
+
+#~ msgid ""
+#~ "The default font for the Breeze theme is Noto Sans which is hard to read "
+#~ "with small text. Try using the Sans Serif font if you find the text too "
+#~ "small when adding a second line."
+#~ msgstr ""
+#~ "La police qu'utilise Breeze par défaut est Noto Sans, mais les petits "
+#~ "caractères sont difficiles à lire. Essayer Sans Serif si la deuxième "
+#~ "ligne paraît illisible."
+
+#~ msgid ""
+#~ "You can also use %1 or %2 to style a section. Note the single quotes "
+#~ "around the tags are used to bypass the time format."
+#~ msgstr ""
+#~ "Vous pouvez également utiliser %1 ou %2 pour styliser la section. Notez "
+#~ "que l'utilisation de guillemets simples autour des balises est utilisée "
+#~ "pour contourner le format horaire."
+
+#~ msgid "Fixed Clock Height: "
+#~ msgstr "Aujuster la hauteur de l'horloge: "
+
+#~ msgid " (0px = scale to fit)"
+#~ msgstr " (0px = adapter à l'échelle)"
+
+#~ msgid "Height:"
+#~ msgstr "Hauteur:"
+
+#~ msgid "Mouse Wheel"
+#~ msgstr "Molette de la souris"
+
+#~ msgid "Run Commands"
+#~ msgstr "Exécuter"
+
+#~ msgid "Scroll Up:"
+#~ msgstr "Défiler vers le haut:"
+
+#~ msgid "Scroll Down:"
+#~ msgstr "Défiler vers le bas:"
+
+#~ msgid "Volume (No UI) (amixer)"
+#~ msgstr "Volume (sans notification) (amixer)"
+
+#~ msgid "Volume (UI) (qdbus)"
+#~ msgstr "Volume (avec notification) (qdbus)"
+
+#~ msgid "Desktop Widget: Show background"
+#~ msgstr "Widget de bureau: Afficher le fond d'écran"
+
+#~ msgid "Debugging"
+#~ msgstr "Débogage"
+
+#~ msgid "Debugging will log sensitive information to:"
+#~ msgstr "L'information est inscrite dans:"
+
+#~ msgid "Enable Debugging"
+#~ msgstr "Activer le débogage"
+
+#~ msgid "Currently Synched."
+#~ msgstr "Synchronisé"
+
+#~ msgid "Add Calendar"
+#~ msgstr "Ajouter un calendrier"
+
+#~ msgid "New Calendar"
+#~ msgstr "Nouveau calendrier"
+
+#~ msgid "Calendar Label"
+#~ msgstr "Étiquette"
+
+#~ msgid "Browse"
+#~ msgstr "Naviguer"
+
+#~ msgid "iCalendar (*.ics)"
+#~ msgstr "iCalendar (*.ics)"
+
+#~ msgid "Data"
+#~ msgstr "Données"
+
+#~ msgid "API App Id:"
+#~ msgstr "API Ajouter Id:"
+
+#~ msgid "City Id:"
+#~ msgstr "Id de la ville"
+
+#~ msgid "Eg: 5983720"
+#~ msgstr "Ex: 5983720"
+
+#~ msgid "Find City"
+#~ msgstr "Trouver une ville"
+
+#~ msgid "Eg: on-14"
+#~ msgstr "Ex: on-14"
+
+#~ msgid "Settings"
+#~ msgstr "Paramètres"
+
+#~ msgid "Update forecast every: "
+#~ msgstr "Mise à jour des prévisions toutes les: "
+
+#~ msgid "Show next "
+#~ msgstr "Montrer "
+
+#~ msgid " hour"
+#~ msgid_plural " hours"
+#~ msgstr[0] " heure"
+#~ msgstr[1] " heures"
+
+#~ msgid " in the meteogram."
+#~ msgstr " dans le météogramme."
+
+#~ msgid "Grid"
+#~ msgstr "Grille"
+
+#~ msgid "Rain"
+#~ msgstr "Pluie"
+
+#~ msgid "Positive Temp"
+#~ msgstr "Température positive"
+
+#~ msgid "Negative Temp"
+#~ msgstr "Température négative"
+
+#~ msgid "Icons"
+#~ msgstr "Icônes"
+
+#~ msgid "<b>Version:</b> %1"
+#~ msgstr "<b>Version:</b> %1"
+
+#, c-format
+#~ msgid "%1mm"
+#~ msgstr "%1mm"
+
+#~ msgctxt "calendar title format for other months of current year"
+#~ msgid "MMMM"
+#~ msgstr "MMMM"
+
+#~ msgctxt "calendar title format for months not from current year"
+#~ msgid "MMMM, yyyy"
+#~ msgstr "MMMM, yyyy"
+
+#~ msgid ""
+#~ "Weather not configured.\n"
+#~ "Go to Weather in the config and set your city,\n"
+#~ "and/or disable the meteogram to hide this area."
+#~ msgstr ""
+#~ "Météo non paramétrée.\n"
+#~ "Aller sélectionner votre ville dans les paramètres Météo,\n"
+#~ "et/ou désactiver l'affichage du météogramme."
+
+#~ msgid "Error fetching weather."
+#~ msgstr "Erreur lors de la récupération de la météo"
 
 #~ msgid "To sync with Google Calendar"
 #~ msgstr "Synchroniser avec Google Calendar"
