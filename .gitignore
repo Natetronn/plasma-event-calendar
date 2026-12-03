@@ -17,5 +17,5 @@ __pycache__/
 # Editor/IDE files
 *.code-workspace
 
-# Design boards the popup layouts were built from (source exports, not part of the widget)
-/assets/designs/
+# Zip exports of the design boards (the unzipped sources are kept in assets/designs/)
+/assets/designs/*.zip

@@ -1,0 +1,82 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "Main.dc.html": {
+      "h": 560,
+      "title": "A · Today First",
+      "w": 820,
+      "x": 0,
+      "y": 0
+    },
+    "PlasmaNative.dc.html": {
+      "h": 560,
+      "title": "B · Plasma Native",
+      "w": 820,
+      "x": 900,
+      "y": 0
+    },
+    "Compact.dc.html": {
+      "h": 620,
+      "title": "C · Compact, tabbed",
+      "w": 420,
+      "x": 1800,
+      "y": 0
+    },
+    "ClockTimers.dc.html": {
+      "h": 620,
+      "title": "Clock · Timers",
+      "w": 420,
+      "x": 0,
+      "y": 740
+    },
+    "ClockAlarms.dc.html": {
+      "h": 620,
+      "title": "Clock · Alarms",
+      "w": 420,
+      "x": 500,
+      "y": 740
+    },
+    "ClockFocus.dc.html": {
+      "h": 620,
+      "title": "Clock · Focus",
+      "w": 420,
+      "x": 1000,
+      "y": 740
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-11-30T10:20:00Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "launch": {
+    "view": "canvas"
+  },
+  "notes": {
+    "title": {
+      "kind": "title1",
+      "maxW": 2220,
+      "text": "Popup redesign: three directions",
+      "w": 240,
+      "x": 0,
+      "y": -300
+    },
+    "clock": {
+      "x": 1500,
+      "y": 740,
+      "w": 300,
+      "text": "The Clock tab on the Compact layout: Timers, Alarms and Focus (Pomodoro). On Plasma Native the same panel opens above the agenda from the footer's Clock button, and on Today First it opens as a popover under the header's clock button."
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "PlasmaNative.dc.html",
+    "Compact.dc.html",
+    "ClockTimers.dc.html",
+    "ClockAlarms.dc.html",
+    "ClockFocus.dc.html"
+  ],
+  "pages": [],
+  "title": "Plasma Event Calendar — popup redesign directions"
+}
