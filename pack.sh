@@ -18,7 +18,8 @@ if [ -z "$version" ] || [ -z "$id" ]; then
     exit 1
 fi
 
-out="$PWD/plasma-event-calendar-v$version.plasmoid"
+mkdir -p dist
+out="$PWD/dist/plasma-event-calendar-v$version.plasmoid"
 rm -f "$out"  # zip would otherwise add to an existing archive
 
 # Work on a copy of package/, so compiled translations never end up in the source tree

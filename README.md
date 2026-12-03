@@ -124,7 +124,7 @@ kpackagetool6 -t Plasma/Applet -r io.github.natetronn.eventcalendar
 ./pack.sh
 ```
 
-This creates `plasma-event-calendar-v<version>.plasmoid` from `package/`, using the version in
+This creates `dist/plasma-event-calendar-v<version>.plasmoid` from `package/`, using the version in
 `package/metadata.json`, with the translations compiled in. It needs `jq`, `zip` and `msgfmt`
 (from gettext).
 

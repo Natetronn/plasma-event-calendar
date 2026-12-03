@@ -1,5 +1,6 @@
 # Packaged widget (from pack.sh)
 *.plasmoid
+dist/
 
 # Compiled translations (pack.sh builds them into the .plasmoid; tools/kpac i18n writes them here)
 /package/contents/locale/
