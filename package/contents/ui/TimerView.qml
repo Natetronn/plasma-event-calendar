@@ -37,7 +37,7 @@ Item {
 		RowLayout {
 			id: topRow
 			Layout.alignment: timerView.centered ? Qt.AlignHCenter : Qt.AlignLeft
-			spacing: 10 * Screen.devicePixelRatio
+			spacing: 10
 			property int contentsWidth: timerLabel.width + topRow.spacing + toggleButtonColumn.Layout.preferredWidth
 			property bool contentsFit: timerButtonView.width >= contentsWidth
 
@@ -53,8 +53,8 @@ Item {
 						return 'chronometer-start'
 					}
 				}
-				icon.width: appletConfig.modernAgenda ? Kirigami.Units.iconSizes.medium : Kirigami.Units.iconSizes.large
-				icon.height: appletConfig.modernAgenda ? Kirigami.Units.iconSizes.medium : Kirigami.Units.iconSizes.large
+				icon.width: Kirigami.Units.iconSizes.medium
+				icon.height: Kirigami.Units.iconSizes.medium
 				font.pointSize: -1
 				font.pixelSize: appletConfig.timerClockFontHeight
 				Layout.alignment: Qt.AlignVCenter
@@ -162,7 +162,7 @@ Item {
 		RowLayout {
 			id: bottomRow
 			Layout.alignment: timerView.centered ? Qt.AlignHCenter : Qt.AlignLeft
-			spacing: Math.floor(2 * Screen.devicePixelRatio)
+			spacing: 2
 
 			// onWidthChanged: console.log('row.width', width)
 

@@ -18,7 +18,7 @@ ConfigPage {
 	property string timeFormat12hour: 'h:mm AP'
 
 	property bool showDebug: plasmoid.configuration.debugging
-	property int indentWidth: 24 * Kirigami.Units.devicePixelRatio
+	property int indentWidth: 24
 
 	// Plasma's own volume shortcuts, which show its on-screen display. (dbus-send ships with
 	// D-Bus everywhere; "qdbus" is "qdbus6" on many Plasma 6 systems.)

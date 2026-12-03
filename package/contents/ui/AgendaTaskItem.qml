@@ -76,7 +76,7 @@ LinkRect {
 		anchors.margins: agendaTaskItem.rowPadding
 		anchors.leftMargin: agendaTaskItem.rowPadding * 2
 		anchors.rightMargin: agendaTaskItem.rowPadding * 2
-		spacing: 4 * Screen.devicePixelRatio
+		spacing: 4
 
 		// Redesigned layouts: the checkbox sits at the right of the time column, so task
 		// titles line up with event titles (the extra item stands in for the colour bar).
@@ -112,8 +112,8 @@ LinkRect {
 				// creates); show them like untitled events instead of an empty row.
 				text: model.title || i18nc("task with no title", "(No title)")
 				color: Kirigami.Theme.textColor
-				font.strikeout: appletConfig.modernAgenda && model.isCompleted
-				opacity: appletConfig.modernAgenda && model.isCompleted ? 0.6 : (model.title ? 1 : 0.6)
+				font.strikeout: model.isCompleted
+				opacity: model.isCompleted || !model.title ? 0.6 : 1
 				font.pointSize: -1
 				font.pixelSize: appletConfig.agendaFontSize
 				visible: !editTaskForm.visible
@@ -159,7 +159,7 @@ LinkRect {
 			Item {
 				id: taskNoteSpacing
 				visible: taskNotes.visible
-				implicitHeight: 4 * Screen.devicePixelRatio
+				implicitHeight: 4
 			}
 
 			PlasmaComponents3.Label {
@@ -186,7 +186,7 @@ LinkRect {
 			Item {
 				id: taskEditorSpacing
 				visible: editTaskForm.visible
-				implicitHeight: 4 * Screen.devicePixelRatio
+				implicitHeight: 4
 			}
 
 			EditTaskForm {

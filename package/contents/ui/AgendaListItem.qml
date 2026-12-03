@@ -30,7 +30,7 @@ GridLayout {
 	// whose add-event form is open); the forecast row covers the weather the old layout
 	// showed for every day.
 	readonly property bool isEmptyDay: eventsRepeater.count + tasksRepeater.count === 0
-	visible: !appletConfig.modernAgenda || !isEmptyDay || agendaItemIsToday || newEventForm.active
+	visible: !isEmptyDay || agendaItemIsToday || newEventForm.active
 	property alias tasksRepeater: tasksRepeater
 	property alias eventsRepeater: eventsRepeater
 
@@ -155,7 +155,7 @@ GridLayout {
 		}
 
 		PlasmaComponents3.Label {
-			visible: appletConfig.modernAgenda && agendaListItem.isEmptyDay && !newEventForm.active
+			visible: agendaListItem.isEmptyDay && !newEventForm.active
 			Layout.leftMargin: appletConfig.agendaTimeColumnWidth + Kirigami.Units.smallSpacing * 2
 			text: i18n("Nothing scheduled")
 			opacity: 0.6

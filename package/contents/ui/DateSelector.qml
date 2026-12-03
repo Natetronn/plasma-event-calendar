@@ -1,7 +1,6 @@
 import QtQuick
 import QtQuick.Templates as T
 import QtQuick.Window
-import Qt5Compat.GraphicalEffects as QtGraphicalEffects // TODO Deprecated in Qt6
 
 import org.kde.kirigami as Kirigami
 import org.kde.plasma.components as PlasmaComponents3
@@ -15,7 +14,7 @@ PlasmaComponents3.TextField {
 	id: dateSelector
 	readonly property Item control: dateSelector
 
-	property int defaultMinimumWidth: 80 * Screen.devicePixelRatio
+	property int defaultMinimumWidth: 80
 	readonly property int implicitContentWidth: contentWidth + leftPadding + rightPadding
 	implicitWidth: Math.max(defaultMinimumWidth, implicitContentWidth)
 
@@ -65,14 +64,14 @@ PlasmaComponents3.TextField {
 		implicitWidth: contentItem.implicitWidth
 		implicitHeight: contentItem.implicitHeight
 
-		topMargin: 6 * Screen.devicePixelRatio
-		bottomMargin: 6 * Screen.devicePixelRatio
+		topMargin: 6
+		bottomMargin: 6
 
 		contentItem: MonthGrid {
 			id: dateSelectorMonthView
 
 			gridStyle: "today"
-			implicitWidth: 280 * Screen.devicePixelRatio
+			implicitWidth: 280
 
 			today: new Date()
 			currentDate: dateSelector.dateTime
@@ -85,24 +84,19 @@ PlasmaComponents3.TextField {
 			}
 		}
 
-		background: Rectangle {
+		background: Kirigami.ShadowedRectangle {
 			anchors {
 				fill: parent
 				margins: -1
 			}
-			radius: 2
+			radius: Kirigami.Units.cornerRadius
 			color: Kirigami.Theme.backgroundColor
-			border.color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.3)
-			layer.enabled: true
-
-			layer.effect: QtGraphicalEffects.DropShadow {
-				transparentBorder: true
-				radius: 4
-				samples: 8
-				horizontalOffset: 2
-				verticalOffset: 2
-				color: Qt.rgba(0, 0, 0, 0.3)
-			}
+			border.width: 1
+			border.color: Qt.alpha(Kirigami.Theme.textColor, 0.3)
+			shadow.size: Kirigami.Units.largeSpacing
+			shadow.xOffset: 1
+			shadow.yOffset: 2
+			shadow.color: Qt.rgba(0, 0, 0, 0.3)
 		}
 	} // Popup
 }

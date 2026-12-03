@@ -13,9 +13,6 @@ KCM.SimpleKCM {
 
 	horizontalScrollBarPolicy: QQC2.ScrollBar.AlwaysOff
 
-	// Kept so existing pages still load; the version is shown on the About page instead.
-	property bool showAppletVersion: false
-
 	// The page sizes this item to its width; the column inside leaves room on the right for the
 	// page's vertical scrollbar, so nothing ends up underneath it.
 	Item {

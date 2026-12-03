@@ -30,20 +30,19 @@ Item {
 	property color agendaInProgressColorDefault: Kirigami.Theme.highlightColor
 	property color agendaInProgressColor: plasmoid.configuration.agendaInProgressColor || agendaInProgressColorDefault
 
-	property int agendaColumnSpacing: 10 * Screen.devicePixelRatio
-	property int agendaDaySpacing: plasmoid.configuration.agendaDaySpacing * Screen.devicePixelRatio
-	property int agendaEventSpacing: plasmoid.configuration.agendaEventSpacing * Screen.devicePixelRatio
-	property int agendaWeatherColumnWidth: 60 * Screen.devicePixelRatio
-	property int agendaDateColumnWidth: 50 * Screen.devicePixelRatio + agendaColumnSpacing * 2
-	property int eventIndicatorWidth: (modernAgenda ? 4 : 2) * Screen.devicePixelRatio
-	// The redesigned layouts' agenda: day headings above each day, a time column before each event.
-	readonly property bool modernAgenda: true // every layout uses the redesigned agenda
+	property int agendaColumnSpacing: 10
+	property int agendaDaySpacing: plasmoid.configuration.agendaDaySpacing
+	property int agendaEventSpacing: plasmoid.configuration.agendaEventSpacing
+	property int agendaWeatherColumnWidth: 60
+	property int agendaDateColumnWidth: 50 + agendaColumnSpacing * 2
+	property int eventIndicatorWidth: 4
+	// The agenda: day headings above each day, a time column before each event.
 	readonly property int agendaTimeColumnWidth: Kirigami.Units.gridUnit * 4
 
-	property int agendaFontSize: plasmoid.configuration.agendaFontSize === 0 ? Kirigami.Theme.defaultFont.pixelSize : plasmoid.configuration.agendaFontSize * Screen.devicePixelRatio
+	property int agendaFontSize: plasmoid.configuration.agendaFontSize === 0 ? Kirigami.Theme.defaultFont.pixelSize : plasmoid.configuration.agendaFontSize
 
-	property int timerClockFontHeight: (modernAgenda ? 30 : 40) * Screen.devicePixelRatio
-	property int timerButtonWidth: 48 * Screen.devicePixelRatio
+	property int timerClockFontHeight: 30
+	property int timerButtonWidth: 48
 
 
 	readonly property string clockFontFamily: plasmoid.configuration.clockFontFamily || Kirigami.Theme.defaultFont.family

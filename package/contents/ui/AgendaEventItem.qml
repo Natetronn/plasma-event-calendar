@@ -226,34 +226,27 @@ LinkRect {
 						var desc = Shared.renderText(model.description || '').replace(/<[^>]*>/g, '').split('\n')[0]
 						return desc ? agendaEventItem.conferenceName + " · " + desc : agendaEventItem.conferenceName
 					}
-					if (appletConfig.modernAgenda) {
-						// The time is already in the time column: show how long it is, or for an
-						// all-day event which calendar it's from, plus the location.
-						var parts = []
-						if (isAllDayEvent || !model.startDateTime || !model.endDateTime) {
-							if (model.startDateTime && model.endDateTime) {
-								var days = Math.round((model.endDateTime - model.startDateTime) / 86400000)
-								if (days > 1) {
-									parts.push(i18np("%1 day", "%1 days", days))
-								}
+					// The time is already in the time column: show how long it is, or for an
+					// all-day event which calendar it's from, plus the location.
+					var parts = []
+					if (isAllDayEvent || !model.startDateTime || !model.endDateTime) {
+						if (model.startDateTime && model.endDateTime) {
+							var days = Math.round((model.endDateTime - model.startDateTime) / 86400000)
+							if (days > 1) {
+								parts.push(i18np("%1 day", "%1 days", days))
 							}
-							var calendar = eventModel.getCalendar(model.calendarId)
-							if (calendar && calendar.summary) {
-								parts.push(calendar.summary)
-							}
-						} else {
-							parts.push(LocaleFuncs.formatDurationLong((model.endDateTime - model.startDateTime) / 60000))
 						}
-						if (model.location) {
-							parts.push(model.location)
+						var calendar = eventModel.getCalendar(model.calendarId)
+						if (calendar && calendar.summary) {
+							parts.push(calendar.summary)
 						}
-						return parts.join(" · ")
+					} else {
+						parts.push(LocaleFuncs.formatDurationLong((model.endDateTime - model.startDateTime) / 60000))
 					}
 					if (model.location) {
-						return eventTimestamp + " | " + model.location
-					} else {
-						return eventTimestamp
+						parts.push(model.location)
 					}
+					return parts.join(" · ")
 				}
 				color: eventItemInProgress ? inProgressColor : Kirigami.Theme.textColor
 				opacity: eventItemInProgress ? 1 : 0.65
@@ -266,7 +259,7 @@ LinkRect {
 			Item {
 				id: eventDescriptionSpacing
 				visible: eventDescription.visible
-				implicitHeight: 4 * Screen.devicePixelRatio
+				implicitHeight: 4
 			}
 
 			PlasmaComponents3.Label {
@@ -298,7 +291,7 @@ LinkRect {
 			Item {
 				id: eventEditorSpacing
 				visible: editEventForm.visible
-				implicitHeight: 4 * Screen.devicePixelRatio
+				implicitHeight: 4
 			}
 
 			EditEventForm {
@@ -309,32 +302,7 @@ LinkRect {
 			Item {
 				id: eventEditorSpacingBelow
 				visible: editEventForm.visible
-				implicitHeight: 4 * Screen.devicePixelRatio
-			}
-
-			Loader {
-				id: eventHangoutLinkLoader
-				readonly property bool showProperty: plasmoid.configuration.agendaShowEventHangoutLink && !!externalLink
-				readonly property string externalLink: model.hangoutLink || model.conferenceData && model.conferenceData.entryPoints && model.conferenceData.entryPoints[0].uri || ''
-				// The redesigned rows put their call button at the right (see below).
-				visible: showProperty && !editEventForm.visible && !appletConfig.modernAgenda
-				active: visible
-
-				sourceComponent: PlasmaComponents3.ToolButton {
-					id: eventHangoutLink
-					text: {
-						if (!!model.conferenceData
-							&& !!model.conferenceData.conferenceSolution
-							&& !!model.conferenceData.conferenceSolution.name
-						) {
-							return model.conferenceData.conferenceSolution.name
-						} else {
-							return i18n("Video call")
-						}
-					}
-					icon.name: "camera-video"
-					onClicked: Qt.openUrlExternally(externalLink)
-				}
+				implicitHeight: 4
 			}
 
 		} // eventColumn

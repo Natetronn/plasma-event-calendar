@@ -82,6 +82,12 @@ last release was v76 (below). By Nathan Doyle (@Natetronn).
     "Sans Serif" button, the HTML-styling presets and two paragraphs of jargon are gone; the
     fixed height and Line 2 height sit under a collapsed "Size" heading.
   - Layout page: each popup layout is a card with a picture of it, instead of a plain list.
+* Modernise leftovers of the Plasma 5 era: sizes are no longer multiplied by the screen scale a
+  second time (Qt 6 sizes already include it, so spacing, the date/time pickers and the agenda
+  were oversized on scaled displays, and a few settings indents came out as `NaN`), the date
+  and time pickers drop `Qt5Compat.GraphicalEffects` for a Kirigami shadow, the forecast
+  tooltip uses Kirigami's heading, and the old-layout code paths are gone (the unused video
+  call button, `modernAgenda`, the old fallbacks).
 * Packaging: `pack.sh` no longer ships Python bytecode caches, and builds
   `plasma-event-calendar-v<version>.plasmoid`. Drop the widget name's translations (they were
   for "Event Calendar"; the new name now shows in every language).

@@ -26,8 +26,8 @@ import org.kde.plasma.components as PlasmaComponents3
 Item {
 	id: clock
 
-	property int horizontalFixedLineWidth: 300 * Screen.devicePixelRatio
-	property int verticalFixedLineHeight: 24 * Screen.devicePixelRatio
+	property int horizontalFixedLineWidth: 300
+	property int verticalFixedLineHeight: 24
 
 	property int targetHeight: verticalFixedLineHeight
 

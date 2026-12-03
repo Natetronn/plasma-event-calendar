@@ -75,7 +75,7 @@ Item {
 		ColumnLayout {
 			id: agendaColumn
 			// In the redesigned layouts, keep content (eg. each day's add button) clear of the scrollbar.
-			width: agendaScrollView.viewportWidth - (appletConfig.modernAgenda && agendaScrollBar.visible ? agendaScrollBar.width : 0)
+			width: agendaScrollView.viewportWidth - (agendaScrollBar.visible ? agendaScrollBar.width : 0)
 			spacing: appletConfig.agendaDaySpacing
 
 			Repeater {
