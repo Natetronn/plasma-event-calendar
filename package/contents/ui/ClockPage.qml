@@ -7,6 +7,9 @@ ColumnLayout {
 	id: page
 	spacing: Kirigami.Units.largeSpacing
 
+	// In a short panel (Plasma Native, Today First) the Focus page uses smaller type.
+	property bool compact: false
+
 	// 0 = Timers, 1 = Alarms, 2 = Focus; the popup's footer button follows the page.
 	readonly property int currentIndex: switcher.currentIndex
 	readonly property string footerText: currentIndex === 0 ? i18n("Add timer")
@@ -87,6 +90,7 @@ ColumnLayout {
 		PomodoroView {
 			Layout.fillWidth: true
 			Layout.fillHeight: true
+			compact: page.compact
 		}
 	}
 }

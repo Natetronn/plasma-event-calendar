@@ -8,9 +8,11 @@ ColumnLayout {
 	id: view
 	spacing: Kirigami.Units.largeSpacing
 
-	// Smaller type when the panel is short, so nothing runs out of the frame.
+	// Smaller type in a short panel, so nothing runs out of the frame. A fixed choice rather than
+	// one worked out from the page's height, which made the layout recalculate in a loop.
+	property bool compact: false
 	Layout.minimumHeight: 0
-	readonly property real fit: Math.max(0.55, Math.min(1, height / (Kirigami.Units.gridUnit * 14)))
+	readonly property real fit: compact ? 0.62 : 1
 
 	readonly property color phaseColor: pomodoroModel.phase === 'focus' ? Kirigami.Theme.highlightColor : Kirigami.Theme.positiveTextColor
 
