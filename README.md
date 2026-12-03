@@ -94,7 +94,7 @@ listing is the original Plasma 5 version, not this port.) Or download the `.plas
 (use `-u` instead of `-i` to upgrade):
 
 ```sh
-kpackagetool6 -t Plasma/Applet -i plasma-event-calendar-v1.0.2.plasmoid
+kpackagetool6 -t Plasma/Applet -i plasma-event-calendar-v1.0.3.plasmoid
 ```
 
 Then add the widget as described above.
@@ -132,13 +132,19 @@ This creates `plasma-event-calendar-v<version>.plasmoid` from `package/`, using 
 
 Translations live in [`package/translate/`](package/translate/); see its README for how to add
 one. After changing any text in the widget, refresh the template and merge it into every
-language with `python3 tools/kpac i18n` (needs gettext), then commit the changed `.po` files. The translations were written without a native-speaker
+language with `python3 tools/kpac i18n` (needs gettext), then commit the changed `.po` files. The translations were written by AI without a native-speaker
 review; if a word reads wrong ("Focus", "Alarm" and the Google Cloud setup steps are the likeliest),
 please open an issue.
 
 ## Reporting bugs
 
 Please open an issue on [GitHub](https://github.com/Natetronn/plasma-event-calendar/issues).
+
+## AI assistance
+
+This port was developed with AI assistance (Claude Code) and tested by running it in Plasma. It is
+provided as-is, with no warranty (see the licence below): use it at your own risk. The translations
+were written by AI without a native-speaker review; corrections are welcome as issues.
 
 ## Credits
 

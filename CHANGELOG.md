@@ -1,9 +1,10 @@
 # Changelog
 
-## Unreleased
+## v1.0.3 - Dec 3 2026
 
 * The play button next to each sound on the settings page works again: it loads QtMultimedia
   only when pressed, and pressing it again stops the sound.
+* The README now says the port was developed with AI assistance, and that the translations are AI-written and not yet reviewed by native speakers.
 
 ## v1.0.2 - Dec 3 2026
 

@@ -57,7 +57,7 @@
 		"Name[tr]": "Plasma Event Calendar",
 		"Name[uk]": "Plasma Event Calendar",
 		"Name[zh_CN]": "Plasma Event Calendar",
-		"Version": "1.0.2",
+		"Version": "1.0.3",
 		"Website": "https://github.com/Natetronn/plasma-event-calendar"
 	},
 	"X-Plasma-API-Minimum-Version": "6.0",
