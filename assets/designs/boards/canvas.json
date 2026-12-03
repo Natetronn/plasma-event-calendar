@@ -4,44 +4,51 @@
   "boards": {
     "Main.dc.html": {
       "h": 560,
-      "title": "A · Today First",
+      "title": "A \u00b7 Today First",
       "w": 820,
       "x": 0,
       "y": 0
     },
     "PlasmaNative.dc.html": {
       "h": 560,
-      "title": "B · Plasma Native",
+      "title": "B \u00b7 Plasma Native",
       "w": 820,
       "x": 900,
       "y": 0
     },
     "Compact.dc.html": {
       "h": 620,
-      "title": "C · Compact, tabbed",
+      "title": "C \u00b7 Compact, tabbed",
       "w": 420,
       "x": 1800,
       "y": 0
     },
     "ClockTimers.dc.html": {
       "h": 620,
-      "title": "Clock · Timers",
+      "title": "Clock \u00b7 Timers",
       "w": 420,
       "x": 0,
       "y": 740
     },
     "ClockAlarms.dc.html": {
       "h": 620,
-      "title": "Clock · Alarms",
+      "title": "Clock \u00b7 Alarms",
       "w": 420,
       "x": 500,
       "y": 740
     },
     "ClockFocus.dc.html": {
       "h": 620,
-      "title": "Clock · Focus",
+      "title": "Clock \u00b7 Focus",
       "w": 420,
       "x": 1000,
+      "y": 740
+    },
+    "Logo.dc.html": {
+      "h": 400,
+      "title": "Logo",
+      "w": 420,
+      "x": 2300,
       "y": 740
     }
   },
@@ -75,8 +82,9 @@
     "Compact.dc.html",
     "ClockTimers.dc.html",
     "ClockAlarms.dc.html",
-    "ClockFocus.dc.html"
+    "ClockFocus.dc.html",
+    "Logo.dc.html"
   ],
   "pages": [],
-  "title": "Plasma Event Calendar — popup redesign directions"
+  "title": "Plasma Event Calendar \u2014 popup redesign directions"
 }

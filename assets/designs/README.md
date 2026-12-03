@@ -14,6 +14,10 @@ design canvas ("Plasma Event Calendar — popup redesign directions" on claude.a
 | `PlasmaNative.dc.html` | B · Plasma Native (the default) |
 | `Compact.dc.html` | C · Compact, tabbed |
 | `ClockTimers.dc.html`, `ClockAlarms.dc.html`, `ClockFocus.dc.html` | The Clock tab: Timers, Alarms, Focus |
+| `Logo.dc.html` | The logo at 220 down to 16 px |
 
 The PNGs in `../screenshots/` are these renders, used by the README. They are design mock-ups
 with sample data, not captures of the running widget.
+
+`logo/` holds the logo's SVG source and PNGs at 512, 256, 128, 64 and 32 px; the copies the widget
+uses are `../logo/` and `package/contents/icons/logo.png`.
