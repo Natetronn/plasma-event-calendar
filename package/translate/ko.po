@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: eventcalendar\n"
 "Report-Msgid-Bugs-To: https://github.com/Natetronn/plasma-event-calendar\n"
-"POT-Creation-Date: 2026-12-03 11:01-0800\n"
+"POT-Creation-Date: 2026-12-03 11:11-0800\n"
 "PO-Revision-Date: 2022-10-25 17:15+0900\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -21,7 +21,7 @@ msgstr ""
 #: ../metadata.json ../contents/ui/AgendaView.qml
 #: ../contents/ui/UpcomingEvents.qml
 msgid "Plasma Event Calendar"
-msgstr ""
+msgstr "Plasma Event Calendar"
 
 #: ../metadata.json
 msgid ""
@@ -73,47 +73,48 @@ msgstr "하루 종일"
 
 #: ../contents/ui/AgendaEventItem.qml
 msgid "Video call"
-msgstr ""
+msgstr "비디오 통화"
 
 #: ../contents/ui/AgendaEventItem.qml
 msgid "All day"
-msgstr ""
+msgstr "하루 종일"
 
 #: ../contents/ui/AgendaEventItem.qml
 msgctxt "event continues from an earlier day"
 msgid "Continues"
-msgstr ""
+msgstr "계속"
 
 #: ../contents/ui/AgendaEventItem.qml
 msgctxt "event is happening now"
 msgid "now"
-msgstr ""
+msgstr "지금"
 
 #: ../contents/ui/AgendaEventItem.qml
 msgctxt "event starts in %1 minutes"
 msgid "in %1 min"
-msgstr ""
+msgstr "%1분 후"
 
 #: ../contents/ui/AgendaEventItem.qml
 msgctxt "event starts in %1 hours"
 msgid "in %1 h"
-msgstr ""
+msgstr "%1시간 후"
 
 #: ../contents/ui/AgendaEventItem.qml
 msgid "%1 day"
 msgid_plural "%1 days"
-msgstr[0] ""
+msgstr[0] "%1일"
 
 #: ../contents/ui/AgendaEventItem.qml
 msgctxt "join a video call"
 msgid "Join"
-msgstr ""
+msgstr "참가"
 
 #: ../contents/ui/AgendaEventItem.qml
 msgid "Join %1"
-msgstr ""
+msgstr "%1 참가"
 
 #: ../contents/ui/AgendaEventItem.qml ../contents/ui/AgendaTaskItem.qml
+#: ../contents/ui/AlarmsView.qml
 msgid "Edit"
 msgstr "편집"
 
@@ -132,50 +133,50 @@ msgstr "브라우저에서 편집"
 #: ../contents/ui/AgendaListItem.qml
 msgctxt "agenda day heading date format"
 msgid "dddd d MMMM"
-msgstr ""
+msgstr "MMMM d일 dddd"
 
 #: ../contents/ui/AgendaListItem.qml
 msgctxt "agenda heading for today, %1 = date"
 msgid "Today · %1"
-msgstr ""
+msgstr "오늘 · %1"
 
 #: ../contents/ui/AgendaListItem.qml
 msgctxt "agenda heading for tomorrow, %1 = date"
 msgid "Tomorrow · %1"
-msgstr ""
+msgstr "내일 · %1"
 
 #: ../contents/ui/AgendaListItem.qml ../contents/ui/ForecastRow.qml
 #: ../contents/ui/MonthGrid.qml
 msgid "Today"
-msgstr ""
+msgstr "오늘"
 
 #: ../contents/ui/AgendaListItem.qml ../contents/ui/NextEventCard.qml
 msgid "Tomorrow"
-msgstr ""
+msgstr "내일"
 
 #: ../contents/ui/AgendaListItem.qml
 msgctxt "agenda day heading short date, with weekday"
 msgid "ddd d MMM"
-msgstr ""
+msgstr "MMM d일 (ddd)"
 
 #: ../contents/ui/AgendaListItem.qml
 msgctxt "agenda day heading short date"
 msgid "d MMM"
-msgstr ""
+msgstr "MMM d일"
 
 #: ../contents/ui/AgendaListItem.qml
 msgid "Nothing scheduled"
-msgstr ""
+msgstr "예정된 일정이 없음"
 
 #: ../contents/ui/AgendaTaskItem.qml
 msgctxt "task due date"
 msgid "due today"
-msgstr ""
+msgstr "오늘까지"
 
 #: ../contents/ui/AgendaTaskItem.qml
 msgctxt "task due date, %1 = date"
 msgid "due %1"
-msgstr ""
+msgstr "%1까지"
 
 #: ../contents/ui/AgendaTaskItem.qml ../contents/ui/LocaleFuncs.js
 msgctxt "short month+date format"
@@ -185,81 +186,81 @@ msgstr "MMM d일"
 #: ../contents/ui/AgendaTaskItem.qml
 msgctxt "task with no title"
 msgid "(No title)"
-msgstr ""
+msgstr "(제목 없음)"
 
 #: ../contents/ui/AgendaTaskItem.qml
 msgctxt "a task, %1 = due date text"
 msgid "Task · %1"
-msgstr ""
+msgstr "할 일 · %1"
 
 #: ../contents/ui/AgendaTaskItem.qml
 msgid "Task"
-msgstr ""
+msgstr "할 일"
 
 #: ../contents/ui/AlarmModel.qml
 msgid "Once"
-msgstr ""
+msgstr "한 번"
 
 #: ../contents/ui/AlarmModel.qml
 msgid "Every day"
-msgstr ""
+msgstr "매일"
 
 #: ../contents/ui/AlarmModel.qml
 msgid "Weekdays"
-msgstr ""
+msgstr "평일"
 
 #: ../contents/ui/AlarmModel.qml
 msgid "Weekends"
-msgstr ""
+msgstr "주말"
 
 #: ../contents/ui/AlarmModel.qml
 msgid "Alarm"
-msgstr ""
+msgstr "알람"
 
 #: ../contents/ui/AlarmModel.qml
 msgid "Missed alarm from %1"
-msgstr ""
+msgstr "%1의 놓친 알람"
 
 #: ../contents/ui/AlarmModel.qml
 msgid "Snooze %1 minute"
 msgid_plural "Snooze %1 minutes"
-msgstr[0] ""
+msgstr[0] "%1분 후 다시 알림"
 
 #: ../contents/ui/AlarmModel.qml
 msgid "Dismiss"
-msgstr ""
+msgstr "끄기"
 
 #: ../contents/ui/AlarmsView.qml
 msgid "No alarms yet"
-msgstr ""
+msgstr "알람 없음"
 
 #: ../contents/ui/AlarmsView.qml
 msgid "Alarm on"
-msgstr ""
+msgstr "알람 켜기"
 
 #: ../contents/ui/AlarmsView.qml ../contents/ui/TimerListView.qml
 msgid "Delete"
-msgstr ""
+msgstr "삭제"
 
 #: ../contents/ui/AlarmsView.qml
 msgid "Time:"
-msgstr ""
+msgstr "시간:"
 
 #: ../contents/ui/AlarmsView.qml
 msgid "Label (optional), eg. Wake up"
-msgstr ""
+msgstr "레이블(선택 사항), 예: 기상"
 
 #: ../contents/ui/AlarmsView.qml
 msgid "Repeat (none = once):"
-msgstr ""
+msgstr "반복(없음 = 한 번):"
 
 #: ../contents/ui/AlarmsView.qml ../contents/ui/TimerListView.qml
 msgid "Cancel"
-msgstr ""
+msgstr "취소"
 
 #: ../contents/ui/AlarmsView.qml
 msgid "Save"
-msgstr ""
+msgstr "저장"
 
 #: ../contents/ui/calendars/CalendarManager.qml
 msgctxt "event with no summary"
@@ -276,21 +277,23 @@ msgstr "Google에 로그아웃되었습니다. 다시 로그인하십시오."
 
 #: ../contents/ui/calendars/GoogleApiSession.qml
 msgid "Could not connect to Google. Will try again soon."
-msgstr ""
+msgstr "Google에 연결할 수 없습니다. 나중에 다시 시도합니다."
 
 #: ../contents/ui/calendars/GoogleApiSession.qml
 msgid "Could not refresh the Google login (%1). Will try again soon."
-msgstr ""
+msgstr "Google 로그인을 새로 고칠 수 없습니다(%1). 나중에 다시 시도합니다."
 
 #: ../contents/ui/calendars/GoogleApiSession.qml
 msgid "Could not refresh the Google login. Will try again soon."
-msgstr ""
+msgstr "Google 로그인을 새로 고칠 수 없습니다. 나중에 다시 시도합니다."
 
 #: ../contents/ui/calendars/GoogleApiSession.qml
 msgid ""
 "Your Google login has expired. Open the widget's settings → Google Calendar, "
 "then logout and login again."
 msgstr ""
+"Google 로그인이 만료되었습니다. 위젯 설정 → Google Calendar를 열고 로그아웃"
+"한 후 다시 로그인하십시오."
 
 #: ../contents/ui/calendars/GoogleApiSession.qml ../contents/ui/Logic.qml
 msgid "Could not connect"
@@ -306,7 +309,7 @@ msgstr "나중에 다시 시도하십시오."
 
 #: ../contents/ui/calendars/GoogleApiSession.qml
 msgid "Please logout and login to Google Calendar again."
-msgstr ""
+msgstr "Google Calendar에서 로그아웃한 후 다시 로그인하십시오."
 
 #: ../contents/ui/calendars/GoogleApiSession.qml
 msgid "Too many web requests. Will try again soon."
@@ -314,32 +317,32 @@ msgstr "웹 요청이 너무 많습니다. 나중에 다시 시도하십시오."
 
 #: ../contents/ui/ClockPage.qml
 msgid "Add timer"
-msgstr ""
+msgstr "타이머 추가"
 
 #: ../contents/ui/ClockPage.qml
 msgid "New alarm"
-msgstr ""
+msgstr "새 알람"
 
 #: ../contents/ui/ClockPage.qml ../contents/ui/PomodoroView.qml
 #: ../contents/ui/TimerListView.qml
 msgid "Pause"
-msgstr ""
+msgstr "일시 정지"
 
 #: ../contents/ui/ClockPage.qml
 msgid "Start focus"
-msgstr ""
+msgstr "집중 시작"
 
 #: ../contents/ui/ClockPage.qml
 msgid "Timers"
-msgstr ""
+msgstr "타이머"
 
 #: ../contents/ui/ClockPage.qml ../contents/ui/config/ConfigLayout.qml
 msgid "Alarms"
-msgstr ""
+msgstr "알람"
 
 #: ../contents/ui/ClockPage.qml ../contents/ui/PomodoroModel.qml
 msgid "Focus"
-msgstr ""
+msgstr "집중"
 
 #: ../contents/ui/config/ConfigAgenda.qml
 msgid "Text"
@@ -347,7 +350,7 @@ msgstr "텍스트"
 
 #: ../contents/ui/config/ConfigAgenda.qml
 msgid "Font size:"
-msgstr ""
+msgstr "글꼴 크기:"
 
 #: ../contents/ui/config/ConfigAgenda.qml
 #: ../contents/ui/config/ConfigGeneral.qml
@@ -356,98 +359,100 @@ msgstr "픽셀"
 
 #: ../contents/ui/config/ConfigAgenda.qml
 msgid "(0px = System Settings → Fonts → General)"
-msgstr ""
+msgstr "(0픽셀 = 시스템 설정 → 글꼴 → 일반)"
 
 #: ../contents/ui/config/ConfigAgenda.qml
 msgid "Show event descriptions"
-msgstr ""
+msgstr "이벤트 설명 표시"
 
 #: ../contents/ui/config/ConfigAgenda.qml
 msgid "Hide the details line under all-day events"
-msgstr ""
+msgstr "하루 종일 이벤트 아래의 세부 정보 줄 숨기기"
 
 #: ../contents/ui/config/ConfigAgenda.qml
 msgid "Show video call links (Google Meet)"
-msgstr ""
+msgstr "화상 통화 링크 표시(Google Meet)"
 
 #: ../contents/ui/config/ConfigAgenda.qml
 msgid "Multi-day events:"
-msgstr ""
+msgstr "여러 날에 걸친 이벤트:"
 
 #: ../contents/ui/config/ConfigAgenda.qml
 msgid "Show on every day"
-msgstr ""
+msgstr "매일 표시"
 
 #: ../contents/ui/config/ConfigAgenda.qml
 msgid "Show on the first day and today"
-msgstr ""
+msgstr "첫날과 오늘 표시"
 
 #: ../contents/ui/config/ConfigAgenda.qml
 msgid "Show overdue tasks under today"
-msgstr ""
+msgstr "기한이 지난 할 일을 오늘 아래에 표시"
 
 #: ../contents/ui/config/ConfigAgenda.qml
 msgid "New event form remembers the last calendar used"
-msgstr ""
+msgstr "새 이벤트 양식에서 마지막으로 사용한 달력 기억"
 
 #: ../contents/ui/config/ConfigAgenda.qml
 msgid "Spacing and Colors"
-msgstr ""
+msgstr "간격 및 색상"
 
 #: ../contents/ui/config/ConfigAgenda.qml
 msgid "Between days:"
-msgstr ""
+msgstr "날짜 사이:"
 
 #: ../contents/ui/config/ConfigAgenda.qml
 msgid "Between events:"
-msgstr ""
+msgstr "이벤트 사이:"
 
 #: ../contents/ui/config/ConfigAgenda.qml
 msgid "Event in progress:"
-msgstr ""
+msgstr "진행 중인 이벤트:"
 
 #: ../contents/ui/config/ConfigCalendar.qml ../contents/ui/PopupCompact.qml
 msgid "Month"
-msgstr ""
+msgstr "월"
 
 #: ../contents/ui/config/ConfigCalendar.qml
 msgid "First day of the week:"
-msgstr ""
+msgstr "한 주의 시작 요일:"
 
 #: ../contents/ui/config/ConfigCalendar.qml
 msgid "Follow my language and region settings"
-msgstr ""
+msgstr "언어 및 지역 설정 따르기"
 
 #: ../contents/ui/config/ConfigCalendar.qml
 msgid "Double-clicking a day:"
-msgstr ""
+msgstr "날짜를 두 번 클릭할 때:"
 
 #: ../contents/ui/config/ConfigCalendar.qml
 msgid "Starts a new event in Google Calendar (opens your browser)"
-msgstr ""
+msgstr "Google Calendar에서 새 이벤트 시작(브라우저가 열림)"
 
 #: ../contents/ui/config/ConfigCalendar.qml
 #: ../contents/ui/config/ConfigGeneral.qml
 msgid "Does nothing"
-msgstr ""
+msgstr "아무 것도 하지 않음"
 
 #: ../contents/ui/config/ConfigCalendar.qml
 msgid "Calendar sources"
-msgstr ""
+msgstr "달력 소스"
 
 #: ../contents/ui/config/ConfigCalendar.qml
 msgid ""
 "Google Calendar and Google Tasks are set up on the Google Calendar page. "
 "Plasma's own calendar plugins, such as holidays:"
 msgstr ""
+"Google Calendar와 Google Tasks는 Google Calendar 페이지에서 설정합니다. "
+"Plasma 자체의 달력 플러그인(예: 공휴일):"
 
 #: ../contents/ui/config/ConfigEvents.qml
 msgid "Updates"
-msgstr ""
+msgstr "업데이트"
 
 #: ../contents/ui/config/ConfigEvents.qml
 msgid "Check for new events every:"
-msgstr ""
+msgstr "새 이벤트 확인 간격:"
 
 #: ../contents/ui/config/ConfigEvents.qml
 msgctxt "Polling interval in minutes"
@@ -460,26 +465,26 @@ msgstr "알림"
 
 #: ../contents/ui/config/ConfigEvents.qml
 msgid "Remind me before events"
-msgstr ""
+msgstr "이벤트 전에 알림"
 
 #: ../contents/ui/config/ConfigEvents.qml
 #: ../contents/ui/config/ConfigLayout.qml
 msgctxt "minutes"
 msgid "min"
-msgstr ""
+msgstr "분"
 
 #: ../contents/ui/config/ConfigEvents.qml
 msgctxt "remind this many minutes before the event"
 msgid "before the event"
-msgstr ""
+msgstr "이벤트 전"
 
 #: ../contents/ui/config/ConfigEvents.qml
 msgid "Notify me when an event starts"
-msgstr ""
+msgstr "이벤트가 시작될 때 알림"
 
 #: ../contents/ui/config/ConfigGeneral.qml
 msgid "These settings are for the clock shown when the widget is in a panel."
-msgstr ""
+msgstr "이 설정은 위젯이 패널에 있을 때 표시되는 시계에 적용됩니다."
 
 #: ../contents/ui/config/ConfigGeneral.qml
 msgid "Time Format"
@@ -499,7 +504,7 @@ msgstr "1열:"
 
 #: ../contents/ui/config/ConfigGeneral.qml
 msgid "Presets:"
-msgstr ""
+msgstr "사전 설정:"
 
 #: ../contents/ui/config/ConfigGeneral.qml
 msgid "Bold"
@@ -507,7 +512,7 @@ msgstr "굵게"
 
 #: ../contents/ui/config/ConfigGeneral.qml
 msgid "Show a second line"
-msgstr ""
+msgstr "두 번째 줄 표시"
 
 #: ../contents/ui/config/ConfigGeneral.qml
 msgid "Line 2:"
@@ -515,53 +520,55 @@ msgstr "2열:"
 
 #: ../contents/ui/config/ConfigGeneral.qml
 msgid "Size"
-msgstr ""
+msgstr "크기"
 
 #: ../contents/ui/config/ConfigGeneral.qml
 msgid "Fixed clock height:"
-msgstr ""
+msgstr "고정 시계 높이:"
 
 #: ../contents/ui/config/ConfigGeneral.qml
 msgid "(0px = scale to fit)"
-msgstr ""
+msgstr "(0픽셀 = 크기에 맞춤)"
 
 #: ../contents/ui/config/ConfigGeneral.qml
 msgid "Line 2 height:"
-msgstr ""
+msgstr "2열 높이:"
 
 #: ../contents/ui/config/ConfigGeneral.qml
 msgid "Scrolling over the clock"
-msgstr ""
+msgstr "시계 위에서 스크롤할 때"
 
 #: ../contents/ui/config/ConfigGeneral.qml
 msgid "Changes the volume (with Plasma's on-screen display)"
-msgstr ""
+msgstr "볼륨 변경(Plasma 화면 표시 사용)"
 
 #: ../contents/ui/config/ConfigGeneral.qml
 msgid "Runs a command of your own"
-msgstr ""
+msgstr "사용자 명령 실행"
 
 #: ../contents/ui/config/ConfigGeneral.qml
 msgid "Scroll up:"
-msgstr ""
+msgstr "위로 스크롤:"
 
 #: ../contents/ui/config/ConfigGeneral.qml
 msgid "Scroll down:"
-msgstr ""
+msgstr "아래로 스크롤:"
 
 #: ../contents/ui/config/ConfigGeneral.qml
 msgid "Troubleshooting"
-msgstr ""
+msgstr "문제 해결"
 
 #: ../contents/ui/config/ConfigGeneral.qml
 msgid ""
 "Debug logging can record sensitive information, such as calendar details. "
 "Read it with %1."
 msgstr ""
+"디버그 로그에는 달력 세부 정보와 같은 민감한 정보가 기록될 수 있습니다. "
+"%1(으)로 읽을 수 있습니다."
 
 #: ../contents/ui/config/ConfigGeneral.qml
 msgid "Log debugging details"
-msgstr ""
+msgstr "디버그 정보 기록"
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid "Login"
@@ -569,7 +576,7 @@ msgstr "로그인"
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid "Logged in. Your calendars sync automatically."
-msgstr ""
+msgstr "로그인했습니다. 달력이 자동으로 동기화됩니다."
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid "Logout"
@@ -586,16 +593,21 @@ msgid ""
 "Google requires each user to have their own (free) login client. Set one up "
 "once in Google Cloud, then paste its Client ID and Client Secret below."
 msgstr ""
+"Google에서는 각 사용자가 자신의 (무료) 로그인 클라이언트를 가지도록 요구합니"
+"다. Google Cloud에서 한 번 설정한 다음 클라이언트 ID와 클라이언트 보안 비밀"
+"을 아래에 붙여 넣으십시오."
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid "Setup steps in Google Cloud (about 5 minutes)"
-msgstr ""
+msgstr "Google Cloud 설정 단계(약 5분)"
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid ""
 "1. Open <a href=\"%1\">Google Cloud Console</a> and create a project (or "
 "pick an existing one) from the project dropdown at the top."
 msgstr ""
+"1. <a href=\"%1\">Google Cloud Console</a>을 열고 맨 위의 프로젝트 드롭다운에"
+"서 프로젝트를 만들거나 기존 프로젝트를 선택합니다."
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid ""
@@ -603,6 +615,9 @@ msgid ""
 "Choose user type <b>External</b>, fill in an app name and your email, and "
 "finish the wizard."
 msgstr ""
+"2. <a href=\"%1\">Google Auth Platform</a>을 열고 \"시작하기\"를 클릭합니다. "
+"사용자 유형으로 <b>외부</b>를 선택하고, 앱 이름과 이메일을 입력한 후 마법사"
+"를 완료합니다."
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid ""
@@ -613,6 +628,13 @@ msgid ""
 "github.com/Natetronn/plasma-event-calendar) with github.com as the domain. "
 "Leave the logo empty, since a logo makes Google require a review. Click Save."
 msgstr ""
+"3. \"브랜딩\" 탭에서 <b>애플리케이션 홈페이지</b>와 <b>애플리케이션 개인정보"
+"처리방침 링크</b>를 입력하고, 해당 사이트의 도메인을 <b>승인된 도메인</b>에 "
+"추가합니다. 이 항목이 없으면 Google에서 앱을 게시할 수 없습니다. 직접 관리하"
+"는 페이지라면 무엇이든 됩니다. 예를 들어 이 위젯의 GitHub 페이지(https://"
+"github.com/Natetronn/plasma-event-calendar)와 도메인 github.com을 사용할 수 "
+"있습니다. 로고를 넣으면 Google에서 검토를 요구하므로 로고는 비워 두십시오. 저"
+"장을 클릭합니다."
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid ""
@@ -624,12 +646,20 @@ msgid ""
 "Google warns that the app isn't verified; click \"Advanced\" and then \"Go "
 "to (your app name)\" to continue."
 msgstr ""
+"4. <b>중요:</b> \"대상\" 탭에서 <b>앱 게시</b>를 클릭하고 확인하여 게시 상태"
+"를 \"프로덕션\"으로 만듭니다. \"테스트\" 상태로 두지 마십시오. Google은 테스"
+"트 앱의 로그인을 7일 후에 만료시키므로 매주 다시 로그인해야 합니다. 개인 용도"
+"로는 확인 대화 상자에 인증이 언급되어 있더라도 Google의 검토가 필요하지 않습"
+"니다. 로그인할 때 Google에서 앱이 확인되지 않았다고 경고합니다. \"고급\"을 클"
+"릭한 다음 \"(앱 이름)(으)로 이동\"을 클릭하여 계속하십시오."
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid ""
 "5. Open <a href=\"%1\">API Library</a> and enable the <b>Google Calendar "
 "API</b> and <b>Google Tasks API</b> for this project."
 msgstr ""
+"5. <a href=\"%1\">API 라이브러리</a>를 열고 이 프로젝트에서 <b>Google "
+"Calendar API</b>와 <b>Google Tasks API</b>를 사용 설정합니다."
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid ""
@@ -638,40 +668,47 @@ msgid ""
 "(Desktop app clients don't need a redirect URI added — Google automatically "
 "allows any http://127.0.0.1:port address for this client type.)"
 msgstr ""
+"6. <a href=\"%1\">클라이언트</a>를 열고 \"클라이언트 만들기\"를 클릭한 다음 "
+"애플리케이션 유형으로 <b>데스크톱 앱</b>을 선택하고 아무 이름이나 지정하여 만"
+"듭니다. (데스크톱 앱 클라이언트에는 리디렉션 URI를 추가할 필요가 없습니다. "
+"이 클라이언트 유형에서는 Google이 http://127.0.0.1:포트 주소를 자동으로 허용"
+"합니다.)"
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid ""
 "7. Copy the Client ID and Client Secret it shows you into the two fields "
 "below."
 msgstr ""
+"7. 표시된 클라이언트 ID와 클라이언트 보안 비밀을 아래의 두 입력란에 복사합니"
+"다."
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid "Client ID:"
-msgstr ""
+msgstr "클라이언트 ID:"
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid "Eg: 1234567890-abc...xyz.apps.googleusercontent.com"
-msgstr ""
+msgstr "예: 1234567890-abc...xyz.apps.googleusercontent.com"
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid "Client Secret:"
-msgstr ""
+msgstr "클라이언트 보안 비밀:"
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid "Eg: GOCSPX-..."
-msgstr ""
+msgstr "예: GOCSPX-..."
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid "Waiting for browser…"
-msgstr ""
+msgstr "브라우저 대기 중…"
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid "Login with Google"
-msgstr ""
+msgstr "Google로 로그인"
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid "(fill in the Client ID and Client Secret above first)"
-msgstr ""
+msgstr "(위의 클라이언트 ID와 클라이언트 보안 비밀을 먼저 입력하십시오)"
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid "Calendars"
@@ -708,45 +745,47 @@ msgstr "\"Google 캘린더의 목표에서 추가됨\" 설명 숨기기"
 
 #: ../contents/ui/config/ConfigLayout.qml
 msgid "Popup layout"
-msgstr ""
+msgstr "팝업 레이아웃"
 
 #: ../contents/ui/config/ConfigLayout.qml
 msgid "Plasma Native"
-msgstr ""
+msgstr "Plasma 기본"
 
 #: ../contents/ui/config/ConfigLayout.qml
 msgid "The month and a 5-day forecast beside the agenda"
-msgstr ""
+msgstr "일정 옆에 월과 5일 예보 표시"
 
 #: ../contents/ui/config/ConfigLayout.qml
 msgid "Today First"
-msgstr ""
+msgstr "오늘 우선"
 
 #: ../contents/ui/config/ConfigLayout.qml
 msgid "Today's date and weather, the next hours, then the month and agenda"
-msgstr ""
+msgstr "오늘 날짜와 날씨, 앞으로의 몇 시간, 그다음 월과 일정"
 
 #: ../contents/ui/config/ConfigLayout.qml
 msgid "Compact"
-msgstr ""
+msgstr "간결"
 
 #: ../contents/ui/config/ConfigLayout.qml
 msgid "One narrow column with Agenda, Month and Clock tabs"
-msgstr ""
+msgstr "일정, 월, 시계 탭이 있는 좁은 단일 열"
 
 #: ../contents/ui/config/ConfigLayout.qml
 msgid ""
 "Plasma remembers the popup's size. If a layout opens at an awkward size, "
 "drag its edge once to resize it."
 msgstr ""
+"Plasma는 팝업의 크기를 기억합니다. 레이아웃이 어색한 크기로 열리면 가장자리"
+"를 한 번 끌어서 크기를 조정하십시오."
 
 #: ../contents/ui/config/ConfigLayout.qml
 msgid "Show in the popup"
-msgstr ""
+msgstr "팝업에 표시"
 
 #: ../contents/ui/config/ConfigLayout.qml
 msgid "Weather forecast"
-msgstr ""
+msgstr "날씨 예보"
 
 #: ../contents/ui/config/ConfigLayout.qml ../contents/ui/TimerListModel.qml
 #: ../contents/ui/TimerModel.qml
@@ -755,71 +794,75 @@ msgstr "타이머"
 
 #: ../contents/ui/config/ConfigLayout.qml
 msgid "Timer sound:"
-msgstr ""
+msgstr "타이머 소리:"
 
 #: ../contents/ui/config/ConfigLayout.qml
 msgid "Focus (Pomodoro)"
-msgstr ""
+msgstr "집중(Pomodoro)"
 
 #: ../contents/ui/config/ConfigLayout.qml
 msgid ""
 "The Focus page on the Compact layout's Clock tab runs focus sessions with "
 "short breaks, and a long break every few sessions. It uses the timer sound."
 msgstr ""
+"간결 레이아웃의 시계 탭에 있는 집중 페이지에서는 짧은 휴식을 사이에 두고 집"
+"중 세션을 실행하며, 몇 세션마다 긴 휴식을 가집니다. 타이머 소리를 사용합니다."
 
 #: ../contents/ui/config/ConfigLayout.qml
 msgid "Focus session:"
-msgstr ""
+msgstr "집중 세션:"
 
 #: ../contents/ui/config/ConfigLayout.qml
 msgid "Short break:"
-msgstr ""
+msgstr "짧은 휴식:"
 
 #: ../contents/ui/config/ConfigLayout.qml
 msgid "Long break:"
-msgstr ""
+msgstr "긴 휴식:"
 
 #: ../contents/ui/config/ConfigLayout.qml
 msgid "Long break after every:"
-msgstr ""
+msgstr "긴 휴식 간격:"
 
 #: ../contents/ui/config/ConfigLayout.qml
 msgid "focus sessions"
-msgstr ""
+msgstr "집중 세션마다"
 
 #: ../contents/ui/config/ConfigLayout.qml
 msgid "Start the next phase by itself"
-msgstr ""
+msgstr "다음 단계를 자동으로 시작"
 
 #: ../contents/ui/config/ConfigLayout.qml
 msgid ""
 "Alarms and extra timers are on the Clock tab of the Compact layout. They "
 "ring while the popup is closed."
 msgstr ""
+"알람과 추가 타이머는 간결 레이아웃의 시계 탭에 있습니다. 팝업이 닫혀 있어도 "
+"울립니다."
 
 #: ../contents/ui/config/ConfigLayout.qml
 msgid "Alarm sound:"
-msgstr ""
+msgstr "알람 소리:"
 
 #: ../contents/ui/config/ConfigLayout.qml
 msgid "Desktop widget"
-msgstr ""
+msgstr "데스크톱 위젯"
 
 #: ../contents/ui/config/ConfigLayout.qml
 msgid "Show a background when placed on the desktop"
-msgstr ""
+msgstr "데스크톱에 놓았을 때 배경 표시"
 
 #: ../contents/ui/config/ConfigTimezones.qml
 msgid "Search time zones…"
-msgstr ""
+msgstr "시간대 검색…"
 
 #: ../contents/ui/config/ConfigTimezones.qml
 msgid "Local"
-msgstr ""
+msgstr "로컬"
 
 #: ../contents/ui/config/ConfigTimezones.qml
 msgid "System time zone"
-msgstr ""
+msgstr "시스템 시간대"
 
 #: ../contents/ui/config/ConfigTimezones.qml
 msgid "Cannot deselect Local time from the tooltip"
@@ -827,67 +870,71 @@ msgstr "툴팁에서 지역 시간 선택을 해제할 수 없음"
 
 #: ../contents/ui/config/ConfigWeather.qml
 msgid "Weather provider"
-msgstr ""
+msgstr "날씨 제공자"
 
 #: ../contents/ui/config/ConfigWeather.qml
 msgid "OpenWeatherMap: worldwide, needs a free API key"
-msgstr ""
+msgstr "OpenWeatherMap: 전 세계 지원, 무료 API 키 필요"
 
 #: ../contents/ui/config/ConfigWeather.qml
 msgid "Environment Canada: Canadian cities, no key needed"
-msgstr ""
+msgstr "Environment Canada: 캐나다 도시, 키 불필요"
 
 #: ../contents/ui/config/ConfigWeather.qml
 msgid "How to get a free API key (about 2 minutes)"
-msgstr ""
+msgstr "무료 API 키를 얻는 방법(약 2분)"
 
 #: ../contents/ui/config/ConfigWeather.qml
 msgid "1. Create a free account at <a href=\"%1\">openweathermap.org</a>."
-msgstr ""
+msgstr "1. <a href=\"%1\">openweathermap.org</a>에서 무료 계정을 만듭니다."
 
 #: ../contents/ui/config/ConfigWeather.qml
 msgid ""
 "2. Open your <a href=\"%1\">API keys</a> page and copy the key (the free "
 "plan is enough)."
 msgstr ""
+"2. <a href=\"%1\">API 키</a> 페이지를 열고 키를 복사합니다(무료 요금제로 충분"
+"합니다)."
 
 #: ../contents/ui/config/ConfigWeather.qml
 msgid ""
 "3. Paste it below, then find your city. A brand new key can take an hour or "
 "two before it starts working."
 msgstr ""
+"3. 아래에 붙여 넣은 다음 도시를 찾으십시오. 새로 발급된 키는 작동하기까지 한"
+"두 시간이 걸릴 수 있습니다."
 
 #: ../contents/ui/config/ConfigWeather.qml
 msgid "API key:"
-msgstr ""
+msgstr "API 키:"
 
 #: ../contents/ui/config/ConfigWeather.qml
 msgid "Paste your OpenWeatherMap API key"
-msgstr ""
+msgstr "OpenWeatherMap API 키를 붙여 넣으십시오"
 
 #: ../contents/ui/config/ConfigWeather.qml
 msgid "City:"
-msgstr ""
+msgstr "도시:"
 
 #: ../contents/ui/config/ConfigWeather.qml
 msgid "City id, eg: 5983720"
-msgstr ""
+msgstr "도시 ID, 예: 5983720"
 
 #: ../contents/ui/config/ConfigWeather.qml
 msgid "Find City…"
-msgstr ""
+msgstr "도시 찾기…"
 
 #: ../contents/ui/config/ConfigWeather.qml
 msgid "Enter your API key first: the city search uses it."
-msgstr ""
+msgstr "먼저 API 키를 입력하십시오. 도시 검색에 사용됩니다."
 
 #: ../contents/ui/config/ConfigWeather.qml
 msgid "City id, eg: on-14"
-msgstr ""
+msgstr "도시 ID, 예: on-14"
 
 #: ../contents/ui/config/ConfigWeather.qml
 msgid "Display"
-msgstr ""
+msgstr "표시"
 
 #: ../contents/ui/config/ConfigWeather.qml
 msgid "Units:"
@@ -907,29 +954,32 @@ msgstr "절대온도"
 
 #: ../contents/ui/config/ConfigWeather.qml
 msgid "Outline weather icons (easier to see on busy wallpapers)"
-msgstr ""
+msgstr "날씨 아이콘에 윤곽선 표시(복잡한 배경 화면에서 더 잘 보임)"
 
 #: ../contents/ui/config/GoogleLoginManager.qml
 msgid "Google login was cancelled."
-msgstr ""
+msgstr "Google 로그인이 취소되었습니다."
 
 #: ../contents/ui/config/GoogleLoginManager.qml
 msgid ""
 "Could not start the local login listener (port %1 is already in use). Close "
 "whatever's using it and try again."
 msgstr ""
+"로컬 로그인 수신기를 시작할 수 없습니다(포트 %1이(가) 이미 사용 중입니다). 사"
+"용 중인 프로그램을 종료한 후 다시 시도하십시오."
 
 #: ../contents/ui/config/GoogleLoginManager.qml
 msgid "Google login timed out. Please try again."
-msgstr ""
+msgstr "Google 로그인 시간이 초과되었습니다. 다시 시도하십시오."
 
 #: ../contents/ui/config/GoogleLoginManager.qml
 msgid "Google login failed: %1"
-msgstr ""
+msgstr "Google 로그인 실패: %1"
 
 #: ../contents/ui/config/GoogleLoginManager.qml
 msgid "Google login failed: unexpected response from the local login listener."
 msgstr ""
+"Google 로그인 실패: 로컬 로그인 수신기에서 예기치 않은 응답을 받았습니다."
 
 #: ../contents/ui/config/OpenWeatherMapCityDialog.qml
 #: ../contents/ui/config/WeatherCanadaCityDialog.qml
@@ -939,7 +989,7 @@ msgstr "도시 선택"
 #: ../contents/ui/config/OpenWeatherMapCityDialog.qml
 #: ../contents/ui/config/WeatherCanadaCityDialog.qml
 msgid "Fetched from <a href=\"%1\">%1</a>"
-msgstr ""
+msgstr "데이터 출처: <a href=\"%1\">%1</a>"
 
 #: ../contents/ui/config/OpenWeatherMapCityDialog.qml
 #: ../contents/ui/config/WeatherCanadaCityDialog.qml
@@ -973,7 +1023,7 @@ msgstr "yyyy년 MMM d일"
 
 #: ../contents/ui/DurationSelector.qml
 msgid "to"
-msgstr ""
+msgstr "~"
 
 #: ../contents/ui/EditEventForm.qml ../contents/ui/EditTaskForm.qml
 msgid "Event Title"
@@ -1002,29 +1052,29 @@ msgstr "기한 추가"
 
 #: ../contents/ui/ForecastRow.qml
 msgid "<b>Morning:</b> %1°"
-msgstr ""
+msgstr "<b>아침:</b> %1°"
 
 #: ../contents/ui/ForecastRow.qml
 msgid "<b>Day:</b> %1°"
-msgstr ""
+msgstr "<b>낮:</b> %1°"
 
 #: ../contents/ui/ForecastRow.qml
 msgid "<b>Evening:</b> %1°"
-msgstr ""
+msgstr "<b>저녁:</b> %1°"
 
 #: ../contents/ui/ForecastRow.qml
 msgid "<b>Night:</b> %1°"
-msgstr ""
+msgstr "<b>밤:</b> %1°"
 
 #: ../contents/ui/HourlyStrip.qml
 msgctxt "the current hour in the forecast"
 msgid "Now"
-msgstr ""
+msgstr "지금"
 
 #: ../contents/ui/HourlyStrip.qml
 msgctxt "rain amount in millimetres"
 msgid "%1 mm"
-msgstr ""
+msgstr "%1 mm"
 
 #: ../contents/ui/lib/ConfigFontFamily.qml
 msgctxt "Use default font"
@@ -1033,7 +1083,7 @@ msgstr "기본값"
 
 #: ../contents/ui/lib/ConfigNotification.qml
 msgid "Sound:"
-msgstr ""
+msgstr "소리:"
 
 #: ../contents/ui/lib/ConfigSound.qml
 msgid "Choose a sound effect"
@@ -1097,17 +1147,17 @@ msgstr "%1s"
 #: ../contents/ui/LocaleFuncs.js
 msgid "%1 min"
 msgid_plural "%1 min"
-msgstr[0] ""
+msgstr[0] "%1분"
 
 #: ../contents/ui/LocaleFuncs.js
 msgid "%1 hour"
 msgid_plural "%1 hours"
-msgstr[0] ""
+msgstr[0] "%1시간"
 
 #: ../contents/ui/LocaleFuncs.js
 msgctxt "duration: hours, minutes"
 msgid "%1 h %2 min"
-msgstr ""
+msgstr "%1시간 %2분"
 
 #: ../contents/ui/Logic.qml
 msgid "Weather API limit reached"
@@ -1115,7 +1165,7 @@ msgstr "날씨 API의 제한에 도달하였습니다"
 
 #: ../contents/ui/main.qml
 msgid "Copy to Clipboard"
-msgstr ""
+msgstr "클립보드에 복사"
 
 #. i18nd("plasma_applet_org.kde.plasma.digitalclock", "Set Time Format…")
 #. icon.name: "gnumeric-format-thousand-separator"
@@ -1125,15 +1175,15 @@ msgstr "언어 설정…"
 
 #: ../contents/ui/MonthGrid.qml
 msgid "(No title)"
-msgstr ""
+msgstr "(제목 없음)"
 
 #: ../contents/ui/MonthGrid.qml
 msgid "Previous month"
-msgstr ""
+msgstr "이전 달"
 
 #: ../contents/ui/MonthGrid.qml
 msgid "Next month"
-msgstr ""
+msgstr "다음 달"
 
 #: ../contents/ui/NewEventForm.qml
 msgid "Eg: 9am-5pm Work"
@@ -1142,99 +1192,99 @@ msgstr "예: 오전 9시 - 오전 5시 직장"
 #: ../contents/ui/NextEventCard.qml
 msgctxt "event is happening now"
 msgid "Now"
-msgstr ""
+msgstr "지금"
 
 #: ../contents/ui/NextEventCard.qml
 msgctxt "event starts in %1 minutes"
 msgid "In %1 min"
-msgstr ""
+msgstr "%1분 후"
 
 #: ../contents/ui/NextEventCard.qml
 msgctxt "event starts in %1 hours"
 msgid "In %1 h"
-msgstr ""
+msgstr "%1시간 후"
 
 #: ../contents/ui/NextEventCard.qml
 msgctxt "%1 = time"
 msgid "Rain until %1"
-msgstr ""
+msgstr "%1까지 비"
 
 #: ../contents/ui/NextEventCard.qml
 msgctxt "today's high and low temperatures"
 msgid "high %1°, low %2°"
-msgstr ""
+msgstr "최고 %1°, 최저 %2°"
 
 #: ../contents/ui/NextEventCard.qml
 msgid "No timed events this week"
-msgstr ""
+msgstr "이번 주에는 시간이 지정된 이벤트가 없음"
 
 #: ../contents/ui/PomodoroModel.qml
 msgid "Short break"
-msgstr ""
+msgstr "짧은 휴식"
 
 #: ../contents/ui/PomodoroModel.qml
 msgid "Long break"
-msgstr ""
+msgstr "긴 휴식"
 
 #: ../contents/ui/PomodoroModel.qml
 msgid "Focus session done"
-msgstr ""
+msgstr "집중 세션 완료"
 
 #: ../contents/ui/PomodoroModel.qml
 msgid "Break over"
-msgstr ""
+msgstr "휴식 종료"
 
 #: ../contents/ui/PomodoroModel.qml
 msgid "Take a %1 minute break"
-msgstr ""
+msgstr "%1분 동안 휴식하십시오"
 
 #: ../contents/ui/PomodoroModel.qml
 msgid "Time to focus: %1 minutes"
-msgstr ""
+msgstr "집중할 시간: %1분"
 
 #: ../contents/ui/PomodoroView.qml
 msgid "%1 focus session today"
 msgid_plural "%1 focus sessions today"
-msgstr[0] ""
+msgstr[0] "오늘 집중 세션 %1회"
 
 #: ../contents/ui/PomodoroView.qml
 msgid "Resume"
-msgstr ""
+msgstr "재개"
 
 #: ../contents/ui/PomodoroView.qml ../contents/ui/TimerListView.qml
 msgid "Start"
-msgstr ""
+msgstr "시작"
 
 #: ../contents/ui/PomodoroView.qml
 msgid "Skip"
-msgstr ""
+msgstr "건너뛰기"
 
 #: ../contents/ui/PomodoroView.qml
 msgid "Go to the next phase without finishing this one"
-msgstr ""
+msgstr "이 단계를 끝내지 않고 다음 단계로 이동"
 
 #: ../contents/ui/PomodoroView.qml ../contents/ui/TimerListView.qml
 msgid "Reset"
-msgstr ""
+msgstr "초기화"
 
 #: ../contents/ui/PomodoroView.qml
 msgid "Back to a fresh focus session"
-msgstr ""
+msgstr "새 집중 세션으로 돌아가기"
 
 #: ../contents/ui/PopupCompact.qml ../contents/ui/PopupStandard.qml
 #: ../contents/ui/PopupToday.qml
 msgid "Keep Open"
-msgstr ""
+msgstr "열어 두기"
 
 #: ../contents/ui/PopupCompact.qml ../contents/ui/PopupStandard.qml
 #: ../contents/ui/PopupToday.qml
 msgid "New event"
-msgstr ""
+msgstr "새 이벤트"
 
 #: ../contents/ui/PopupToday.qml
 msgctxt "today's date in the header"
 msgid "d MMMM"
-msgstr ""
+msgstr "MMMM d일"
 
 #: ../contents/ui/TimerInputView.qml
 msgid "&Start"
@@ -1246,7 +1296,7 @@ msgstr "타이머 완료"
 
 #: ../contents/ui/TimerListModel.qml
 msgid "Timer finished: %1 has passed"
-msgstr ""
+msgstr "타이머 완료: %1 경과"
 
 #: ../contents/ui/TimerListModel.qml ../contents/ui/TimerModel.qml
 msgid "%1 has passed"
@@ -1254,46 +1304,46 @@ msgstr "%1 초과"
 
 #: ../contents/ui/TimerListView.qml
 msgid "Other timers"
-msgstr ""
+msgstr "다른 타이머"
 
 #: ../contents/ui/TimerListView.qml
 msgid "Finished"
-msgstr ""
+msgstr "완료됨"
 
 #: ../contents/ui/TimerListView.qml
 msgid "Paused"
-msgstr ""
+msgstr "일시 정지됨"
 
 #: ../contents/ui/TimerListView.qml
 msgid "Ready"
-msgstr ""
+msgstr "준비됨"
 
 #: ../contents/ui/TimerListView.qml
 msgid "of %1"
-msgstr ""
+msgstr "/ %1"
 
 #: ../contents/ui/TimerListView.qml
 msgid "Add a minute"
-msgstr ""
+msgstr "1분 추가"
 
 #: ../contents/ui/TimerListView.qml
 msgid "Label (optional), eg. Pasta"
-msgstr ""
+msgstr "레이블(선택 사항), 예: 파스타"
 
 #: ../contents/ui/TimerListView.qml
 msgctxt "hours, short"
 msgid "%1 h"
-msgstr ""
+msgstr "%1시간"
 
 #: ../contents/ui/TimerListView.qml
 msgctxt "minutes, short"
 msgid "%1 min"
-msgstr ""
+msgstr "%1분"
 
 #: ../contents/ui/TimerListView.qml
 msgctxt "seconds, short"
 msgid "%1 s"
-msgstr ""
+msgstr "%1초"
 
 #: ../contents/ui/TimerModel.qml ../contents/ui/TimerView.qml
 msgid "Repeat"
@@ -1309,7 +1359,7 @@ msgstr "타이머 시작"
 
 #: ../contents/ui/TimerView.qml
 msgid "Scroll to add to duration"
-msgstr ""
+msgstr "스크롤하여 시간 늘리기"
 
 #: ../contents/ui/TimerView.qml
 msgid "Sound"
@@ -1339,34 +1389,39 @@ msgstr "%1부터 시작"
 #: ../contents/ui/UpdatedLabel.qml
 msgctxt "events were fetched"
 msgid "Updated just now"
-msgstr ""
+msgstr "방금 업데이트됨"
 
 #: ../contents/ui/UpdatedLabel.qml
 msgctxt "events were fetched"
 msgid "Updated %1 min ago"
 msgid_plural "Updated %1 min ago"
-msgstr[0] ""
+msgstr[0] "%1분 전에 업데이트됨"
 
 #: ../contents/ui/UpdatedLabel.qml
 msgctxt "events were fetched at %1"
 msgid "Updated at %1"
-msgstr ""
+msgstr "%1에 업데이트됨"
 
 #: ../contents/ui/WeatherStatus.qml
 msgid ""
 "Set up the weather (a free API key and your city) on the Weather settings "
 "page to see the forecast here."
 msgstr ""
+"여기에 예보를 표시하려면 날씨 설정 페이지에서 날씨(무료 API 키와 도시)를 설정"
+"하십시오."
 
 #: ../contents/ui/WeatherStatus.qml
 msgid ""
 "OpenWeatherMap didn't accept the API key. New keys can take an hour or two "
 "to start working; otherwise check the key on the Weather settings page."
 msgstr ""
+"OpenWeatherMap에서 API 키를 받아들이지 않았습니다. 새 키는 작동하기까지 한두 "
+"시간이 걸릴 수 있습니다. 그렇지 않다면 날씨 설정 페이지에서 키를 확인하십시"
+"오."
 
 #: ../contents/ui/WeatherStatus.qml
 msgid "Couldn't load the weather: %1"
-msgstr ""
+msgstr "날씨를 불러올 수 없습니다: %1"
 
 #~ msgid "Preset:"
 #~ msgstr "프리셋:"

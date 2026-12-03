@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: eventcalendar\n"
 "Report-Msgid-Bugs-To: https://github.com/Natetronn/plasma-event-calendar\n"
-"POT-Creation-Date: 2026-12-03 11:01-0800\n"
+"POT-Creation-Date: 2026-12-03 11:11-0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Mathias <EMAIL@ADDRESS>\n"
 "Language-Team: Swedish <LL@li.org>\n"
@@ -15,11 +15,11 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: ../metadata.json ../contents/ui/AgendaView.qml ../contents/ui/UpcomingEvents.qml
 msgid "Plasma Event Calendar"
-msgstr ""
+msgstr "Plasma Event Calendar"
 
 #: ../metadata.json
 msgid "Plasmoid for a calendar+agenda with weather that syncs to Google Calendar."
@@ -31,7 +31,7 @@ msgstr "Klocka"
 
 #: ../contents/config/config.qml
 msgid "Layout"
-msgstr ""
+msgstr "Layout"
 
 #: ../contents/config/config.qml
 msgid "Timezones"
@@ -67,48 +67,48 @@ msgstr "Alla dagar"
 
 #: ../contents/ui/AgendaEventItem.qml
 msgid "Video call"
-msgstr ""
+msgstr "Videosamtal"
 
 #: ../contents/ui/AgendaEventItem.qml
 msgid "All day"
-msgstr ""
+msgstr "Hela dagen"
 
 #: ../contents/ui/AgendaEventItem.qml
 msgctxt "event continues from an earlier day"
 msgid "Continues"
-msgstr ""
+msgstr "Fortsätter"
 
 #: ../contents/ui/AgendaEventItem.qml
 msgctxt "event is happening now"
 msgid "now"
-msgstr ""
+msgstr "nu"
 
 #: ../contents/ui/AgendaEventItem.qml
 msgctxt "event starts in %1 minutes"
 msgid "in %1 min"
-msgstr ""
+msgstr "om %1 min"
 
 #: ../contents/ui/AgendaEventItem.qml
 msgctxt "event starts in %1 hours"
 msgid "in %1 h"
-msgstr ""
+msgstr "om %1 h"
 
 #: ../contents/ui/AgendaEventItem.qml
 msgid "%1 day"
 msgid_plural "%1 days"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%1 dag"
+msgstr[1] "%1 dagar"
 
 #: ../contents/ui/AgendaEventItem.qml
 msgctxt "join a video call"
 msgid "Join"
-msgstr ""
+msgstr "Anslut"
 
 #: ../contents/ui/AgendaEventItem.qml
 msgid "Join %1"
-msgstr ""
+msgstr "Anslut till %1"
 
-#: ../contents/ui/AgendaEventItem.qml ../contents/ui/AgendaTaskItem.qml
+#: ../contents/ui/AgendaEventItem.qml ../contents/ui/AgendaTaskItem.qml ../contents/ui/AlarmsView.qml
 msgid "Edit"
 msgstr "Editera"
 
@@ -127,134 +127,134 @@ msgstr "Redigera i Webbläsare"
 #: ../contents/ui/AgendaListItem.qml
 msgctxt "agenda day heading date format"
 msgid "dddd d MMMM"
-msgstr ""
+msgstr "dddd d MMMM"
 
 #: ../contents/ui/AgendaListItem.qml
 msgctxt "agenda heading for today, %1 = date"
 msgid "Today · %1"
-msgstr ""
+msgstr "Idag · %1"
 
 #: ../contents/ui/AgendaListItem.qml
 msgctxt "agenda heading for tomorrow, %1 = date"
 msgid "Tomorrow · %1"
-msgstr ""
+msgstr "Imorgon · %1"
 
 #: ../contents/ui/AgendaListItem.qml ../contents/ui/ForecastRow.qml ../contents/ui/MonthGrid.qml
 msgid "Today"
-msgstr ""
+msgstr "Idag"
 
 #: ../contents/ui/AgendaListItem.qml ../contents/ui/NextEventCard.qml
 msgid "Tomorrow"
-msgstr ""
+msgstr "Imorgon"
 
 #: ../contents/ui/AgendaListItem.qml
 msgctxt "agenda day heading short date, with weekday"
 msgid "ddd d MMM"
-msgstr ""
+msgstr "ddd d MMM"
 
 #: ../contents/ui/AgendaListItem.qml
 msgctxt "agenda day heading short date"
 msgid "d MMM"
-msgstr ""
+msgstr "d MMM"
 
 #: ../contents/ui/AgendaListItem.qml
 msgid "Nothing scheduled"
-msgstr ""
+msgstr "Inget planerat"
 
 #: ../contents/ui/AgendaTaskItem.qml
 msgctxt "task due date"
 msgid "due today"
-msgstr ""
+msgstr "förfaller idag"
 
 #: ../contents/ui/AgendaTaskItem.qml
 msgctxt "task due date, %1 = date"
 msgid "due %1"
-msgstr ""
+msgstr "förfaller %1"
 
 #: ../contents/ui/AgendaTaskItem.qml ../contents/ui/LocaleFuncs.js
 msgctxt "short month+date format"
 msgid "MMM d"
-msgstr ""
+msgstr "d MMM"
 
 #: ../contents/ui/AgendaTaskItem.qml
 msgctxt "task with no title"
 msgid "(No title)"
-msgstr ""
+msgstr "(Ingen titel)"
 
 #: ../contents/ui/AgendaTaskItem.qml
 msgctxt "a task, %1 = due date text"
 msgid "Task · %1"
-msgstr ""
+msgstr "Uppgift · %1"
 
 #: ../contents/ui/AgendaTaskItem.qml
 msgid "Task"
-msgstr ""
+msgstr "Uppgift"
 
 #: ../contents/ui/AlarmModel.qml
 msgid "Once"
-msgstr ""
+msgstr "En gång"
 
 #: ../contents/ui/AlarmModel.qml
 msgid "Every day"
-msgstr ""
+msgstr "Varje dag"
 
 #: ../contents/ui/AlarmModel.qml
 msgid "Weekdays"
-msgstr ""
+msgstr "Vardagar"
 
 #: ../contents/ui/AlarmModel.qml
 msgid "Weekends"
-msgstr ""
+msgstr "Helger"
 
 #: ../contents/ui/AlarmModel.qml
 msgid "Alarm"
-msgstr ""
+msgstr "Alarm"
 
 #: ../contents/ui/AlarmModel.qml
 msgid "Missed alarm from %1"
-msgstr ""
+msgstr "Missat alarm från %1"
 
 #: ../contents/ui/AlarmModel.qml
 msgid "Snooze %1 minute"
 msgid_plural "Snooze %1 minutes"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Snooza %1 minut"
+msgstr[1] "Snooza %1 minuter"
 
 #: ../contents/ui/AlarmModel.qml
 msgid "Dismiss"
-msgstr ""
+msgstr "Avfärda"
 
 #: ../contents/ui/AlarmsView.qml
 msgid "No alarms yet"
-msgstr ""
+msgstr "Inga alarm än"
 
 #: ../contents/ui/AlarmsView.qml
 msgid "Alarm on"
-msgstr ""
+msgstr "Alarm på"
 
 #: ../contents/ui/AlarmsView.qml ../contents/ui/TimerListView.qml
 msgid "Delete"
-msgstr ""
+msgstr "Ta bort"
 
 #: ../contents/ui/AlarmsView.qml
 msgid "Time:"
-msgstr ""
+msgstr "Tid:"
 
 #: ../contents/ui/AlarmsView.qml
 msgid "Label (optional), eg. Wake up"
-msgstr ""
+msgstr "Etikett (valfri), t.ex. Vakna"
 
 #: ../contents/ui/AlarmsView.qml
 msgid "Repeat (none = once):"
-msgstr ""
+msgstr "Upprepa (ingen = en gång):"
 
 #: ../contents/ui/AlarmsView.qml ../contents/ui/TimerListView.qml
 msgid "Cancel"
-msgstr ""
+msgstr "Avbryt"
 
 #: ../contents/ui/AlarmsView.qml
 msgid "Save"
-msgstr ""
+msgstr "Spara"
 
 #: ../contents/ui/calendars/CalendarManager.qml
 msgctxt "event with no summary"
@@ -271,19 +271,19 @@ msgstr "Utloggad från Google. Logga in igen."
 
 #: ../contents/ui/calendars/GoogleApiSession.qml
 msgid "Could not connect to Google. Will try again soon."
-msgstr ""
+msgstr "Kunde inte ansluta till Google. Försöker igen snart."
 
 #: ../contents/ui/calendars/GoogleApiSession.qml
 msgid "Could not refresh the Google login (%1). Will try again soon."
-msgstr ""
+msgstr "Kunde inte förnya Google-inloggningen (%1). Försöker igen snart."
 
 #: ../contents/ui/calendars/GoogleApiSession.qml
 msgid "Could not refresh the Google login. Will try again soon."
-msgstr ""
+msgstr "Kunde inte förnya Google-inloggningen. Försöker igen snart."
 
 #: ../contents/ui/calendars/GoogleApiSession.qml
 msgid "Your Google login has expired. Open the widget's settings → Google Calendar, then logout and login again."
-msgstr ""
+msgstr "Din Google-inloggning har gått ut. Öppna widgetens inställningar → Google Calendar, logga ut och sedan in igen."
 
 #: ../contents/ui/calendars/GoogleApiSession.qml ../contents/ui/Logic.qml
 msgid "Could not connect"
@@ -299,7 +299,7 @@ msgstr "Försöker igen snart."
 
 #: ../contents/ui/calendars/GoogleApiSession.qml
 msgid "Please logout and login to Google Calendar again."
-msgstr ""
+msgstr "Logga ut och in på Google Calendar igen."
 
 #: ../contents/ui/calendars/GoogleApiSession.qml
 msgid "Too many web requests. Will try again soon."
@@ -307,31 +307,31 @@ msgstr "För många anslutsförfrågningar. Försöker igen snart."
 
 #: ../contents/ui/ClockPage.qml
 msgid "Add timer"
-msgstr ""
+msgstr "Lägg till timer"
 
 #: ../contents/ui/ClockPage.qml
 msgid "New alarm"
-msgstr ""
+msgstr "Nytt alarm"
 
 #: ../contents/ui/ClockPage.qml ../contents/ui/PomodoroView.qml ../contents/ui/TimerListView.qml
 msgid "Pause"
-msgstr ""
+msgstr "Paus"
 
 #: ../contents/ui/ClockPage.qml
 msgid "Start focus"
-msgstr ""
+msgstr "Starta fokus"
 
 #: ../contents/ui/ClockPage.qml
 msgid "Timers"
-msgstr ""
+msgstr "Timers"
 
 #: ../contents/ui/ClockPage.qml ../contents/ui/config/ConfigLayout.qml
 msgid "Alarms"
-msgstr ""
+msgstr "Alarm"
 
 #: ../contents/ui/ClockPage.qml ../contents/ui/PomodoroModel.qml
 msgid "Focus"
-msgstr ""
+msgstr "Fokus"
 
 #: ../contents/ui/config/ConfigAgenda.qml
 msgid "Text"
@@ -339,108 +339,108 @@ msgstr "Text"
 
 #: ../contents/ui/config/ConfigAgenda.qml
 msgid "Font size:"
-msgstr ""
+msgstr "Teckenstorlek:"
 
 #: ../contents/ui/config/ConfigAgenda.qml ../contents/ui/config/ConfigGeneral.qml
 msgid "px"
-msgstr ""
+msgstr "px"
 
 #: ../contents/ui/config/ConfigAgenda.qml
 msgid "(0px = System Settings → Fonts → General)"
-msgstr ""
+msgstr "(0 px = Systeminställningar → Typsnitt → Allmänt)"
 
 #: ../contents/ui/config/ConfigAgenda.qml
 msgid "Show event descriptions"
-msgstr ""
+msgstr "Visa händelsebeskrivningar"
 
 #: ../contents/ui/config/ConfigAgenda.qml
 msgid "Hide the details line under all-day events"
-msgstr ""
+msgstr "Dölj detaljraden under heldagshändelser"
 
 #: ../contents/ui/config/ConfigAgenda.qml
 msgid "Show video call links (Google Meet)"
-msgstr ""
+msgstr "Visa videosamtalslänkar (Google Meet)"
 
 #: ../contents/ui/config/ConfigAgenda.qml
 msgid "Multi-day events:"
-msgstr ""
+msgstr "Flerdagarshändelser:"
 
 #: ../contents/ui/config/ConfigAgenda.qml
 msgid "Show on every day"
-msgstr ""
+msgstr "Visa varje dag"
 
 #: ../contents/ui/config/ConfigAgenda.qml
 msgid "Show on the first day and today"
-msgstr ""
+msgstr "Visa första dagen och idag"
 
 #: ../contents/ui/config/ConfigAgenda.qml
 msgid "Show overdue tasks under today"
-msgstr ""
+msgstr "Visa försenade uppgifter under idag"
 
 #: ../contents/ui/config/ConfigAgenda.qml
 msgid "New event form remembers the last calendar used"
-msgstr ""
+msgstr "Formuläret för ny händelse kommer ihåg senast använda kalender"
 
 #: ../contents/ui/config/ConfigAgenda.qml
 msgid "Spacing and Colors"
-msgstr ""
+msgstr "Avstånd och färger"
 
 #: ../contents/ui/config/ConfigAgenda.qml
 msgid "Between days:"
-msgstr ""
+msgstr "Mellan dagar:"
 
 #: ../contents/ui/config/ConfigAgenda.qml
 msgid "Between events:"
-msgstr ""
+msgstr "Mellan händelser:"
 
 #: ../contents/ui/config/ConfigAgenda.qml
 msgid "Event in progress:"
-msgstr ""
+msgstr "Pågående händelse:"
 
 #: ../contents/ui/config/ConfigCalendar.qml ../contents/ui/PopupCompact.qml
 msgid "Month"
-msgstr ""
+msgstr "Månad"
 
 #: ../contents/ui/config/ConfigCalendar.qml
 msgid "First day of the week:"
-msgstr ""
+msgstr "Första veckodagen:"
 
 #: ../contents/ui/config/ConfigCalendar.qml
 msgid "Follow my language and region settings"
-msgstr ""
+msgstr "Följ mina språk- och regioninställningar"
 
 #: ../contents/ui/config/ConfigCalendar.qml
 msgid "Double-clicking a day:"
-msgstr ""
+msgstr "Dubbelklick på en dag:"
 
 #: ../contents/ui/config/ConfigCalendar.qml
 msgid "Starts a new event in Google Calendar (opens your browser)"
-msgstr ""
+msgstr "Startar en ny händelse i Google Calendar (öppnar webbläsaren)"
 
 #: ../contents/ui/config/ConfigCalendar.qml ../contents/ui/config/ConfigGeneral.qml
 msgid "Does nothing"
-msgstr ""
+msgstr "Gör ingenting"
 
 #: ../contents/ui/config/ConfigCalendar.qml
 msgid "Calendar sources"
-msgstr ""
+msgstr "Kalenderkällor"
 
 #: ../contents/ui/config/ConfigCalendar.qml
 msgid "Google Calendar and Google Tasks are set up on the Google Calendar page. Plasma's own calendar plugins, such as holidays:"
-msgstr ""
+msgstr "Google Calendar och Google Tasks ställs in på sidan Google Calendar. Plasmas egna kalenderinsticksmoduler, till exempel helgdagar:"
 
 #: ../contents/ui/config/ConfigEvents.qml
 msgid "Updates"
-msgstr ""
+msgstr "Uppdateringar"
 
 #: ../contents/ui/config/ConfigEvents.qml
 msgid "Check for new events every:"
-msgstr ""
+msgstr "Sök efter nya händelser var:"
 
 #: ../contents/ui/config/ConfigEvents.qml
 msgctxt "Polling interval in minutes"
 msgid "min"
-msgstr ""
+msgstr "min"
 
 #: ../contents/ui/config/ConfigEvents.qml
 msgid "Notifications"
@@ -448,25 +448,25 @@ msgstr "Meddelanden"
 
 #: ../contents/ui/config/ConfigEvents.qml
 msgid "Remind me before events"
-msgstr ""
+msgstr "Påminn mig före händelser"
 
 #: ../contents/ui/config/ConfigEvents.qml ../contents/ui/config/ConfigLayout.qml
 msgctxt "minutes"
 msgid "min"
-msgstr ""
+msgstr "min"
 
 #: ../contents/ui/config/ConfigEvents.qml
 msgctxt "remind this many minutes before the event"
 msgid "before the event"
-msgstr ""
+msgstr "före händelsen"
 
 #: ../contents/ui/config/ConfigEvents.qml
 msgid "Notify me when an event starts"
-msgstr ""
+msgstr "Meddela mig när en händelse startar"
 
 #: ../contents/ui/config/ConfigGeneral.qml
 msgid "These settings are for the clock shown when the widget is in a panel."
-msgstr ""
+msgstr "Dessa inställningar gäller klockan som visas när widgeten finns i en panel."
 
 #: ../contents/ui/config/ConfigGeneral.qml
 msgid "Time Format"
@@ -486,7 +486,7 @@ msgstr "Rad 1:"
 
 #: ../contents/ui/config/ConfigGeneral.qml
 msgid "Presets:"
-msgstr ""
+msgstr "Förinställningar:"
 
 #: ../contents/ui/config/ConfigGeneral.qml
 msgid "Bold"
@@ -494,7 +494,7 @@ msgstr "Fet text"
 
 #: ../contents/ui/config/ConfigGeneral.qml
 msgid "Show a second line"
-msgstr ""
+msgstr "Visa en andra rad"
 
 #: ../contents/ui/config/ConfigGeneral.qml
 msgid "Line 2:"
@@ -502,51 +502,51 @@ msgstr "Rad 2:"
 
 #: ../contents/ui/config/ConfigGeneral.qml
 msgid "Size"
-msgstr ""
+msgstr "Storlek"
 
 #: ../contents/ui/config/ConfigGeneral.qml
 msgid "Fixed clock height:"
-msgstr ""
+msgstr "Fast klockhöjd:"
 
 #: ../contents/ui/config/ConfigGeneral.qml
 msgid "(0px = scale to fit)"
-msgstr ""
+msgstr "(0 px = anpassa efter utrymmet)"
 
 #: ../contents/ui/config/ConfigGeneral.qml
 msgid "Line 2 height:"
-msgstr ""
+msgstr "Höjd för rad 2:"
 
 #: ../contents/ui/config/ConfigGeneral.qml
 msgid "Scrolling over the clock"
-msgstr ""
+msgstr "Rullning över klockan"
 
 #: ../contents/ui/config/ConfigGeneral.qml
 msgid "Changes the volume (with Plasma's on-screen display)"
-msgstr ""
+msgstr "Ändrar volymen (med Plasmas skärmvisning)"
 
 #: ../contents/ui/config/ConfigGeneral.qml
 msgid "Runs a command of your own"
-msgstr ""
+msgstr "Kör ett eget kommando"
 
 #: ../contents/ui/config/ConfigGeneral.qml
 msgid "Scroll up:"
-msgstr ""
+msgstr "Rulla uppåt:"
 
 #: ../contents/ui/config/ConfigGeneral.qml
 msgid "Scroll down:"
-msgstr ""
+msgstr "Rulla nedåt:"
 
 #: ../contents/ui/config/ConfigGeneral.qml
 msgid "Troubleshooting"
-msgstr ""
+msgstr "Felsökning"
 
 #: ../contents/ui/config/ConfigGeneral.qml
 msgid "Debug logging can record sensitive information, such as calendar details. Read it with %1."
-msgstr ""
+msgstr "Felsökningsloggning kan spela in känslig information, till exempel kalenderuppgifter. Läs den med %1."
 
 #: ../contents/ui/config/ConfigGeneral.qml
 msgid "Log debugging details"
-msgstr ""
+msgstr "Logga felsökningsdetaljer"
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid "Login"
@@ -554,7 +554,7 @@ msgstr "Logga in"
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid "Logged in. Your calendars sync automatically."
-msgstr ""
+msgstr "Inloggad. Dina kalendrar synkroniseras automatiskt."
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid "Logout"
@@ -566,71 +566,75 @@ msgstr "Widgeten har uppdaterats. Logga ut och sedan in från Google Kalender."
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid "Google requires each user to have their own (free) login client. Set one up once in Google Cloud, then paste its Client ID and Client Secret below."
-msgstr ""
+msgstr "Google kräver att varje användare har sin egen (kostnadsfria) inloggningsklient. Skapa en en gång i Google Cloud och klistra sedan in dess klient-ID och klienthemlighet nedan."
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid "Setup steps in Google Cloud (about 5 minutes)"
-msgstr ""
+msgstr "Installationssteg i Google Cloud (cirka 5 minuter)"
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid "1. Open <a href=\"%1\">Google Cloud Console</a> and create a project (or pick an existing one) from the project dropdown at the top."
-msgstr ""
+msgstr "1. Öppna <a href=\"%1\">Google Cloud Console</a> och skapa ett projekt (eller välj ett befintligt) i projektlistan högst upp."
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid "2. Open <a href=\"%1\">Google Auth Platform</a> and click \"Get started\". Choose user type <b>External</b>, fill in an app name and your email, and finish the wizard."
-msgstr ""
+msgstr "2. Öppna <a href=\"%1\">Google Auth Platform</a> och klicka på \"Get started\". Välj användartyp <b>External</b>, fyll i ett appnamn och din e-postadress och slutför guiden."
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid ""
 "3. On the \"Branding\" tab, fill in <b>Application home page</b> and <b>Application privacy policy link</b>, and add that site's domain under <b>Authorized domains</b>. Google won't let you publish the app without them. Any page you control works, eg. this widget's GitHub page (https://github.com/Natetronn/plasma-event-calendar) with github.com as the domain. Leave the logo empty, since a logo "
 "makes Google require a review. Click Save."
 msgstr ""
+"3. På fliken \"Branding\" fyller du i <b>Application home page</b> och <b>Application privacy policy link</b> och lägger till webbplatsens domän under <b>Authorized domains</b>. Google låter dig inte publicera appen utan dem. Vilken sida du än råder över fungerar, t.ex. den här widgetens GitHub-sida (https://github.com/Natetronn/plasma-event-calendar) med github.com som domän. Lämna logotypen "
+"tom, eftersom en logotyp gör att Google kräver en granskning. Klicka på Save."
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid ""
 "4. <b>Important:</b> on the \"Audience\" tab, click <b>Publish app</b> and confirm, so the publishing status is \"In production\". Don't leave it in \"Testing\": Google expires a Testing app's logins after 7 days, so you'd have to log in again every week. Personal use needs no review from Google, even though the confirm dialog mentions verification. When you log in, Google warns that the app "
 "isn't verified; click \"Advanced\" and then \"Go to (your app name)\" to continue."
 msgstr ""
+"4. <b>Viktigt:</b> på fliken \"Audience\" klickar du på <b>Publish app</b> och bekräftar, så att publiceringsstatusen blir \"In production\". Lämna den inte på \"Testing\": Google låter en testapps inloggningar gå ut efter 7 dagar, så du skulle behöva logga in igen varje vecka. Personligt bruk kräver ingen granskning av Google, även om bekräftelsedialogen nämner verifiering. När du loggar in "
+"varnar Google för att appen inte är verifierad. Klicka på \"Advanced\" och sedan på \"Go to (ditt appnamn)\" för att fortsätta."
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid "5. Open <a href=\"%1\">API Library</a> and enable the <b>Google Calendar API</b> and <b>Google Tasks API</b> for this project."
-msgstr ""
+msgstr "5. Öppna <a href=\"%1\">API Library</a> och aktivera <b>Google Calendar API</b> och <b>Google Tasks API</b> för projektet."
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid "6. Open <a href=\"%1\">Clients</a>, click \"Create Client\", choose application type <b>Desktop app</b>, give it any name, and create it. (Desktop app clients don't need a redirect URI added — Google automatically allows any http://127.0.0.1:port address for this client type.)"
-msgstr ""
+msgstr "6. Öppna <a href=\"%1\">Clients</a>, klicka på \"Create Client\", välj programtyp <b>Desktop app</b>, ge den valfritt namn och skapa den. (Klienter av typen Desktop app behöver ingen omdirigerings-URI — Google tillåter automatiskt alla http://127.0.0.1:port-adresser för den här klienttypen.)"
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid "7. Copy the Client ID and Client Secret it shows you into the two fields below."
-msgstr ""
+msgstr "7. Kopiera klient-ID och klienthemlighet som visas till de två fälten nedan."
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid "Client ID:"
-msgstr ""
+msgstr "Klient-ID:"
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid "Eg: 1234567890-abc...xyz.apps.googleusercontent.com"
-msgstr ""
+msgstr "T.ex.: 1234567890-abc...xyz.apps.googleusercontent.com"
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid "Client Secret:"
-msgstr ""
+msgstr "Klienthemlighet:"
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid "Eg: GOCSPX-..."
-msgstr ""
+msgstr "T.ex.: GOCSPX-..."
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid "Waiting for browser…"
-msgstr ""
+msgstr "Väntar på webbläsaren…"
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid "Login with Google"
-msgstr ""
+msgstr "Logga in med Google"
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid "(fill in the Client ID and Client Secret above first)"
-msgstr ""
+msgstr "(fyll först i klient-ID och klienthemlighet ovan)"
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid "Calendars"
@@ -650,59 +654,59 @@ msgstr "Alternativ"
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid "Event Click:"
-msgstr ""
+msgstr "Klick på händelse:"
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid "Open Web Event View"
-msgstr ""
+msgstr "Öppna händelsevyn på webben"
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid "Open Web Month View"
-msgstr ""
+msgstr "Öppna månadsvyn på webben"
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid "Hide \"This event was added from Goals in Google Calendar\" description"
-msgstr ""
+msgstr "Dölj beskrivningen \"This event was added from Goals in Google Calendar\""
 
 #: ../contents/ui/config/ConfigLayout.qml
 msgid "Popup layout"
-msgstr ""
+msgstr "Popupens layout"
 
 #: ../contents/ui/config/ConfigLayout.qml
 msgid "Plasma Native"
-msgstr ""
+msgstr "Plasma Native"
 
 #: ../contents/ui/config/ConfigLayout.qml
 msgid "The month and a 5-day forecast beside the agenda"
-msgstr ""
+msgstr "Månaden och en femdagarsprognos bredvid agendan"
 
 #: ../contents/ui/config/ConfigLayout.qml
 msgid "Today First"
-msgstr ""
+msgstr "Today First"
 
 #: ../contents/ui/config/ConfigLayout.qml
 msgid "Today's date and weather, the next hours, then the month and agenda"
-msgstr ""
+msgstr "Dagens datum och väder, de närmaste timmarna och sedan månaden och agendan"
 
 #: ../contents/ui/config/ConfigLayout.qml
 msgid "Compact"
-msgstr ""
+msgstr "Compact"
 
 #: ../contents/ui/config/ConfigLayout.qml
 msgid "One narrow column with Agenda, Month and Clock tabs"
-msgstr ""
+msgstr "En smal kolumn med flikarna Agenda, Månad och Klocka"
 
 #: ../contents/ui/config/ConfigLayout.qml
 msgid "Plasma remembers the popup's size. If a layout opens at an awkward size, drag its edge once to resize it."
-msgstr ""
+msgstr "Plasma kommer ihåg popupens storlek. Om en layout öppnas i en obekväm storlek kan du dra i dess kant en gång för att ändra storlek."
 
 #: ../contents/ui/config/ConfigLayout.qml
 msgid "Show in the popup"
-msgstr ""
+msgstr "Visa i popupen"
 
 #: ../contents/ui/config/ConfigLayout.qml
 msgid "Weather forecast"
-msgstr ""
+msgstr "Väderprognos"
 
 #: ../contents/ui/config/ConfigLayout.qml ../contents/ui/TimerListModel.qml ../contents/ui/TimerModel.qml
 msgid "Timer"
@@ -710,67 +714,67 @@ msgstr "Stoppur"
 
 #: ../contents/ui/config/ConfigLayout.qml
 msgid "Timer sound:"
-msgstr ""
+msgstr "Timerljud:"
 
 #: ../contents/ui/config/ConfigLayout.qml
 msgid "Focus (Pomodoro)"
-msgstr ""
+msgstr "Fokus (Pomodoro)"
 
 #: ../contents/ui/config/ConfigLayout.qml
 msgid "The Focus page on the Compact layout's Clock tab runs focus sessions with short breaks, and a long break every few sessions. It uses the timer sound."
-msgstr ""
+msgstr "Sidan Fokus på fliken Klocka i layouten Compact kör fokussessioner med korta pauser och en lång paus efter ett antal sessioner. Den använder timerljudet."
 
 #: ../contents/ui/config/ConfigLayout.qml
 msgid "Focus session:"
-msgstr ""
+msgstr "Fokussession:"
 
 #: ../contents/ui/config/ConfigLayout.qml
 msgid "Short break:"
-msgstr ""
+msgstr "Kort paus:"
 
 #: ../contents/ui/config/ConfigLayout.qml
 msgid "Long break:"
-msgstr ""
+msgstr "Lång paus:"
 
 #: ../contents/ui/config/ConfigLayout.qml
 msgid "Long break after every:"
-msgstr ""
+msgstr "Lång paus efter var:"
 
 #: ../contents/ui/config/ConfigLayout.qml
 msgid "focus sessions"
-msgstr ""
+msgstr "fokussessioner"
 
 #: ../contents/ui/config/ConfigLayout.qml
 msgid "Start the next phase by itself"
-msgstr ""
+msgstr "Starta nästa fas automatiskt"
 
 #: ../contents/ui/config/ConfigLayout.qml
 msgid "Alarms and extra timers are on the Clock tab of the Compact layout. They ring while the popup is closed."
-msgstr ""
+msgstr "Alarm och extra timers finns på fliken Klocka i layouten Compact. De ringer även när popupen är stängd."
 
 #: ../contents/ui/config/ConfigLayout.qml
 msgid "Alarm sound:"
-msgstr ""
+msgstr "Alarmljud:"
 
 #: ../contents/ui/config/ConfigLayout.qml
 msgid "Desktop widget"
-msgstr ""
+msgstr "Skrivbordswidget"
 
 #: ../contents/ui/config/ConfigLayout.qml
 msgid "Show a background when placed on the desktop"
-msgstr ""
+msgstr "Visa en bakgrund när den placeras på skrivbordet"
 
 #: ../contents/ui/config/ConfigTimezones.qml
 msgid "Search time zones…"
-msgstr ""
+msgstr "Sök tidszoner…"
 
 #: ../contents/ui/config/ConfigTimezones.qml
 msgid "Local"
-msgstr ""
+msgstr "Lokal"
 
 #: ../contents/ui/config/ConfigTimezones.qml
 msgid "System time zone"
-msgstr ""
+msgstr "Systemets tidszon"
 
 #: ../contents/ui/config/ConfigTimezones.qml
 msgid "Cannot deselect Local time from the tooltip"
@@ -778,63 +782,63 @@ msgstr "Det går inte att avmarkera lokal tid från verktygstipset"
 
 #: ../contents/ui/config/ConfigWeather.qml
 msgid "Weather provider"
-msgstr ""
+msgstr "Väderleverantör"
 
 #: ../contents/ui/config/ConfigWeather.qml
 msgid "OpenWeatherMap: worldwide, needs a free API key"
-msgstr ""
+msgstr "OpenWeatherMap: hela världen, kräver en gratis API-nyckel"
 
 #: ../contents/ui/config/ConfigWeather.qml
 msgid "Environment Canada: Canadian cities, no key needed"
-msgstr ""
+msgstr "Environment Canada: kanadensiska städer, ingen nyckel behövs"
 
 #: ../contents/ui/config/ConfigWeather.qml
 msgid "How to get a free API key (about 2 minutes)"
-msgstr ""
+msgstr "Så skaffar du en gratis API-nyckel (cirka 2 minuter)"
 
 #: ../contents/ui/config/ConfigWeather.qml
 msgid "1. Create a free account at <a href=\"%1\">openweathermap.org</a>."
-msgstr ""
+msgstr "1. Skapa ett gratis konto på <a href=\"%1\">openweathermap.org</a>."
 
 #: ../contents/ui/config/ConfigWeather.qml
 msgid "2. Open your <a href=\"%1\">API keys</a> page and copy the key (the free plan is enough)."
-msgstr ""
+msgstr "2. Öppna sidan <a href=\"%1\">API keys</a> och kopiera nyckeln (den gratis planen räcker)."
 
 #: ../contents/ui/config/ConfigWeather.qml
 msgid "3. Paste it below, then find your city. A brand new key can take an hour or two before it starts working."
-msgstr ""
+msgstr "3. Klistra in den nedan och sök sedan efter din stad. En helt ny nyckel kan ta en eller två timmar innan den fungerar."
 
 #: ../contents/ui/config/ConfigWeather.qml
 msgid "API key:"
-msgstr ""
+msgstr "API-nyckel:"
 
 #: ../contents/ui/config/ConfigWeather.qml
 msgid "Paste your OpenWeatherMap API key"
-msgstr ""
+msgstr "Klistra in din OpenWeatherMap-API-nyckel"
 
 #: ../contents/ui/config/ConfigWeather.qml
 msgid "City:"
-msgstr ""
+msgstr "Stad:"
 
 #: ../contents/ui/config/ConfigWeather.qml
 msgid "City id, eg: 5983720"
-msgstr ""
+msgstr "Stad-ID, t.ex.: 5983720"
 
 #: ../contents/ui/config/ConfigWeather.qml
 msgid "Find City…"
-msgstr ""
+msgstr "Hitta stad…"
 
 #: ../contents/ui/config/ConfigWeather.qml
 msgid "Enter your API key first: the city search uses it."
-msgstr ""
+msgstr "Ange först din API-nyckel: stadssökningen använder den."
 
 #: ../contents/ui/config/ConfigWeather.qml
 msgid "City id, eg: on-14"
-msgstr ""
+msgstr "Stad-ID, t.ex.: on-14"
 
 #: ../contents/ui/config/ConfigWeather.qml
 msgid "Display"
-msgstr ""
+msgstr "Visning"
 
 #: ../contents/ui/config/ConfigWeather.qml
 msgid "Units:"
@@ -842,39 +846,39 @@ msgstr "Enheter:"
 
 #: ../contents/ui/config/ConfigWeather.qml
 msgid "Celsius"
-msgstr ""
+msgstr "Celsius"
 
 #: ../contents/ui/config/ConfigWeather.qml
 msgid "Fahrenheit"
-msgstr ""
+msgstr "Fahrenheit"
 
 #: ../contents/ui/config/ConfigWeather.qml
 msgid "Kelvin"
-msgstr ""
+msgstr "Kelvin"
 
 #: ../contents/ui/config/ConfigWeather.qml
 msgid "Outline weather icons (easier to see on busy wallpapers)"
-msgstr ""
+msgstr "Konturerade väderikoner (lättare att se mot stökiga bakgrundsbilder)"
 
 #: ../contents/ui/config/GoogleLoginManager.qml
 msgid "Google login was cancelled."
-msgstr ""
+msgstr "Google-inloggningen avbröts."
 
 #: ../contents/ui/config/GoogleLoginManager.qml
 msgid "Could not start the local login listener (port %1 is already in use). Close whatever's using it and try again."
-msgstr ""
+msgstr "Kunde inte starta den lokala inloggningslyssnaren (port %1 används redan). Stäng det som använder den och försök igen."
 
 #: ../contents/ui/config/GoogleLoginManager.qml
 msgid "Google login timed out. Please try again."
-msgstr ""
+msgstr "Google-inloggningen tog för lång tid. Försök igen."
 
 #: ../contents/ui/config/GoogleLoginManager.qml
 msgid "Google login failed: %1"
-msgstr ""
+msgstr "Google-inloggningen misslyckades: %1"
 
 #: ../contents/ui/config/GoogleLoginManager.qml
 msgid "Google login failed: unexpected response from the local login listener."
-msgstr ""
+msgstr "Google-inloggningen misslyckades: oväntat svar från den lokala inloggningslyssnaren."
 
 #: ../contents/ui/config/OpenWeatherMapCityDialog.qml ../contents/ui/config/WeatherCanadaCityDialog.qml
 msgid "Select city"
@@ -907,7 +911,7 @@ msgstr "Öppna länk"
 #: ../contents/ui/DateTimeSelector.qml
 msgctxt "event editor date format"
 msgid "d MMM, yyyy"
-msgstr ""
+msgstr "d MMM yyyy"
 
 #: ../contents/ui/DurationSelector.qml
 msgid "to"
@@ -939,29 +943,29 @@ msgstr "Lägg till slutdatum"
 
 #: ../contents/ui/ForecastRow.qml
 msgid "<b>Morning:</b> %1°"
-msgstr ""
+msgstr "<b>Morgon:</b> %1°"
 
 #: ../contents/ui/ForecastRow.qml
 msgid "<b>Day:</b> %1°"
-msgstr ""
+msgstr "<b>Dag:</b> %1°"
 
 #: ../contents/ui/ForecastRow.qml
 msgid "<b>Evening:</b> %1°"
-msgstr ""
+msgstr "<b>Kväll:</b> %1°"
 
 #: ../contents/ui/ForecastRow.qml
 msgid "<b>Night:</b> %1°"
-msgstr ""
+msgstr "<b>Natt:</b> %1°"
 
 #: ../contents/ui/HourlyStrip.qml
 msgctxt "the current hour in the forecast"
 msgid "Now"
-msgstr ""
+msgstr "Nu"
 
 #: ../contents/ui/HourlyStrip.qml
 msgctxt "rain amount in millimetres"
 msgid "%1 mm"
-msgstr ""
+msgstr "%1 mm"
 
 #: ../contents/ui/lib/ConfigFontFamily.qml
 msgctxt "Use default font"
@@ -970,7 +974,7 @@ msgstr "Standard"
 
 #: ../contents/ui/lib/ConfigNotification.qml
 msgid "Sound:"
-msgstr ""
+msgstr "Ljud:"
 
 #: ../contents/ui/lib/ConfigSound.qml
 msgid "Choose a sound effect"
@@ -987,32 +991,32 @@ msgstr "Alla filer (%1)"
 #: ../contents/ui/LocaleFuncs.js
 msgctxt "event time on the hour (24 hour clock)"
 msgid "h"
-msgstr ""
+msgstr "HH"
 
 #: ../contents/ui/LocaleFuncs.js
 msgctxt "event time (24 hour clock)"
 msgid "h:mm"
-msgstr ""
+msgstr "HH:mm"
 
 #: ../contents/ui/LocaleFuncs.js
 msgctxt "event time on the hour (12 hour clock)"
 msgid "h AP"
-msgstr ""
+msgstr "h AP"
 
 #: ../contents/ui/LocaleFuncs.js
 msgctxt "event time (12 hour clock)"
 msgid "h:mm AP"
-msgstr ""
+msgstr "h:mm AP"
 
 #: ../contents/ui/LocaleFuncs.js
 msgctxt "date (%1) with time (%2)"
 msgid "%1, %2"
-msgstr ""
+msgstr "%1, %2"
 
 #: ../contents/ui/LocaleFuncs.js
 msgctxt "from date/time %1 until date/time %2"
 msgid "%1 - %2"
-msgstr ""
+msgstr "%1 – %2"
 
 #: ../contents/ui/LocaleFuncs.js
 msgctxt "short form for %1 hours"
@@ -1023,30 +1027,30 @@ msgstr "%1t"
 #, c-format
 msgctxt "short form for %1 minutes"
 msgid "%1m"
-msgstr ""
+msgstr "%1m"
 
 #: ../contents/ui/LocaleFuncs.js
 #, c-format
 msgctxt "short form for %1 seconds"
 msgid "%1s"
-msgstr ""
+msgstr "%1s"
 
 #: ../contents/ui/LocaleFuncs.js
 msgid "%1 min"
 msgid_plural "%1 min"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%1 min"
+msgstr[1] "%1 min"
 
 #: ../contents/ui/LocaleFuncs.js
 msgid "%1 hour"
 msgid_plural "%1 hours"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%1 timme"
+msgstr[1] "%1 timmar"
 
 #: ../contents/ui/LocaleFuncs.js
 msgctxt "duration: hours, minutes"
 msgid "%1 h %2 min"
-msgstr ""
+msgstr "%1 h %2 min"
 
 #: ../contents/ui/Logic.qml
 msgid "Weather API limit reached"
@@ -1054,7 +1058,7 @@ msgstr "Väder-API-gräns uppnådd"
 
 #: ../contents/ui/main.qml
 msgid "Copy to Clipboard"
-msgstr ""
+msgstr "Kopiera till Urklipp"
 
 #. i18nd("plasma_applet_org.kde.plasma.digitalclock", "Set Time Format…")
 #. icon.name: "gnumeric-format-thousand-separator"
@@ -1064,15 +1068,15 @@ msgstr "Ställ in språk…"
 
 #: ../contents/ui/MonthGrid.qml
 msgid "(No title)"
-msgstr ""
+msgstr "(Ingen titel)"
 
 #: ../contents/ui/MonthGrid.qml
 msgid "Previous month"
-msgstr ""
+msgstr "Föregående månad"
 
 #: ../contents/ui/MonthGrid.qml
 msgid "Next month"
-msgstr ""
+msgstr "Nästa månad"
 
 #: ../contents/ui/NewEventForm.qml
 msgid "Eg: 9am-5pm Work"
@@ -1081,102 +1085,102 @@ msgstr "T.ex 9.00-17.00 Arbete"
 #: ../contents/ui/NextEventCard.qml
 msgctxt "event is happening now"
 msgid "Now"
-msgstr ""
+msgstr "Nu"
 
 #: ../contents/ui/NextEventCard.qml
 msgctxt "event starts in %1 minutes"
 msgid "In %1 min"
-msgstr ""
+msgstr "Om %1 min"
 
 #: ../contents/ui/NextEventCard.qml
 msgctxt "event starts in %1 hours"
 msgid "In %1 h"
-msgstr ""
+msgstr "Om %1 h"
 
 #: ../contents/ui/NextEventCard.qml
 msgctxt "%1 = time"
 msgid "Rain until %1"
-msgstr ""
+msgstr "Regn till %1"
 
 #: ../contents/ui/NextEventCard.qml
 msgctxt "today's high and low temperatures"
 msgid "high %1°, low %2°"
-msgstr ""
+msgstr "högst %1°, lägst %2°"
 
 #: ../contents/ui/NextEventCard.qml
 msgid "No timed events this week"
-msgstr ""
+msgstr "Inga tidsbestämda händelser den här veckan"
 
 #: ../contents/ui/PomodoroModel.qml
 msgid "Short break"
-msgstr ""
+msgstr "Kort paus"
 
 #: ../contents/ui/PomodoroModel.qml
 msgid "Long break"
-msgstr ""
+msgstr "Lång paus"
 
 #: ../contents/ui/PomodoroModel.qml
 msgid "Focus session done"
-msgstr ""
+msgstr "Fokussessionen klar"
 
 #: ../contents/ui/PomodoroModel.qml
 msgid "Break over"
-msgstr ""
+msgstr "Pausen över"
 
 #: ../contents/ui/PomodoroModel.qml
 msgid "Take a %1 minute break"
-msgstr ""
+msgstr "Ta en paus på %1 minuter"
 
 #: ../contents/ui/PomodoroModel.qml
 msgid "Time to focus: %1 minutes"
-msgstr ""
+msgstr "Dags att fokusera: %1 minuter"
 
 #: ../contents/ui/PomodoroView.qml
 msgid "%1 focus session today"
 msgid_plural "%1 focus sessions today"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%1 fokussession idag"
+msgstr[1] "%1 fokussessioner idag"
 
 #: ../contents/ui/PomodoroView.qml
 msgid "Resume"
-msgstr ""
+msgstr "Återuppta"
 
 #: ../contents/ui/PomodoroView.qml ../contents/ui/TimerListView.qml
 msgid "Start"
-msgstr ""
+msgstr "Starta"
 
 #: ../contents/ui/PomodoroView.qml
 msgid "Skip"
-msgstr ""
+msgstr "Hoppa över"
 
 #: ../contents/ui/PomodoroView.qml
 msgid "Go to the next phase without finishing this one"
-msgstr ""
+msgstr "Gå till nästa fas utan att avsluta den här"
 
 #: ../contents/ui/PomodoroView.qml ../contents/ui/TimerListView.qml
 msgid "Reset"
-msgstr ""
+msgstr "Återställ"
 
 #: ../contents/ui/PomodoroView.qml
 msgid "Back to a fresh focus session"
-msgstr ""
+msgstr "Tillbaka till en ny fokussession"
 
 #: ../contents/ui/PopupCompact.qml ../contents/ui/PopupStandard.qml ../contents/ui/PopupToday.qml
 msgid "Keep Open"
-msgstr ""
+msgstr "Behåll öppen"
 
 #: ../contents/ui/PopupCompact.qml ../contents/ui/PopupStandard.qml ../contents/ui/PopupToday.qml
 msgid "New event"
-msgstr ""
+msgstr "Ny händelse"
 
 #: ../contents/ui/PopupToday.qml
 msgctxt "today's date in the header"
 msgid "d MMMM"
-msgstr ""
+msgstr "d MMMM"
 
 #: ../contents/ui/TimerInputView.qml
 msgid "&Start"
-msgstr ""
+msgstr "&Starta"
 
 #: ../contents/ui/TimerListModel.qml ../contents/ui/TimerModel.qml
 msgid "Timer finished"
@@ -1184,7 +1188,7 @@ msgstr "Tiden är ute"
 
 #: ../contents/ui/TimerListModel.qml
 msgid "Timer finished: %1 has passed"
-msgstr ""
+msgstr "Timern är klar: %1 har gått"
 
 #: ../contents/ui/TimerListModel.qml ../contents/ui/TimerModel.qml
 msgid "%1 has passed"
@@ -1192,46 +1196,46 @@ msgstr "%1 har passerat"
 
 #: ../contents/ui/TimerListView.qml
 msgid "Other timers"
-msgstr ""
+msgstr "Andra timers"
 
 #: ../contents/ui/TimerListView.qml
 msgid "Finished"
-msgstr ""
+msgstr "Klar"
 
 #: ../contents/ui/TimerListView.qml
 msgid "Paused"
-msgstr ""
+msgstr "Pausad"
 
 #: ../contents/ui/TimerListView.qml
 msgid "Ready"
-msgstr ""
+msgstr "Redo"
 
 #: ../contents/ui/TimerListView.qml
 msgid "of %1"
-msgstr ""
+msgstr "av %1"
 
 #: ../contents/ui/TimerListView.qml
 msgid "Add a minute"
-msgstr ""
+msgstr "Lägg till en minut"
 
 #: ../contents/ui/TimerListView.qml
 msgid "Label (optional), eg. Pasta"
-msgstr ""
+msgstr "Etikett (valfri), t.ex. Pasta"
 
 #: ../contents/ui/TimerListView.qml
 msgctxt "hours, short"
 msgid "%1 h"
-msgstr ""
+msgstr "%1 h"
 
 #: ../contents/ui/TimerListView.qml
 msgctxt "minutes, short"
 msgid "%1 min"
-msgstr ""
+msgstr "%1 min"
 
 #: ../contents/ui/TimerListView.qml
 msgctxt "seconds, short"
 msgid "%1 s"
-msgstr ""
+msgstr "%1 s"
 
 #: ../contents/ui/TimerModel.qml ../contents/ui/TimerView.qml
 msgid "Repeat"
@@ -1272,36 +1276,36 @@ msgstr "Kommande Händelser"
 #: ../contents/ui/UpcomingEvents.qml
 msgctxt "%1 = 15 minutes"
 msgid "Starting in %1"
-msgstr ""
+msgstr "Startar om %1"
 
 #: ../contents/ui/UpdatedLabel.qml
 msgctxt "events were fetched"
 msgid "Updated just now"
-msgstr ""
+msgstr "Uppdaterad nyss"
 
 #: ../contents/ui/UpdatedLabel.qml
 msgctxt "events were fetched"
 msgid "Updated %1 min ago"
 msgid_plural "Updated %1 min ago"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Uppdaterad för %1 min sedan"
+msgstr[1] "Uppdaterad för %1 min sedan"
 
 #: ../contents/ui/UpdatedLabel.qml
 msgctxt "events were fetched at %1"
 msgid "Updated at %1"
-msgstr ""
+msgstr "Uppdaterad kl. %1"
 
 #: ../contents/ui/WeatherStatus.qml
 msgid "Set up the weather (a free API key and your city) on the Weather settings page to see the forecast here."
-msgstr ""
+msgstr "Ställ in vädret (en gratis API-nyckel och din stad) på inställningssidan Väder för att se prognosen här."
 
 #: ../contents/ui/WeatherStatus.qml
 msgid "OpenWeatherMap didn't accept the API key. New keys can take an hour or two to start working; otherwise check the key on the Weather settings page."
-msgstr ""
+msgstr "OpenWeatherMap godtog inte API-nyckeln. Nya nycklar kan ta en eller två timmar innan de fungerar. Annars kontrollerar du nyckeln på inställningssidan Väder."
 
 #: ../contents/ui/WeatherStatus.qml
 msgid "Couldn't load the weather: %1"
-msgstr ""
+msgstr "Kunde inte läsa in vädret: %1"
 
 #~ msgid "Preset:"
 #~ msgstr "Förinställning:"

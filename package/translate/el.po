@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: eventcalendar\n"
 "Report-Msgid-Bugs-To: https://github.com/Natetronn/plasma-event-calendar\n"
-"POT-Creation-Date: 2026-12-03 11:01-0800\n"
+"POT-Creation-Date: 2026-12-03 11:11-0800\n"
 "PO-Revision-Date: 2018-06-07 01:37+0300\n"
 "Last-Translator: Chris P <skylin@protonmail.com>\n"
 "Language-Team: Chris P <skylin@protonmail.com>\n"
@@ -21,12 +21,14 @@ msgstr ""
 #: ../metadata.json ../contents/ui/AgendaView.qml
 #: ../contents/ui/UpcomingEvents.qml
 msgid "Plasma Event Calendar"
-msgstr ""
+msgstr "Plasma Event Calendar"
 
 #: ../metadata.json
 msgid ""
 "Plasmoid for a calendar+agenda with weather that syncs to Google Calendar."
 msgstr ""
+"Plasmoid ημερολογίου και ατζέντας με καιρό, που συγχρονίζεται με το Google "
+"Calendar."
 
 #: ../contents/config/config.qml ../contents/ui/PopupCompact.qml
 #: ../contents/ui/PopupStandard.qml ../contents/ui/PopupToday.qml
@@ -35,7 +37,7 @@ msgstr "Ρολόϊ"
 
 #: ../contents/config/config.qml
 msgid "Layout"
-msgstr ""
+msgstr "Διάταξη"
 
 #: ../contents/config/config.qml
 msgid "Timezones"
@@ -72,48 +74,49 @@ msgstr "Όλη την Ημέρα"
 
 #: ../contents/ui/AgendaEventItem.qml
 msgid "Video call"
-msgstr ""
+msgstr "Βιντεοκλήση"
 
 #: ../contents/ui/AgendaEventItem.qml
 msgid "All day"
-msgstr ""
+msgstr "Ολοήμερο"
 
 #: ../contents/ui/AgendaEventItem.qml
 msgctxt "event continues from an earlier day"
 msgid "Continues"
-msgstr ""
+msgstr "Συνεχίζεται"
 
 #: ../contents/ui/AgendaEventItem.qml
 msgctxt "event is happening now"
 msgid "now"
-msgstr ""
+msgstr "τώρα"
 
 #: ../contents/ui/AgendaEventItem.qml
 msgctxt "event starts in %1 minutes"
 msgid "in %1 min"
-msgstr ""
+msgstr "σε %1 λεπτά"
 
 #: ../contents/ui/AgendaEventItem.qml
 msgctxt "event starts in %1 hours"
 msgid "in %1 h"
-msgstr ""
+msgstr "σε %1 ώρες"
 
 #: ../contents/ui/AgendaEventItem.qml
 msgid "%1 day"
 msgid_plural "%1 days"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%1 ημέρα"
+msgstr[1] "%1 ημέρες"
 
 #: ../contents/ui/AgendaEventItem.qml
 msgctxt "join a video call"
 msgid "Join"
-msgstr ""
+msgstr "Συμμετοχή"
 
 #: ../contents/ui/AgendaEventItem.qml
 msgid "Join %1"
-msgstr ""
+msgstr "Συμμετοχή στο %1"
 
 #: ../contents/ui/AgendaEventItem.qml ../contents/ui/AgendaTaskItem.qml
+#: ../contents/ui/AlarmsView.qml
 msgid "Edit"
 msgstr "Επεξεργασία"
 
@@ -132,135 +135,135 @@ msgstr "Επεξεργασία στον φυλλομετρητή"
 #: ../contents/ui/AgendaListItem.qml
 msgctxt "agenda day heading date format"
 msgid "dddd d MMMM"
-msgstr ""
+msgstr "dddd d MMMM"
 
 #: ../contents/ui/AgendaListItem.qml
 msgctxt "agenda heading for today, %1 = date"
 msgid "Today · %1"
-msgstr ""
+msgstr "Σήμερα · %1"
 
 #: ../contents/ui/AgendaListItem.qml
 msgctxt "agenda heading for tomorrow, %1 = date"
 msgid "Tomorrow · %1"
-msgstr ""
+msgstr "Αύριο · %1"
 
 #: ../contents/ui/AgendaListItem.qml ../contents/ui/ForecastRow.qml
 #: ../contents/ui/MonthGrid.qml
 msgid "Today"
-msgstr ""
+msgstr "Σήμερα"
 
 #: ../contents/ui/AgendaListItem.qml ../contents/ui/NextEventCard.qml
 msgid "Tomorrow"
-msgstr ""
+msgstr "Αύριο"
 
 #: ../contents/ui/AgendaListItem.qml
 msgctxt "agenda day heading short date, with weekday"
 msgid "ddd d MMM"
-msgstr ""
+msgstr "ddd d MMM"
 
 #: ../contents/ui/AgendaListItem.qml
 msgctxt "agenda day heading short date"
 msgid "d MMM"
-msgstr ""
+msgstr "d MMM"
 
 #: ../contents/ui/AgendaListItem.qml
 msgid "Nothing scheduled"
-msgstr ""
+msgstr "Δεν υπάρχει τίποτα προγραμματισμένο"
 
 #: ../contents/ui/AgendaTaskItem.qml
 msgctxt "task due date"
 msgid "due today"
-msgstr ""
+msgstr "λήγει σήμερα"
 
 #: ../contents/ui/AgendaTaskItem.qml
 msgctxt "task due date, %1 = date"
 msgid "due %1"
-msgstr ""
+msgstr "λήγει %1"
 
 #: ../contents/ui/AgendaTaskItem.qml ../contents/ui/LocaleFuncs.js
 msgctxt "short month+date format"
 msgid "MMM d"
-msgstr ""
+msgstr "MMM d"
 
 #: ../contents/ui/AgendaTaskItem.qml
 msgctxt "task with no title"
 msgid "(No title)"
-msgstr ""
+msgstr "(Χωρίς τίτλο)"
 
 #: ../contents/ui/AgendaTaskItem.qml
 msgctxt "a task, %1 = due date text"
 msgid "Task · %1"
-msgstr ""
+msgstr "Εργασία · %1"
 
 #: ../contents/ui/AgendaTaskItem.qml
 msgid "Task"
-msgstr ""
+msgstr "Εργασία"
 
 #: ../contents/ui/AlarmModel.qml
 msgid "Once"
-msgstr ""
+msgstr "Μία φορά"
 
 #: ../contents/ui/AlarmModel.qml
 msgid "Every day"
-msgstr ""
+msgstr "Κάθε ημέρα"
 
 #: ../contents/ui/AlarmModel.qml
 msgid "Weekdays"
-msgstr ""
+msgstr "Εργάσιμες"
 
 #: ../contents/ui/AlarmModel.qml
 msgid "Weekends"
-msgstr ""
+msgstr "Σαββατοκύριακα"
 
 #: ../contents/ui/AlarmModel.qml
 msgid "Alarm"
-msgstr ""
+msgstr "Συναγερμός"
 
 #: ../contents/ui/AlarmModel.qml
 msgid "Missed alarm from %1"
-msgstr ""
+msgstr "Χαμένος συναγερμός από %1"
 
 #: ../contents/ui/AlarmModel.qml
 msgid "Snooze %1 minute"
 msgid_plural "Snooze %1 minutes"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Αναβολή κατά %1 λεπτό"
+msgstr[1] "Αναβολή κατά %1 λεπτά"
 
 #: ../contents/ui/AlarmModel.qml
 msgid "Dismiss"
-msgstr ""
+msgstr "Απόρριψη"
 
 #: ../contents/ui/AlarmsView.qml
 msgid "No alarms yet"
-msgstr ""
+msgstr "Δεν υπάρχουν ακόμα συναγερμοί"
 
 #: ../contents/ui/AlarmsView.qml
 msgid "Alarm on"
-msgstr ""
+msgstr "Συναγερμός ενεργός"
 
 #: ../contents/ui/AlarmsView.qml ../contents/ui/TimerListView.qml
 msgid "Delete"
-msgstr ""
+msgstr "Διαγραφή"
 
 #: ../contents/ui/AlarmsView.qml
 msgid "Time:"
-msgstr ""
+msgstr "Ώρα:"
 
 #: ../contents/ui/AlarmsView.qml
 msgid "Label (optional), eg. Wake up"
-msgstr ""
+msgstr "Ετικέτα (προαιρετικά), π.χ. Ξύπνημα"
 
 #: ../contents/ui/AlarmsView.qml
 msgid "Repeat (none = once):"
-msgstr ""
+msgstr "Επανάληψη (καμία = μία φορά):"
 
 #: ../contents/ui/AlarmsView.qml ../contents/ui/TimerListView.qml
 msgid "Cancel"
-msgstr ""
+msgstr "Ακύρωση"
 
 #: ../contents/ui/AlarmsView.qml
 msgid "Save"
-msgstr ""
+msgstr "Αποθήκευση"
 
 #: ../contents/ui/calendars/CalendarManager.qml
 msgctxt "event with no summary"
@@ -273,74 +276,81 @@ msgstr "[Χωρίς Ημερολόγια]"
 
 #: ../contents/ui/calendars/GoogleApiSession.qml ../contents/ui/Logic.qml
 msgid "Logged out of Google. Please login again."
-msgstr ""
+msgstr "Έγινε αποσύνδεση από το Google. Συνδεθείτε ξανά."
 
 #: ../contents/ui/calendars/GoogleApiSession.qml
 msgid "Could not connect to Google. Will try again soon."
 msgstr ""
+"Δεν ήταν δυνατή η σύνδεση με το Google. Θα γίνει νέα προσπάθεια σύντομα."
 
 #: ../contents/ui/calendars/GoogleApiSession.qml
 msgid "Could not refresh the Google login (%1). Will try again soon."
 msgstr ""
+"Δεν ήταν δυνατή η ανανέωση της σύνδεσης Google (%1). Θα γίνει νέα προσπάθεια "
+"σύντομα."
 
 #: ../contents/ui/calendars/GoogleApiSession.qml
 msgid "Could not refresh the Google login. Will try again soon."
 msgstr ""
+"Δεν ήταν δυνατή η ανανέωση της σύνδεσης Google. Θα γίνει νέα προσπάθεια "
+"σύντομα."
 
 #: ../contents/ui/calendars/GoogleApiSession.qml
 msgid ""
 "Your Google login has expired. Open the widget's settings → Google Calendar, "
 "then logout and login again."
 msgstr ""
+"Η σύνδεσή σας στο Google έχει λήξει. Ανοίξτε τις ρυθμίσεις του widget → "
+"Google Calendar και κάντε αποσύνδεση και ξανά σύνδεση."
 
 #: ../contents/ui/calendars/GoogleApiSession.qml ../contents/ui/Logic.qml
 msgid "Could not connect"
-msgstr ""
+msgstr "Δεν ήταν δυνατή η σύνδεση"
 
 #: ../contents/ui/calendars/GoogleApiSession.qml ../contents/ui/Logic.qml
 msgid "HTTP Error %1: %2"
-msgstr ""
+msgstr "Σφάλμα HTTP %1: %2"
 
 #: ../contents/ui/calendars/GoogleApiSession.qml ../contents/ui/Logic.qml
 msgid "Will try again soon."
-msgstr ""
+msgstr "Θα γίνει νέα προσπάθεια σύντομα."
 
 #: ../contents/ui/calendars/GoogleApiSession.qml
 msgid "Please logout and login to Google Calendar again."
-msgstr ""
+msgstr "Κάντε αποσύνδεση και ξανά σύνδεση στο Google Calendar."
 
 #: ../contents/ui/calendars/GoogleApiSession.qml
 msgid "Too many web requests. Will try again soon."
-msgstr ""
+msgstr "Πάρα πολλά αιτήματα ιστού. Θα γίνει νέα προσπάθεια σύντομα."
 
 #: ../contents/ui/ClockPage.qml
 msgid "Add timer"
-msgstr ""
+msgstr "Προσθήκη χρονομέτρου"
 
 #: ../contents/ui/ClockPage.qml
 msgid "New alarm"
-msgstr ""
+msgstr "Νέος συναγερμός"
 
 #: ../contents/ui/ClockPage.qml ../contents/ui/PomodoroView.qml
 #: ../contents/ui/TimerListView.qml
 msgid "Pause"
-msgstr ""
+msgstr "Παύση"
 
 #: ../contents/ui/ClockPage.qml
 msgid "Start focus"
-msgstr ""
+msgstr "Έναρξη εστίασης"
 
 #: ../contents/ui/ClockPage.qml
 msgid "Timers"
-msgstr ""
+msgstr "Χρονόμετρα"
 
 #: ../contents/ui/ClockPage.qml ../contents/ui/config/ConfigLayout.qml
 msgid "Alarms"
-msgstr ""
+msgstr "Συναγερμοί"
 
 #: ../contents/ui/ClockPage.qml ../contents/ui/PomodoroModel.qml
 msgid "Focus"
-msgstr ""
+msgstr "Εστίαση"
 
 #: ../contents/ui/config/ConfigAgenda.qml
 msgid "Text"
@@ -348,7 +358,7 @@ msgstr "Κείμενο"
 
 #: ../contents/ui/config/ConfigAgenda.qml
 msgid "Font size:"
-msgstr ""
+msgstr "Μέγεθος γραμματοσειράς:"
 
 #: ../contents/ui/config/ConfigAgenda.qml
 #: ../contents/ui/config/ConfigGeneral.qml
@@ -357,98 +367,102 @@ msgstr "πίξελ"
 
 #: ../contents/ui/config/ConfigAgenda.qml
 msgid "(0px = System Settings → Fonts → General)"
-msgstr ""
+msgstr "(0px = Ρυθμίσεις συστήματος → Γραμματοσειρές → Γενικά)"
 
 #: ../contents/ui/config/ConfigAgenda.qml
 msgid "Show event descriptions"
-msgstr ""
+msgstr "Εμφάνιση περιγραφών συμβάντων"
 
 #: ../contents/ui/config/ConfigAgenda.qml
 msgid "Hide the details line under all-day events"
-msgstr ""
+msgstr "Απόκρυψη της γραμμής λεπτομερειών κάτω από τα ολοήμερα συμβάντα"
 
 #: ../contents/ui/config/ConfigAgenda.qml
 msgid "Show video call links (Google Meet)"
-msgstr ""
+msgstr "Εμφάνιση συνδέσμων βιντεοκλήσεων (Google Meet)"
 
 #: ../contents/ui/config/ConfigAgenda.qml
 msgid "Multi-day events:"
-msgstr ""
+msgstr "Πολυήμερα συμβάντα:"
 
 #: ../contents/ui/config/ConfigAgenda.qml
 msgid "Show on every day"
-msgstr ""
+msgstr "Εμφάνιση σε κάθε ημέρα"
 
 #: ../contents/ui/config/ConfigAgenda.qml
 msgid "Show on the first day and today"
-msgstr ""
+msgstr "Εμφάνιση την πρώτη ημέρα και σήμερα"
 
 #: ../contents/ui/config/ConfigAgenda.qml
 msgid "Show overdue tasks under today"
-msgstr ""
+msgstr "Εμφάνιση εκπρόθεσμων εργασιών κάτω από το σήμερα"
 
 #: ../contents/ui/config/ConfigAgenda.qml
 msgid "New event form remembers the last calendar used"
 msgstr ""
+"Η φόρμα νέου συμβάντος θυμάται το τελευταίο ημερολόγιο που χρησιμοποιήθηκε"
 
 #: ../contents/ui/config/ConfigAgenda.qml
 msgid "Spacing and Colors"
-msgstr ""
+msgstr "Αποστάσεις και χρώματα"
 
 #: ../contents/ui/config/ConfigAgenda.qml
 msgid "Between days:"
-msgstr ""
+msgstr "Ανάμεσα στις ημέρες:"
 
 #: ../contents/ui/config/ConfigAgenda.qml
 msgid "Between events:"
-msgstr ""
+msgstr "Ανάμεσα στα συμβάντα:"
 
 #: ../contents/ui/config/ConfigAgenda.qml
 msgid "Event in progress:"
-msgstr ""
+msgstr "Συμβάν σε εξέλιξη:"
 
 #: ../contents/ui/config/ConfigCalendar.qml ../contents/ui/PopupCompact.qml
 msgid "Month"
-msgstr ""
+msgstr "Μήνας"
 
 #: ../contents/ui/config/ConfigCalendar.qml
 msgid "First day of the week:"
-msgstr ""
+msgstr "Πρώτη ημέρα της εβδομάδας:"
 
 #: ../contents/ui/config/ConfigCalendar.qml
 msgid "Follow my language and region settings"
-msgstr ""
+msgstr "Σύμφωνα με τις ρυθμίσεις γλώσσας και περιοχής μου"
 
 #: ../contents/ui/config/ConfigCalendar.qml
 msgid "Double-clicking a day:"
-msgstr ""
+msgstr "Διπλό κλικ σε ημέρα:"
 
 #: ../contents/ui/config/ConfigCalendar.qml
 msgid "Starts a new event in Google Calendar (opens your browser)"
 msgstr ""
+"Ξεκινά νέο συμβάν στο Google Calendar (ανοίγει το πρόγραμμα περιήγησης)"
 
 #: ../contents/ui/config/ConfigCalendar.qml
 #: ../contents/ui/config/ConfigGeneral.qml
 msgid "Does nothing"
-msgstr ""
+msgstr "Δεν κάνει τίποτα"
 
 #: ../contents/ui/config/ConfigCalendar.qml
 msgid "Calendar sources"
-msgstr ""
+msgstr "Πηγές ημερολογίου"
 
 #: ../contents/ui/config/ConfigCalendar.qml
 msgid ""
 "Google Calendar and Google Tasks are set up on the Google Calendar page. "
 "Plasma's own calendar plugins, such as holidays:"
 msgstr ""
+"Το Google Calendar και το Google Tasks ρυθμίζονται στη σελίδα Google "
+"Calendar. Τα δικά του πρόσθετα ημερολογίου του Plasma, όπως οι αργίες:"
 
 #: ../contents/ui/config/ConfigEvents.qml
 msgid "Updates"
-msgstr ""
+msgstr "Ενημερώσεις"
 
 #: ../contents/ui/config/ConfigEvents.qml
 msgid "Check for new events every:"
-msgstr ""
+msgstr "Έλεγχος για νέα συμβάντα κάθε:"
 
 #: ../contents/ui/config/ConfigEvents.qml
 msgctxt "Polling interval in minutes"
@@ -461,26 +475,28 @@ msgstr "Ειδοποιήσεις"
 
 #: ../contents/ui/config/ConfigEvents.qml
 msgid "Remind me before events"
-msgstr ""
+msgstr "Υπενθύμιση πριν από τα συμβάντα"
 
 #: ../contents/ui/config/ConfigEvents.qml
 #: ../contents/ui/config/ConfigLayout.qml
 msgctxt "minutes"
 msgid "min"
-msgstr ""
+msgstr "λεπτά"
 
 #: ../contents/ui/config/ConfigEvents.qml
 msgctxt "remind this many minutes before the event"
 msgid "before the event"
-msgstr ""
+msgstr "πριν από το συμβάν"
 
 #: ../contents/ui/config/ConfigEvents.qml
 msgid "Notify me when an event starts"
-msgstr ""
+msgstr "Ειδοποίηση όταν ξεκινά ένα συμβάν"
 
 #: ../contents/ui/config/ConfigGeneral.qml
 msgid "These settings are for the clock shown when the widget is in a panel."
 msgstr ""
+"Αυτές οι ρυθμίσεις αφορούν το ρολόι που εμφανίζεται όταν το widget βρίσκεται "
+"σε πίνακα."
 
 #: ../contents/ui/config/ConfigGeneral.qml
 msgid "Time Format"
@@ -488,7 +504,7 @@ msgstr "Μορφή Ώρας"
 
 #: ../contents/ui/config/ConfigGeneral.qml
 msgid "Time Format Documentation"
-msgstr ""
+msgstr "Τεκμηρίωση μορφής ώρας"
 
 #: ../contents/ui/config/ConfigGeneral.qml
 msgid "Font:"
@@ -500,7 +516,7 @@ msgstr "Γραμμή 1:"
 
 #: ../contents/ui/config/ConfigGeneral.qml
 msgid "Presets:"
-msgstr ""
+msgstr "Προεπιλογές:"
 
 #: ../contents/ui/config/ConfigGeneral.qml
 msgid "Bold"
@@ -508,7 +524,7 @@ msgstr "Έντονο κείμενο"
 
 #: ../contents/ui/config/ConfigGeneral.qml
 msgid "Show a second line"
-msgstr ""
+msgstr "Εμφάνιση δεύτερης γραμμής"
 
 #: ../contents/ui/config/ConfigGeneral.qml
 msgid "Line 2:"
@@ -516,53 +532,55 @@ msgstr "Γραμμή 2:"
 
 #: ../contents/ui/config/ConfigGeneral.qml
 msgid "Size"
-msgstr ""
+msgstr "Μέγεθος"
 
 #: ../contents/ui/config/ConfigGeneral.qml
 msgid "Fixed clock height:"
-msgstr ""
+msgstr "Σταθερό ύψος ρολογιού:"
 
 #: ../contents/ui/config/ConfigGeneral.qml
 msgid "(0px = scale to fit)"
-msgstr ""
+msgstr "(0px = προσαρμογή στο διαθέσιμο χώρο)"
 
 #: ../contents/ui/config/ConfigGeneral.qml
 msgid "Line 2 height:"
-msgstr ""
+msgstr "Ύψος γραμμής 2:"
 
 #: ../contents/ui/config/ConfigGeneral.qml
 msgid "Scrolling over the clock"
-msgstr ""
+msgstr "Κύλιση πάνω από το ρολόι"
 
 #: ../contents/ui/config/ConfigGeneral.qml
 msgid "Changes the volume (with Plasma's on-screen display)"
-msgstr ""
+msgstr "Αλλάζει την ένταση ήχου (με την προβολή στην οθόνη του Plasma)"
 
 #: ../contents/ui/config/ConfigGeneral.qml
 msgid "Runs a command of your own"
-msgstr ""
+msgstr "Εκτελεί μια δική σας εντολή"
 
 #: ../contents/ui/config/ConfigGeneral.qml
 msgid "Scroll up:"
-msgstr ""
+msgstr "Κύλιση προς τα πάνω:"
 
 #: ../contents/ui/config/ConfigGeneral.qml
 msgid "Scroll down:"
-msgstr ""
+msgstr "Κύλιση προς τα κάτω:"
 
 #: ../contents/ui/config/ConfigGeneral.qml
 msgid "Troubleshooting"
-msgstr ""
+msgstr "Αντιμετώπιση προβλημάτων"
 
 #: ../contents/ui/config/ConfigGeneral.qml
 msgid ""
 "Debug logging can record sensitive information, such as calendar details. "
 "Read it with %1."
 msgstr ""
+"Η καταγραφή αποσφαλμάτωσης μπορεί να περιέχει ευαίσθητες πληροφορίες, όπως "
+"λεπτομέρειες του ημερολογίου. Διαβάστε την με %1."
 
 #: ../contents/ui/config/ConfigGeneral.qml
 msgid "Log debugging details"
-msgstr ""
+msgstr "Καταγραφή λεπτομερειών αποσφαλμάτωσης"
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid "Login"
@@ -570,7 +588,7 @@ msgstr "Σύνδεση"
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid "Logged in. Your calendars sync automatically."
-msgstr ""
+msgstr "Έχετε συνδεθεί. Τα ημερολόγιά σας συγχρονίζονται αυτόματα."
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid "Logout"
@@ -580,22 +598,29 @@ msgstr "Αποσύνδεση"
 msgid ""
 "Widget has been updated. Please logout and login to Google Calendar again."
 msgstr ""
+"Το widget ενημερώθηκε. Κάντε αποσύνδεση και ξανά σύνδεση στο Google Calendar."
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid ""
 "Google requires each user to have their own (free) login client. Set one up "
 "once in Google Cloud, then paste its Client ID and Client Secret below."
 msgstr ""
+"Το Google απαιτεί από κάθε χρήστη να έχει τον δικό του (δωρεάν) πελάτη "
+"σύνδεσης. Ρυθμίστε έναν μία φορά στο Google Cloud και στη συνέχεια "
+"επικολλήστε παρακάτω το Client ID και το Client Secret του."
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid "Setup steps in Google Cloud (about 5 minutes)"
-msgstr ""
+msgstr "Βήματα ρύθμισης στο Google Cloud (περίπου 5 λεπτά)"
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid ""
 "1. Open <a href=\"%1\">Google Cloud Console</a> and create a project (or "
 "pick an existing one) from the project dropdown at the top."
 msgstr ""
+"1. Ανοίξτε την <a href=\"%1\">Google Cloud Console</a> και δημιουργήστε ένα "
+"έργο (ή επιλέξτε ένα υπάρχον) από την αναπτυσσόμενη λίστα έργων στο πάνω "
+"μέρος."
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid ""
@@ -603,6 +628,9 @@ msgid ""
 "Choose user type <b>External</b>, fill in an app name and your email, and "
 "finish the wizard."
 msgstr ""
+"2. Ανοίξτε το <a href=\"%1\">Google Auth Platform</a> και πατήστε «Get "
+"started». Επιλέξτε τύπο χρήστη <b>External</b>, συμπληρώστε ένα όνομα "
+"εφαρμογής και το email σας και ολοκληρώστε τον οδηγό."
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid ""
@@ -613,6 +641,13 @@ msgid ""
 "github.com/Natetronn/plasma-event-calendar) with github.com as the domain. "
 "Leave the logo empty, since a logo makes Google require a review. Click Save."
 msgstr ""
+"3. Στην καρτέλα «Branding», συμπληρώστε το <b>Application home page</b> και "
+"το <b>Application privacy policy link</b> και προσθέστε τον τομέα αυτού του "
+"ιστότοπου στο <b>Authorized domains</b>. Χωρίς αυτά το Google δεν σας "
+"επιτρέπει να δημοσιεύσετε την εφαρμογή. Κάθε σελίδα που ελέγχετε είναι "
+"κατάλληλη, π.χ. η σελίδα GitHub αυτού του widget (https://github.com/"
+"Natetronn/plasma-event-calendar) με τομέα το github.com. Αφήστε το λογότυπο "
+"κενό, γιατί το λογότυπο αναγκάζει το Google να ζητήσει έλεγχο. Πατήστε Save."
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid ""
@@ -624,12 +659,22 @@ msgid ""
 "Google warns that the app isn't verified; click \"Advanced\" and then \"Go "
 "to (your app name)\" to continue."
 msgstr ""
+"4. <b>Σημαντικό:</b> στην καρτέλα «Audience», πατήστε <b>Publish app</b> και "
+"επιβεβαιώστε, ώστε η κατάσταση δημοσίευσης να είναι «In production». Μην την "
+"αφήσετε σε «Testing»: το Google λήγει τις συνδέσεις μιας εφαρμογής σε "
+"Testing μετά από 7 ημέρες και θα έπρεπε να συνδέεστε ξανά κάθε εβδομάδα. Η "
+"προσωπική χρήση δεν χρειάζεται έλεγχο από το Google, ακόμη κι αν το παράθυρο "
+"επιβεβαίωσης αναφέρει επαλήθευση. Όταν συνδεθείτε, το Google προειδοποιεί "
+"ότι η εφαρμογή δεν έχει επαληθευτεί· πατήστε «Advanced» και μετά «Go to (το "
+"όνομα της εφαρμογής σας)» για να συνεχίσετε."
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid ""
 "5. Open <a href=\"%1\">API Library</a> and enable the <b>Google Calendar "
 "API</b> and <b>Google Tasks API</b> for this project."
 msgstr ""
+"5. Ανοίξτε τη <a href=\"%1\">βιβλιοθήκη API</a> και ενεργοποιήστε το "
+"<b>Google Calendar API</b> και το <b>Google Tasks API</b> για αυτό το έργο."
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid ""
@@ -638,40 +683,47 @@ msgid ""
 "(Desktop app clients don't need a redirect URI added — Google automatically "
 "allows any http://127.0.0.1:port address for this client type.)"
 msgstr ""
+"6. Ανοίξτε τους <a href=\"%1\">Clients</a>, πατήστε «Create Client», "
+"επιλέξτε τύπο εφαρμογής <b>Desktop app</b>, δώστε οποιοδήποτε όνομα και "
+"δημιουργήστε τον. (Οι πελάτες τύπου Desktop app δεν χρειάζονται προσθήκη "
+"redirect URI — το Google επιτρέπει αυτόματα οποιαδήποτε διεύθυνση http://"
+"127.0.0.1:port για αυτόν τον τύπο πελάτη.)"
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid ""
 "7. Copy the Client ID and Client Secret it shows you into the two fields "
 "below."
 msgstr ""
+"7. Αντιγράψτε το Client ID και το Client Secret που εμφανίζονται στα δύο "
+"πεδία παρακάτω."
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid "Client ID:"
-msgstr ""
+msgstr "Client ID:"
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid "Eg: 1234567890-abc...xyz.apps.googleusercontent.com"
-msgstr ""
+msgstr "Π.χ.: 1234567890-abc...xyz.apps.googleusercontent.com"
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid "Client Secret:"
-msgstr ""
+msgstr "Client Secret:"
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid "Eg: GOCSPX-..."
-msgstr ""
+msgstr "Π.χ.: GOCSPX-..."
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid "Waiting for browser…"
-msgstr ""
+msgstr "Αναμονή για το πρόγραμμα περιήγησης…"
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid "Login with Google"
-msgstr ""
+msgstr "Σύνδεση με το Google"
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid "(fill in the Client ID and Client Secret above first)"
-msgstr ""
+msgstr "(συμπληρώστε πρώτα το Client ID και το Client Secret παραπάνω)"
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid "Calendars"
@@ -684,7 +736,7 @@ msgstr "Ανανέωση"
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid "Tasks"
-msgstr ""
+msgstr "Εργασίες"
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid "Options"
@@ -692,61 +744,67 @@ msgstr "Επιλογές"
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid "Event Click:"
-msgstr ""
+msgstr "Κλικ σε συμβάν:"
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid "Open Web Event View"
-msgstr ""
+msgstr "Άνοιγμα προβολής συμβάντος στον ιστό"
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid "Open Web Month View"
-msgstr ""
+msgstr "Άνοιγμα προβολής μήνα στον ιστό"
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid "Hide \"This event was added from Goals in Google Calendar\" description"
 msgstr ""
+"Απόκρυψη της περιγραφής «This event was added from Goals in Google Calendar»"
 
 #: ../contents/ui/config/ConfigLayout.qml
 msgid "Popup layout"
-msgstr ""
+msgstr "Διάταξη αναδυόμενου παραθύρου"
 
 #: ../contents/ui/config/ConfigLayout.qml
 msgid "Plasma Native"
-msgstr ""
+msgstr "Plasma Native"
 
 #: ../contents/ui/config/ConfigLayout.qml
 msgid "The month and a 5-day forecast beside the agenda"
-msgstr ""
+msgstr "Ο μήνας και πρόγνωση 5 ημερών δίπλα στην ατζέντα"
 
 #: ../contents/ui/config/ConfigLayout.qml
 msgid "Today First"
-msgstr ""
+msgstr "Today First"
 
 #: ../contents/ui/config/ConfigLayout.qml
 msgid "Today's date and weather, the next hours, then the month and agenda"
 msgstr ""
+"Η σημερινή ημερομηνία και ο καιρός, οι επόμενες ώρες, και έπειτα ο μήνας και "
+"η ατζέντα"
 
 #: ../contents/ui/config/ConfigLayout.qml
 msgid "Compact"
-msgstr ""
+msgstr "Compact"
 
 #: ../contents/ui/config/ConfigLayout.qml
 msgid "One narrow column with Agenda, Month and Clock tabs"
-msgstr ""
+msgstr "Μία στενή στήλη με καρτέλες Ατζέντα, Μήνας και Ρολόι"
 
 #: ../contents/ui/config/ConfigLayout.qml
 msgid ""
 "Plasma remembers the popup's size. If a layout opens at an awkward size, "
 "drag its edge once to resize it."
 msgstr ""
+"Το Plasma θυμάται το μέγεθος του αναδυόμενου παραθύρου. Αν μια διάταξη "
+"ανοίγει σε άβολο μέγεθος, σύρετε μία φορά την άκρη της για να αλλάξετε το "
+"μέγεθος."
 
 #: ../contents/ui/config/ConfigLayout.qml
 msgid "Show in the popup"
-msgstr ""
+msgstr "Εμφάνιση στο αναδυόμενο παράθυρο"
 
 #: ../contents/ui/config/ConfigLayout.qml
 msgid "Weather forecast"
-msgstr ""
+msgstr "Πρόγνωση καιρού"
 
 #: ../contents/ui/config/ConfigLayout.qml ../contents/ui/TimerListModel.qml
 #: ../contents/ui/TimerModel.qml
@@ -755,71 +813,77 @@ msgstr "Χρονομετρητής"
 
 #: ../contents/ui/config/ConfigLayout.qml
 msgid "Timer sound:"
-msgstr ""
+msgstr "Ήχος χρονομέτρου:"
 
 #: ../contents/ui/config/ConfigLayout.qml
 msgid "Focus (Pomodoro)"
-msgstr ""
+msgstr "Εστίαση (Pomodoro)"
 
 #: ../contents/ui/config/ConfigLayout.qml
 msgid ""
 "The Focus page on the Compact layout's Clock tab runs focus sessions with "
 "short breaks, and a long break every few sessions. It uses the timer sound."
 msgstr ""
+"Η σελίδα Εστίαση στην καρτέλα Ρολόι της διάταξης Compact εκτελεί συνεδρίες "
+"εστίασης με σύντομα διαλείμματα και ένα μεγάλο διάλειμμα ανά μερικές "
+"συνεδρίες. Χρησιμοποιεί τον ήχο χρονομέτρου."
 
 #: ../contents/ui/config/ConfigLayout.qml
 msgid "Focus session:"
-msgstr ""
+msgstr "Συνεδρία εστίασης:"
 
 #: ../contents/ui/config/ConfigLayout.qml
 msgid "Short break:"
-msgstr ""
+msgstr "Σύντομο διάλειμμα:"
 
 #: ../contents/ui/config/ConfigLayout.qml
 msgid "Long break:"
-msgstr ""
+msgstr "Μεγάλο διάλειμμα:"
 
 #: ../contents/ui/config/ConfigLayout.qml
 msgid "Long break after every:"
-msgstr ""
+msgstr "Μεγάλο διάλειμμα μετά από κάθε:"
 
 #: ../contents/ui/config/ConfigLayout.qml
 msgid "focus sessions"
-msgstr ""
+msgstr "συνεδρίες εστίασης"
 
 #: ../contents/ui/config/ConfigLayout.qml
 msgid "Start the next phase by itself"
-msgstr ""
+msgstr "Αυτόματη έναρξη της επόμενης φάσης"
 
 #: ../contents/ui/config/ConfigLayout.qml
 msgid ""
 "Alarms and extra timers are on the Clock tab of the Compact layout. They "
 "ring while the popup is closed."
 msgstr ""
+"Οι συναγερμοί και τα επιπλέον χρονόμετρα βρίσκονται στην καρτέλα Ρολόι της "
+"διάταξης Compact. Χτυπούν ακόμη και όταν το αναδυόμενο παράθυρο είναι "
+"κλειστό."
 
 #: ../contents/ui/config/ConfigLayout.qml
 msgid "Alarm sound:"
-msgstr ""
+msgstr "Ήχος συναγερμού:"
 
 #: ../contents/ui/config/ConfigLayout.qml
 msgid "Desktop widget"
-msgstr ""
+msgstr "Widget επιφάνειας εργασίας"
 
 #: ../contents/ui/config/ConfigLayout.qml
 msgid "Show a background when placed on the desktop"
-msgstr ""
+msgstr "Εμφάνιση φόντου όταν τοποθετείται στην επιφάνεια εργασίας"
 
 #: ../contents/ui/config/ConfigTimezones.qml
 msgid "Search time zones…"
-msgstr ""
+msgstr "Αναζήτηση ζωνών ώρας…"
 
 #: ../contents/ui/config/ConfigTimezones.qml
 msgid "Local"
-msgstr ""
+msgstr "Τοπική"
 
 #: ../contents/ui/config/ConfigTimezones.qml
 msgid "System time zone"
-msgstr ""
+msgstr "Ζώνη ώρας συστήματος"
 
 #: ../contents/ui/config/ConfigTimezones.qml
 msgid "Cannot deselect Local time from the tooltip"
@@ -829,67 +893,72 @@ msgstr ""
 
 #: ../contents/ui/config/ConfigWeather.qml
 msgid "Weather provider"
-msgstr ""
+msgstr "Πάροχος καιρού"
 
 #: ../contents/ui/config/ConfigWeather.qml
 msgid "OpenWeatherMap: worldwide, needs a free API key"
-msgstr ""
+msgstr "OpenWeatherMap: παγκόσμια, χρειάζεται δωρεάν κλειδί API"
 
 #: ../contents/ui/config/ConfigWeather.qml
 msgid "Environment Canada: Canadian cities, no key needed"
-msgstr ""
+msgstr "Environment Canada: πόλεις του Καναδά, δεν χρειάζεται κλειδί"
 
 #: ../contents/ui/config/ConfigWeather.qml
 msgid "How to get a free API key (about 2 minutes)"
-msgstr ""
+msgstr "Πώς να αποκτήσετε δωρεάν κλειδί API (περίπου 2 λεπτά)"
 
 #: ../contents/ui/config/ConfigWeather.qml
 msgid "1. Create a free account at <a href=\"%1\">openweathermap.org</a>."
 msgstr ""
+"1. Δημιουργήστε δωρεάν λογαριασμό στο <a href=\"%1\">openweathermap.org</a>."
 
 #: ../contents/ui/config/ConfigWeather.qml
 msgid ""
 "2. Open your <a href=\"%1\">API keys</a> page and copy the key (the free "
 "plan is enough)."
 msgstr ""
+"2. Ανοίξτε τη σελίδα <a href=\"%1\">API keys</a> και αντιγράψτε το κλειδί "
+"(το δωρεάν πρόγραμμα αρκεί)."
 
 #: ../contents/ui/config/ConfigWeather.qml
 msgid ""
 "3. Paste it below, then find your city. A brand new key can take an hour or "
 "two before it starts working."
 msgstr ""
+"3. Επικολλήστε το παρακάτω και έπειτα βρείτε την πόλη σας. Ένα καινούριο "
+"κλειδί μπορεί να χρειαστεί μία με δύο ώρες για να αρχίσει να λειτουργεί."
 
 #: ../contents/ui/config/ConfigWeather.qml
 msgid "API key:"
-msgstr ""
+msgstr "Κλειδί API:"
 
 #: ../contents/ui/config/ConfigWeather.qml
 msgid "Paste your OpenWeatherMap API key"
-msgstr ""
+msgstr "Επικολλήστε το κλειδί API του OpenWeatherMap"
 
 #: ../contents/ui/config/ConfigWeather.qml
 msgid "City:"
-msgstr ""
+msgstr "Πόλη:"
 
 #: ../contents/ui/config/ConfigWeather.qml
 msgid "City id, eg: 5983720"
-msgstr ""
+msgstr "Αναγνωριστικό πόλης, π.χ.: 5983720"
 
 #: ../contents/ui/config/ConfigWeather.qml
 msgid "Find City…"
-msgstr ""
+msgstr "Εύρεση πόλης…"
 
 #: ../contents/ui/config/ConfigWeather.qml
 msgid "Enter your API key first: the city search uses it."
-msgstr ""
+msgstr "Εισαγάγετε πρώτα το κλειδί API: η αναζήτηση πόλης το χρησιμοποιεί."
 
 #: ../contents/ui/config/ConfigWeather.qml
 msgid "City id, eg: on-14"
-msgstr ""
+msgstr "Αναγνωριστικό πόλης, π.χ.: on-14"
 
 #: ../contents/ui/config/ConfigWeather.qml
 msgid "Display"
-msgstr ""
+msgstr "Εμφάνιση"
 
 #: ../contents/ui/config/ConfigWeather.qml
 msgid "Units:"
@@ -910,28 +979,33 @@ msgstr "Κέλβιν"
 #: ../contents/ui/config/ConfigWeather.qml
 msgid "Outline weather icons (easier to see on busy wallpapers)"
 msgstr ""
+"Εικονίδια καιρού με περίγραμμα (πιο ευδιάκριτα σε πολυσύνθετες ταπετσαρίες)"
 
 #: ../contents/ui/config/GoogleLoginManager.qml
 msgid "Google login was cancelled."
-msgstr ""
+msgstr "Η σύνδεση με το Google ακυρώθηκε."
 
 #: ../contents/ui/config/GoogleLoginManager.qml
 msgid ""
 "Could not start the local login listener (port %1 is already in use). Close "
 "whatever's using it and try again."
 msgstr ""
+"Δεν ήταν δυνατή η εκκίνηση του τοπικού ακροατή σύνδεσης (η θύρα %1 "
+"χρησιμοποιείται ήδη). Κλείστε ό,τι τη χρησιμοποιεί και δοκιμάστε ξανά."
 
 #: ../contents/ui/config/GoogleLoginManager.qml
 msgid "Google login timed out. Please try again."
-msgstr ""
+msgstr "Η σύνδεση με το Google έληξε. Δοκιμάστε ξανά."
 
 #: ../contents/ui/config/GoogleLoginManager.qml
 msgid "Google login failed: %1"
-msgstr ""
+msgstr "Η σύνδεση με το Google απέτυχε: %1"
 
 #: ../contents/ui/config/GoogleLoginManager.qml
 msgid "Google login failed: unexpected response from the local login listener."
 msgstr ""
+"Η σύνδεση με το Google απέτυχε: μη αναμενόμενη απάντηση από τον τοπικό "
+"ακροατή σύνδεσης."
 
 #: ../contents/ui/config/OpenWeatherMapCityDialog.qml
 #: ../contents/ui/config/WeatherCanadaCityDialog.qml
@@ -971,7 +1045,7 @@ msgstr "Άνοιγμα Συνδέσμου"
 #: ../contents/ui/DateTimeSelector.qml
 msgctxt "event editor date format"
 msgid "d MMM, yyyy"
-msgstr ""
+msgstr "d MMM, yyyy"
 
 #: ../contents/ui/DurationSelector.qml
 msgid "to"
@@ -979,15 +1053,15 @@ msgstr "προς"
 
 #: ../contents/ui/EditEventForm.qml ../contents/ui/EditTaskForm.qml
 msgid "Event Title"
-msgstr ""
+msgstr "Τίτλος συμβάντος"
 
 #: ../contents/ui/EditEventForm.qml
 msgid "Add location"
-msgstr ""
+msgstr "Προσθήκη τοποθεσίας"
 
 #: ../contents/ui/EditEventForm.qml ../contents/ui/EditTaskForm.qml
 msgid "Add description"
-msgstr ""
+msgstr "Προσθήκη περιγραφής"
 
 #: ../contents/ui/EditEventForm.qml ../contents/ui/EditTaskForm.qml
 msgid "&Save"
@@ -1000,33 +1074,33 @@ msgstr "&Ακύρωση"
 
 #: ../contents/ui/EditTaskForm.qml
 msgid "Add due date"
-msgstr ""
+msgstr "Προσθήκη ημερομηνίας λήξης"
 
 #: ../contents/ui/ForecastRow.qml
 msgid "<b>Morning:</b> %1°"
-msgstr ""
+msgstr "<b>Πρωί:</b> %1°"
 
 #: ../contents/ui/ForecastRow.qml
 msgid "<b>Day:</b> %1°"
-msgstr ""
+msgstr "<b>Μέρα:</b> %1°"
 
 #: ../contents/ui/ForecastRow.qml
 msgid "<b>Evening:</b> %1°"
-msgstr ""
+msgstr "<b>Βράδυ:</b> %1°"
 
 #: ../contents/ui/ForecastRow.qml
 msgid "<b>Night:</b> %1°"
-msgstr ""
+msgstr "<b>Νύχτα:</b> %1°"
 
 #: ../contents/ui/HourlyStrip.qml
 msgctxt "the current hour in the forecast"
 msgid "Now"
-msgstr ""
+msgstr "Τώρα"
 
 #: ../contents/ui/HourlyStrip.qml
 msgctxt "rain amount in millimetres"
 msgid "%1 mm"
-msgstr ""
+msgstr "%1 mm"
 
 #: ../contents/ui/lib/ConfigFontFamily.qml
 msgctxt "Use default font"
@@ -1035,7 +1109,7 @@ msgstr "Προεπιλογή"
 
 #: ../contents/ui/lib/ConfigNotification.qml
 msgid "Sound:"
-msgstr ""
+msgstr "Ήχος:"
 
 #: ../contents/ui/lib/ConfigSound.qml
 msgid "Choose a sound effect"
@@ -1043,83 +1117,83 @@ msgstr "Επιλογή ηχητικού εφέ"
 
 #: ../contents/ui/lib/ConfigSound.qml
 msgid "Sound files (%1)"
-msgstr ""
+msgstr "Αρχεία ήχου (%1)"
 
 #: ../contents/ui/lib/ConfigSound.qml
 msgid "All files (%1)"
-msgstr ""
+msgstr "Όλα τα αρχεία (%1)"
 
 #: ../contents/ui/LocaleFuncs.js
 msgctxt "event time on the hour (24 hour clock)"
 msgid "h"
-msgstr ""
+msgstr "h"
 
 #: ../contents/ui/LocaleFuncs.js
 msgctxt "event time (24 hour clock)"
 msgid "h:mm"
-msgstr ""
+msgstr "h:mm"
 
 #: ../contents/ui/LocaleFuncs.js
 msgctxt "event time on the hour (12 hour clock)"
 msgid "h AP"
-msgstr ""
+msgstr "h AP"
 
 #: ../contents/ui/LocaleFuncs.js
 msgctxt "event time (12 hour clock)"
 msgid "h:mm AP"
-msgstr ""
+msgstr "h:mm AP"
 
 #: ../contents/ui/LocaleFuncs.js
 msgctxt "date (%1) with time (%2)"
 msgid "%1, %2"
-msgstr ""
+msgstr "%1, %2"
 
 #: ../contents/ui/LocaleFuncs.js
 msgctxt "from date/time %1 until date/time %2"
 msgid "%1 - %2"
-msgstr ""
+msgstr "%1 - %2"
 
 #: ../contents/ui/LocaleFuncs.js
 msgctxt "short form for %1 hours"
 msgid "%1h"
-msgstr "%1ώ"
+msgstr "%1h"
 
 #: ../contents/ui/LocaleFuncs.js
 #, c-format
 msgctxt "short form for %1 minutes"
 msgid "%1m"
-msgstr "%1λ"
+msgstr "%1m"
 
 #: ../contents/ui/LocaleFuncs.js
 #, c-format
 msgctxt "short form for %1 seconds"
 msgid "%1s"
-msgstr "%1δ"
+msgstr "%1s"
 
 #: ../contents/ui/LocaleFuncs.js
 msgid "%1 min"
 msgid_plural "%1 min"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%1 λεπτό"
+msgstr[1] "%1 λεπτά"
 
 #: ../contents/ui/LocaleFuncs.js
 msgid "%1 hour"
 msgid_plural "%1 hours"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%1 ώρα"
+msgstr[1] "%1 ώρες"
 
 #: ../contents/ui/LocaleFuncs.js
 msgctxt "duration: hours, minutes"
 msgid "%1 h %2 min"
-msgstr ""
+msgstr "%1 ώ %2 λ"
 
 #: ../contents/ui/Logic.qml
 msgid "Weather API limit reached"
-msgstr ""
+msgstr "Συμπληρώθηκε το όριο του API καιρού"
 
 #: ../contents/ui/main.qml
 msgid "Copy to Clipboard"
-msgstr ""
+msgstr "Αντιγραφή στο πρόχειρο"
 
 #. i18nd("plasma_applet_org.kde.plasma.digitalclock", "Set Time Format…")
 #. icon.name: "gnumeric-format-thousand-separator"
@@ -1129,15 +1203,15 @@ msgstr "Ορισμός Γλώσσας…"
 
 #: ../contents/ui/MonthGrid.qml
 msgid "(No title)"
-msgstr ""
+msgstr "(Χωρίς τίτλο)"
 
 #: ../contents/ui/MonthGrid.qml
 msgid "Previous month"
-msgstr ""
+msgstr "Προηγούμενος μήνας"
 
 #: ../contents/ui/MonthGrid.qml
 msgid "Next month"
-msgstr ""
+msgstr "Επόμενος μήνας"
 
 #: ../contents/ui/NewEventForm.qml
 msgid "Eg: 9am-5pm Work"
@@ -1146,104 +1220,104 @@ msgstr "Πχ: 9πμ-5μμ Εργασία"
 #: ../contents/ui/NextEventCard.qml
 msgctxt "event is happening now"
 msgid "Now"
-msgstr ""
+msgstr "Τώρα"
 
 #: ../contents/ui/NextEventCard.qml
 msgctxt "event starts in %1 minutes"
 msgid "In %1 min"
-msgstr ""
+msgstr "Σε %1 λεπτά"
 
 #: ../contents/ui/NextEventCard.qml
 msgctxt "event starts in %1 hours"
 msgid "In %1 h"
-msgstr ""
+msgstr "Σε %1 ώρες"
 
 #: ../contents/ui/NextEventCard.qml
 msgctxt "%1 = time"
 msgid "Rain until %1"
-msgstr ""
+msgstr "Βροχή έως %1"
 
 #: ../contents/ui/NextEventCard.qml
 msgctxt "today's high and low temperatures"
 msgid "high %1°, low %2°"
-msgstr ""
+msgstr "υψηλή %1°, χαμηλή %2°"
 
 #: ../contents/ui/NextEventCard.qml
 msgid "No timed events this week"
-msgstr ""
+msgstr "Δεν υπάρχουν συμβάντα με ώρα αυτή την εβδομάδα"
 
 #: ../contents/ui/PomodoroModel.qml
 msgid "Short break"
-msgstr ""
+msgstr "Σύντομο διάλειμμα"
 
 #: ../contents/ui/PomodoroModel.qml
 msgid "Long break"
-msgstr ""
+msgstr "Μεγάλο διάλειμμα"
 
 #: ../contents/ui/PomodoroModel.qml
 msgid "Focus session done"
-msgstr ""
+msgstr "Η συνεδρία εστίασης ολοκληρώθηκε"
 
 #: ../contents/ui/PomodoroModel.qml
 msgid "Break over"
-msgstr ""
+msgstr "Το διάλειμμα τελείωσε"
 
 #: ../contents/ui/PomodoroModel.qml
 msgid "Take a %1 minute break"
-msgstr ""
+msgstr "Κάντε ένα διάλειμμα %1 λεπτών"
 
 #: ../contents/ui/PomodoroModel.qml
 msgid "Time to focus: %1 minutes"
-msgstr ""
+msgstr "Ώρα για εστίαση: %1 λεπτά"
 
 #: ../contents/ui/PomodoroView.qml
 msgid "%1 focus session today"
 msgid_plural "%1 focus sessions today"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%1 συνεδρία εστίασης σήμερα"
+msgstr[1] "%1 συνεδρίες εστίασης σήμερα"
 
 #: ../contents/ui/PomodoroView.qml
 msgid "Resume"
-msgstr ""
+msgstr "Συνέχιση"
 
 #: ../contents/ui/PomodoroView.qml ../contents/ui/TimerListView.qml
 msgid "Start"
-msgstr ""
+msgstr "Έναρξη"
 
 #: ../contents/ui/PomodoroView.qml
 msgid "Skip"
-msgstr ""
+msgstr "Παράλειψη"
 
 #: ../contents/ui/PomodoroView.qml
 msgid "Go to the next phase without finishing this one"
-msgstr ""
+msgstr "Μετάβαση στην επόμενη φάση χωρίς να ολοκληρωθεί αυτή"
 
 #: ../contents/ui/PomodoroView.qml ../contents/ui/TimerListView.qml
 msgid "Reset"
-msgstr ""
+msgstr "Επαναφορά"
 
 #: ../contents/ui/PomodoroView.qml
 msgid "Back to a fresh focus session"
-msgstr ""
+msgstr "Επιστροφή σε μια νέα συνεδρία εστίασης"
 
 #: ../contents/ui/PopupCompact.qml ../contents/ui/PopupStandard.qml
 #: ../contents/ui/PopupToday.qml
 msgid "Keep Open"
-msgstr ""
+msgstr "Να παραμένει ανοιχτό"
 
 #: ../contents/ui/PopupCompact.qml ../contents/ui/PopupStandard.qml
 #: ../contents/ui/PopupToday.qml
 msgid "New event"
-msgstr ""
+msgstr "Νέο συμβάν"
 
 #: ../contents/ui/PopupToday.qml
 msgctxt "today's date in the header"
 msgid "d MMMM"
-msgstr ""
+msgstr "d MMMM"
 
 #: ../contents/ui/TimerInputView.qml
 msgid "&Start"
-msgstr ""
+msgstr "&Έναρξη"
 
 #: ../contents/ui/TimerListModel.qml ../contents/ui/TimerModel.qml
 msgid "Timer finished"
@@ -1251,7 +1325,7 @@ msgstr "Ο χρονομετρητής τελείωσε"
 
 #: ../contents/ui/TimerListModel.qml
 msgid "Timer finished: %1 has passed"
-msgstr ""
+msgstr "Το χρονόμετρο ολοκληρώθηκε: πέρασαν %1"
 
 #: ../contents/ui/TimerListModel.qml ../contents/ui/TimerModel.qml
 msgid "%1 has passed"
@@ -1259,46 +1333,46 @@ msgstr "%1 έχει παρέλθει"
 
 #: ../contents/ui/TimerListView.qml
 msgid "Other timers"
-msgstr ""
+msgstr "Άλλα χρονόμετρα"
 
 #: ../contents/ui/TimerListView.qml
 msgid "Finished"
-msgstr ""
+msgstr "Ολοκληρώθηκε"
 
 #: ../contents/ui/TimerListView.qml
 msgid "Paused"
-msgstr ""
+msgstr "Σε παύση"
 
 #: ../contents/ui/TimerListView.qml
 msgid "Ready"
-msgstr ""
+msgstr "Έτοιμο"
 
 #: ../contents/ui/TimerListView.qml
 msgid "of %1"
-msgstr ""
+msgstr "από %1"
 
 #: ../contents/ui/TimerListView.qml
 msgid "Add a minute"
-msgstr ""
+msgstr "Προσθήκη ενός λεπτού"
 
 #: ../contents/ui/TimerListView.qml
 msgid "Label (optional), eg. Pasta"
-msgstr ""
+msgstr "Ετικέτα (προαιρετικά), π.χ. Μακαρόνια"
 
 #: ../contents/ui/TimerListView.qml
 msgctxt "hours, short"
 msgid "%1 h"
-msgstr ""
+msgstr "%1 ώ"
 
 #: ../contents/ui/TimerListView.qml
 msgctxt "minutes, short"
 msgid "%1 min"
-msgstr ""
+msgstr "%1 λ"
 
 #: ../contents/ui/TimerListView.qml
 msgctxt "seconds, short"
 msgid "%1 s"
-msgstr ""
+msgstr "%1 δ"
 
 #: ../contents/ui/TimerModel.qml ../contents/ui/TimerView.qml
 msgid "Repeat"
@@ -1322,7 +1396,7 @@ msgstr "Ήχος"
 
 #: ../contents/ui/TimerView.qml
 msgid "Set Timer"
-msgstr ""
+msgstr "Ορισμός χρονομέτρου"
 
 #: ../contents/ui/UpcomingEvents.qml
 msgid "Events Starting"
@@ -1339,40 +1413,45 @@ msgstr "Επόμενα Συμβάντα"
 #: ../contents/ui/UpcomingEvents.qml
 msgctxt "%1 = 15 minutes"
 msgid "Starting in %1"
-msgstr ""
+msgstr "Ξεκινά σε %1"
 
 #: ../contents/ui/UpdatedLabel.qml
 msgctxt "events were fetched"
 msgid "Updated just now"
-msgstr ""
+msgstr "Ενημερώθηκε μόλις τώρα"
 
 #: ../contents/ui/UpdatedLabel.qml
 msgctxt "events were fetched"
 msgid "Updated %1 min ago"
 msgid_plural "Updated %1 min ago"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Ενημερώθηκε πριν από %1 λεπτό"
+msgstr[1] "Ενημερώθηκε πριν από %1 λεπτά"
 
 #: ../contents/ui/UpdatedLabel.qml
 msgctxt "events were fetched at %1"
 msgid "Updated at %1"
-msgstr ""
+msgstr "Ενημερώθηκε στις %1"
 
 #: ../contents/ui/WeatherStatus.qml
 msgid ""
 "Set up the weather (a free API key and your city) on the Weather settings "
 "page to see the forecast here."
 msgstr ""
+"Ρυθμίστε τον καιρό (ένα δωρεάν κλειδί API και την πόλη σας) στη σελίδα "
+"ρυθμίσεων Καιρός για να δείτε εδώ την πρόγνωση."
 
 #: ../contents/ui/WeatherStatus.qml
 msgid ""
 "OpenWeatherMap didn't accept the API key. New keys can take an hour or two "
 "to start working; otherwise check the key on the Weather settings page."
 msgstr ""
+"Το OpenWeatherMap δεν αποδέχτηκε το κλειδί API. Τα νέα κλειδιά μπορεί να "
+"χρειαστούν μία με δύο ώρες για να αρχίσουν να λειτουργούν· διαφορετικά, "
+"ελέγξτε το κλειδί στη σελίδα ρυθμίσεων Καιρός."
 
 #: ../contents/ui/WeatherStatus.qml
 msgid "Couldn't load the weather: %1"
-msgstr ""
+msgstr "Δεν ήταν δυνατή η φόρτωση του καιρού: %1"
 
 #~ msgid "Preset:"
 #~ msgstr "Προκαθορισμένο:"

@@ -96,6 +96,11 @@ last release was v76 (below). By Nathan Doyle (@Natetronn).
 * Weather (OpenWeatherMap, free key): today's high and low no longer shrink to the evening's
   range late in the day, as earlier forecasts' figures for today are kept; and the daily and
   hourly updates share one request instead of asking twice.
+* Translations: every string is now translated in all 20 languages (they were about a third
+  done), and the store description is translated too. Fixed the plural-form headers of the
+  Spanish, Italian, Swedish, Polish and Japanese files.
+* Design boards and README pictures updated: layout names, the Clock tab (Timers, Alarms,
+  Focus), with the design sources kept in `assets/designs`.
 * Fix every notification failing on Plasma 6 (event reminders, "event starting", timer
   finished and the new alarms): the helper script's path came from `Plasmoid.file()`, which
   Plasma 6 no longer has. Also fix the extra time zones in the clock tooltip showing no time.
