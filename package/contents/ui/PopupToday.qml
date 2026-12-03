@@ -84,7 +84,7 @@ PopupBase {
 				spacing: Kirigami.Units.largeSpacing
 
 				FontIcon {
-					source: (popup.weatherNow && popup.weatherNow.iconName) || (popup.todayForecast && popup.todayForecast.iconName) || 'weather-severe-alert'
+					source: (popup.weatherNow && popup.weatherNow.iconName) || (popup.todayForecast && popup.todayForecast.iconName) || ''
 					color: Kirigami.Theme.textColor
 					showOutline: plasmoid.configuration.showOutlines
 					height: Kirigami.Units.iconSizes.medium
@@ -173,15 +173,11 @@ PopupBase {
 				anchors.margins: Kirigami.Units.largeSpacing
 			}
 		}
-		PlasmaComponents3.Label {
-			visible: !popup.timerShown && plasmoid.configuration.widgetShowMeteogram && !WeatherApi.weatherIsSetup(plasmoid.configuration)
+		WeatherStatus {
+			visible: !popup.timerShown && message !== ''
 			Layout.fillWidth: true
 			Layout.leftMargin: Kirigami.Units.gridUnit
 			Layout.rightMargin: Kirigami.Units.gridUnit
-			text: i18n("Set up the weather (a free API key and your city) on the Weather settings page to see the forecast here.")
-			wrapMode: Text.Wrap
-			opacity: 0.6
-			font: Kirigami.Theme.smallFont
 		}
 
 		// Month | agenda

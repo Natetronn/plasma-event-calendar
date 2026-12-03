@@ -12,6 +12,8 @@ Item {
 	id: timerView
 
 	property bool isSetTimerViewVisible: false
+	// Centre the clock row and the presets (the compact layout's Timer tab); otherwise they hug the left.
+	property bool centered: false
 
 	implicitHeight: timerButtonView.height
 
@@ -34,6 +36,7 @@ Item {
 
 		RowLayout {
 			id: topRow
+			Layout.alignment: timerView.centered ? Qt.AlignHCenter : Qt.AlignLeft
 			spacing: 10 * Screen.devicePixelRatio
 			property int contentsWidth: timerLabel.width + topRow.spacing + toggleButtonColumn.Layout.preferredWidth
 			property bool contentsFit: timerButtonView.width >= contentsWidth
@@ -158,6 +161,7 @@ Item {
 
 		RowLayout {
 			id: bottomRow
+			Layout.alignment: timerView.centered ? Qt.AlignHCenter : Qt.AlignLeft
 			spacing: Math.floor(2 * Screen.devicePixelRatio)
 
 			// onWidthChanged: console.log('row.width', width)

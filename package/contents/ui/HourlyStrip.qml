@@ -65,7 +65,7 @@ Rectangle {
 				}
 				FontIcon {
 					Layout.alignment: Qt.AlignHCenter
-					source: modelData.iconName || 'weather-severe-alert'
+					source: modelData.iconName || ''
 					color: Kirigami.Theme.textColor
 					showOutline: plasmoid.configuration.showOutlines
 					height: Kirigami.Units.iconSizes.smallMedium

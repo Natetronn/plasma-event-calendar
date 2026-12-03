@@ -47,7 +47,19 @@ RowLayout {
 			readonly property bool isToday: Shared.isSameDate(day, timeModel.currentTime)
 
 			tooltipMainText: item.description || ''
-			tooltipSubText: item.notes || ''
+			// Morning / day / evening / night temperatures, when the provider has them.
+			tooltipSubText: {
+				var t = item.temp
+				if (!t || typeof t.morn === 'undefined') {
+					return ''
+				}
+				return [
+					i18n("<b>Morning:</b> %1°", Math.round(t.morn)),
+					i18n("<b>Day:</b> %1°", Math.round(t.day)),
+					i18n("<b>Evening:</b> %1°", Math.round(t.eve)),
+					i18n("<b>Night:</b> %1°", Math.round(t.night)),
+				].join('<br>')
+			}
 			onLeftClicked: WeatherApi.openCityUrl(plasmoid.configuration)
 
 			radius: Kirigami.Units.cornerRadius
@@ -72,7 +84,7 @@ RowLayout {
 					// Some weather glyphs (showers, sun behind clouds) draw above their box, so
 					// leave a little room under the day name.
 					Layout.topMargin: Math.round(Kirigami.Units.smallSpacing * 1.5)
-					source: tile.item.iconName || 'weather-severe-alert'
+					source: tile.item.iconName || ''
 					color: Kirigami.Theme.textColor
 					showOutline: plasmoid.configuration.showOutlines
 					// The board's tiles use a ~24 px icon.

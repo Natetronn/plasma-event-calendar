@@ -26,17 +26,55 @@ function fetchHourlyWeatherForecast(args, callback) {
 	Requests.getJSON(url, callback)
 }
 
-function fetchDailyWeatherForecast(args, callback) {
-	if (!args.appId) return callback('OpenWeatherMap AppId not set')
-	if (!args.cityId) return callback('OpenWeatherMap CityId not set')
-
-	// return testRateLimitError(callback)
-
-	var url = 'https://api.openweathermap.org/data/2.5/'
-	url += 'forecast/daily?id=' + args.cityId
-	url += '&units=' + (args.units || 'metric')
-	url += '&appid=' + args.appId
-	Requests.getJSON(url, callback)
+// OpenWeatherMap's 16-day daily forecast (/forecast/daily) isn't on the free plan: a free key
+// gets "401 Invalid API key" there. Build each day from the free 5-day / 3-hour forecast instead:
+// the day's lowest and highest temperatures, and the weather around midday.
+function dailyFromThreeHourly(data) {
+	var byDay = {}
+	var order = []
+	for (var i = 0; i < data.list.length; i++) {
+		var item = data.list[i]
+		var d = new Date(item.dt * 1000)
+		var key = d.getFullYear() + '-' + d.getMonth() + '-' + d.getDate()
+		if (!byDay[key]) {
+			byDay[key] = []
+			order.push(key)
+		}
+		byDay[key].push(item)
+	}
+	function nearest(items, hour) {
+		var best = items[0]
+		for (var i = 1; i < items.length; i++) {
+			if (Math.abs(new Date(items[i].dt * 1000).getHours() - hour) < Math.abs(new Date(best.dt * 1000).getHours() - hour)) {
+				best = items[i]
+			}
+		}
+		return best
+	}
+	var list = []
+	for (var j = 0; j < order.length; j++) {
+		var items = byDay[order[j]]
+		var min = Infinity
+		var max = -Infinity
+		for (var k = 0; k < items.length; k++) {
+			min = Math.min(min, items[k].main.temp_min, items[k].main.temp)
+			max = Math.max(max, items[k].main.temp_max, items[k].main.temp)
+		}
+		var midday = nearest(items, 13)
+		list.push({
+			dt: midday.dt,
+			temp: {
+				min: min,
+				max: max,
+				morn: nearest(items, 9).main.temp,
+				day: midday.main.temp,
+				eve: nearest(items, 18).main.temp,
+				night: nearest(items, 22).main.temp,
+			},
+			weather: midday.weather,
+		})
+	}
+	return { list: list }
 }
 
 // https://openweathermap.org/weather-conditions
@@ -68,13 +106,6 @@ function parseDailyData(weatherData) {
 		forecastItem.iconName = weatherIconMap[forecastItem.weather[0].icon]
 		forecastItem.text = forecastItem.weather[0].main
 		forecastItem.description = forecastItem.weather[0].description
-		
-		var lines = []
-		lines.push('<b>Morning:</b> ' + Math.round(forecastItem.temp.morn) + '°')
-		lines.push('<b>Day:</b> ' + Math.round(forecastItem.temp.day) + '°')
-		lines.push('<b>Evening:</b> ' + Math.round(forecastItem.temp.eve) + '°')
-		lines.push('<b>Night:</b> ' + Math.round(forecastItem.temp.night) + '°')
-		forecastItem.notes = lines.join('<br>')
 	}
 
 	return weatherData
@@ -104,17 +135,15 @@ function handleError(funcName, callback, err, data, xhr) {
 }
 
 function updateDailyWeather(config, callback) {
-	// console.debug('OpenWeatherMap.fetchDailyWeatherForecast')
-	fetchDailyWeatherForecast({
+	// Built from the free 3-hour forecast (see dailyFromThreeHourly).
+	fetchHourlyWeatherForecast({
 		appId: config.openWeatherMapAppId,
 		cityId: config.openWeatherMapCityId,
 		units: config.weatherUnits,
 	}, function(err, data, xhr) {
-		if (err) return handleError('OpenWeatherMap.fetchDailyWeatherForecast', callback, err, data, xhr)
-		// console.debug('OpenWeatherMap.fetchDailyWeatherForecast.response')
-		// console.debug('OpenWeatherMap.fetchDailyWeatherForecast.response', data)
+		if (err) return handleError('OpenWeatherMap.updateDailyWeather', callback, err, data, xhr)
 
-		data = parseDailyData(data)
+		data = parseDailyData(dailyFromThreeHourly(data))
 
 		callback(err, data, xhr)
 	})

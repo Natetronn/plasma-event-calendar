@@ -171,11 +171,21 @@ PopupBase {
 					Layout.fillWidth: true
 					visible: plasmoid.configuration.widgetShowMeteogram && isSetup && days.length > 0
 				}
+
+				WeatherStatus {
+					Layout.fillWidth: true
+				}
 			}
 
 			// Timer
+			// Centred in the tab: the popup keeps its height from tab to tab, so the timer sits in
+			// the middle of the space rather than at the top of an empty page.
 			ColumnLayout {
+				Item {
+					Layout.fillHeight: true
+				}
 				TimerView {
+					centered: true
 					Layout.fillWidth: true
 				}
 				Item {

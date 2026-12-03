@@ -126,7 +126,7 @@ Rectangle {
 
 		PlasmaComponents3.Label {
 			Layout.fillWidth: true
-			text: card.nextEvent ? card.nextEvent.summary : i18n("Nothing coming up this week")
+			text: card.nextEvent ? card.nextEvent.summary : i18n("No timed events this week")
 			font.pixelSize: Math.round(Kirigami.Theme.defaultFont.pixelSize * 1.45)
 			font.weight: card.nextEvent ? Font.DemiBold : Font.Normal
 			opacity: card.nextEvent ? 1 : 0.65
@@ -144,7 +144,7 @@ Rectangle {
 			spacing: Kirigami.Units.largeSpacing
 
 			FontIcon {
-				source: (card.weatherNow && card.weatherNow.iconName) || (card.todayForecast && card.todayForecast.iconName) || 'weather-severe-alert'
+				source: (card.weatherNow && card.weatherNow.iconName) || (card.todayForecast && card.todayForecast.iconName) || ''
 				color: Kirigami.Theme.textColor
 				showOutline: plasmoid.configuration.showOutlines
 				height: Kirigami.Units.iconSizes.smallMedium * 1.25
@@ -217,6 +217,11 @@ Rectangle {
 					ctx.stroke()
 				}
 			}
+		}
+
+		WeatherStatus {
+			visible: !card.showWeather && message !== ''
+			Layout.fillWidth: true
 		}
 	}
 
