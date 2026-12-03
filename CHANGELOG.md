@@ -68,8 +68,9 @@ last release was v76 (below). By Nathan Doyle (@Natetronn).
   key not accepted yet, or the fetch error) instead of a "severe weather" icon.
 * Agenda: a Google Task with a blank title shows as "(No title)" instead of an empty row.
 * Agenda: with only a few events, they start at the top of the list instead of sitting at the bottom.
-* Alarms, more timers and a Focus timer, on the Compact layout's new **Clock** tab (was Timer),
-  which has a Timers / Alarms / Focus switch:
+* Alarms, more timers and a Focus timer, with a Timers / Alarms / Focus switch: the Compact
+  layout's new **Clock** tab (was Timer), the panel above the agenda in Plasma Native, and a
+  popover under the header's clock button in Today First:
   - Alarms: a time, an optional label and repeat days (none = once), with an on/off switch.
     They ring (notification with Snooze 10 min / Dismiss, and a sound) while the popup is
     closed, and one that came due while Plasma was off or the computer asleep rings once when
@@ -84,6 +85,8 @@ last release was v76 (below). By Nathan Doyle (@Natetronn).
     Layout page.
   - The footer's button follows the tab: "New event" on Agenda and Month, "Add timer", "New
     alarm" or "Start focus" on the Clock tab.
+* Today First: the popup now fits its content instead of leaving an empty band at the bottom,
+  and the clock opens as a popover, so opening it no longer swaps out the hourly forecast.
 * Fix every notification failing on Plasma 6 (event reminders, "event starting", timer
   finished and the new alarms): the helper script's path came from `Plasmoid.file()`, which
   Plasma 6 no longer has. Also fix the extra time zones in the clock tooltip showing no time.

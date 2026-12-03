@@ -27,9 +27,8 @@ This is a Plasma 6 port of [Chris Holland's](https://github.com/Zren/plasma-appl
 - **Timer and alarms**: a countdown timer with presets and an optional sound, extra labelled
   timers you can pause, reset or extend, and alarms with a time, a label and repeat days. Alarms
   and timers ring while the popup is closed; an alarm that came due while Plasma was off rings
-  as "missed" when it's back. (Extra timers and alarms are on the Compact layout's Clock tab.)
-- **Focus (Pomodoro)**: focus sessions and short and long breaks on the Compact layout's Clock
-  tab, with a notification at each phase end, optional auto-start and a count of today's
+  as "missed" when it's back. (Extra timers, alarms and Focus are behind the Clock button on every layout.)
+- **Focus (Pomodoro)**: focus sessions and short and long breaks behind the Clock button, with a notification at each phase end, optional auto-start and a count of today's
   sessions; lengths are set on the Layout page.
 - **Reminders**: notifications before events and when they start
 

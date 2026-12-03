@@ -1,4 +1,5 @@
 import QtQuick
+import QtQuick.Controls as QQC2
 import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
 import org.kde.plasma.components as PlasmaComponents3
@@ -23,7 +24,6 @@ PopupBase {
 
 	readonly property bool showWeather: Plasmoid.configuration.widgetShowMeteogram && WeatherApi.weatherIsSetup(Plasmoid.configuration)
 	readonly property bool showTimer: Plasmoid.configuration.widgetShowTimer
-	readonly property bool timerShown: showTimer && (timerButton.checked || timerModel.running)
 
 	readonly property var weatherNow: logic.currentWeatherData
 	readonly property var todayForecast: {
@@ -38,8 +38,10 @@ PopupBase {
 
 	Layout.minimumWidth: Kirigami.Units.gridUnit * 38
 	Layout.preferredWidth: Kirigami.Units.gridUnit * 45
-	Layout.minimumHeight: Kirigami.Units.gridUnit * 26
-	Layout.preferredHeight: Kirigami.Units.gridUnit * 31
+	// Fit the content (header, hourly strip, month beside an agenda of at least 14 grid units)
+	// rather than a fixed height that leaves an empty band at the bottom.
+	Layout.minimumHeight: Kirigami.Units.gridUnit * 22
+	Layout.preferredHeight: mainColumn.implicitHeight
 
 	component HeaderButton: PlasmaComponents3.ToolButton {
 		display: PlasmaComponents3.AbstractButton.IconOnly
@@ -49,6 +51,7 @@ PopupBase {
 	}
 
 	ColumnLayout {
+		id: mainColumn
 		anchors.fill: parent
 		spacing: 0
 
@@ -131,9 +134,20 @@ PopupBase {
 				HeaderButton {
 					id: timerButton
 					visible: popup.showTimer
-					checkable: true
 					icon.name: "chronometer"
-					text: i18n("Timer")
+					highlighted: clockPopover.visible
+					display: timerModel.running || pomodoroModel.running
+						? PlasmaComponents3.AbstractButton.TextBesideIcon : PlasmaComponents3.AbstractButton.IconOnly
+					text: timerModel.running ? timerModel.formatTimer(timerModel.secondsLeft)
+						: pomodoroModel.running ? timerModel.formatTimer(pomodoroModel.secondsLeft)
+						: i18n("Clock")
+					onClicked: {
+						if (clockPopover.visible) {
+							clockPopover.close()
+						} else if (Date.now() - clockPopover.closedAt > 250) { // a press outside just closed it
+							clockPopover.open()
+						}
+					}
 				}
 				HeaderButton {
 					icon.name: "application-menu"
@@ -151,31 +165,15 @@ PopupBase {
 			}
 		}
 
-		// The next hours (or the timer while it's in use)
+		// The next hours
 		HourlyStrip {
-			visible: !popup.timerShown && popup.showWeather && hours.length > 0
+			visible: popup.showWeather && hours.length > 0
 			Layout.fillWidth: true
 			Layout.leftMargin: Kirigami.Units.gridUnit
 			Layout.rightMargin: Kirigami.Units.gridUnit
-		}
-		Rectangle {
-			visible: popup.timerShown
-			Layout.fillWidth: true
-			Layout.leftMargin: Kirigami.Units.gridUnit
-			Layout.rightMargin: Kirigami.Units.gridUnit
-			implicitHeight: timerView.implicitHeight + Kirigami.Units.largeSpacing * 2
-			radius: Kirigami.Units.cornerRadius * 2
-			color: Qt.alpha(Kirigami.Theme.textColor, 0.05)
-			TimerView {
-				id: timerView
-				anchors.left: parent.left
-				anchors.right: parent.right
-				anchors.verticalCenter: parent.verticalCenter
-				anchors.margins: Kirigami.Units.largeSpacing
-			}
 		}
 		WeatherStatus {
-			visible: !popup.timerShown && message !== ''
+			visible: message !== ''
 			Layout.fillWidth: true
 			Layout.leftMargin: Kirigami.Units.gridUnit
 			Layout.rightMargin: Kirigami.Units.gridUnit
@@ -185,6 +183,7 @@ PopupBase {
 		RowLayout {
 			Layout.fillWidth: true
 			Layout.fillHeight: true
+			Layout.preferredHeight: Math.max(monthColumn.implicitHeight, Kirigami.Units.gridUnit * 14)
 			Layout.leftMargin: Kirigami.Units.gridUnit
 			Layout.rightMargin: Kirigami.Units.gridUnit * 0.5
 			Layout.topMargin: Kirigami.Units.largeSpacing * 2
@@ -192,6 +191,7 @@ PopupBase {
 			spacing: Kirigami.Units.gridUnit * 1.1
 
 			ColumnLayout {
+				id: monthColumn
 				Layout.preferredWidth: Kirigami.Units.gridUnit * 16
 				Layout.maximumWidth: Kirigami.Units.gridUnit * 16
 				Layout.fillHeight: true
@@ -223,5 +223,29 @@ PopupBase {
 				}
 			}
 		}
+	}
+
+	// Timers, alarms and focus, under the Timer button.
+	QQC2.Popup {
+		id: clockPopover
+		parent: popup
+		property double closedAt: 0
+		width: Kirigami.Units.gridUnit * 21
+		height: Kirigami.Units.gridUnit * 16
+		padding: Kirigami.Units.largeSpacing
+		closePolicy: QQC2.Popup.CloseOnEscape | QQC2.Popup.CloseOnPressOutside
+		onAboutToShow: {
+			x = popup.width - width - Kirigami.Units.gridUnit
+			y = timerButton.mapToItem(popup, 0, timerButton.height).y + Kirigami.Units.smallSpacing
+		}
+		onClosed: closedAt = Date.now()
+
+		background: Rectangle {
+			radius: Kirigami.Units.cornerRadius * 2
+			color: Kirigami.Theme.backgroundColor
+			border.width: 1
+			border.color: Qt.alpha(Kirigami.Theme.textColor, 0.2)
+		}
+		contentItem: ClockPanel {}
 	}
 }
