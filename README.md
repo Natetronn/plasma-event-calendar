@@ -83,7 +83,8 @@ git pull
 ./install.sh --restart
 ```
 
-The KDE Store's "Event Calendar" listing is the original Plasma 5 version, not this port.
+It is also on the [KDE Store](https://store.kde.org/p/2383430/). (The Store's older "Event Calendar"
+listing is the original Plasma 5 version, not this port.)
 
 ### Uninstall
 
