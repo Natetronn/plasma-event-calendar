@@ -15,8 +15,8 @@ import "Shared.js" as Shared
 //                        tinted and outlined in the accent colour, a dot per calendar colour.
 //   "today"  (layout A): "November 2026", weekday initials, today as a filled accent circle,
 //                        a single dot under days with events.
-// Same API as the old MonthView where the popups use it: today, displayedDate, currentDate,
-// parseGCalEvents(), dateSelected/dateClicked/dayDoubleClicked.
+// API: today, displayedDate, currentDate, parseGCalEvents(), dateSelected/dateClicked/dayDoubleClicked.
+// Also the date picker in the event editor (DateSelector).
 ColumnLayout {
 	id: grid
 
@@ -35,7 +35,10 @@ ColumnLayout {
 	property var eventColorsByDay: ({})
 	property var eventsByDay: ({})
 
-	readonly property int firstDayOfWeek: Qt.locale().firstDayOfWeek % 7 // Qt: 0..6, Sunday = 0 or 7
+	// Configure > Calendar > First day of week (-1 = follow the locale). Qt: 0..6, Sunday = 0 or 7.
+	readonly property int firstDayOfWeek: plasmoid.configuration.firstDayOfWeek >= 0
+		? plasmoid.configuration.firstDayOfWeek
+		: Qt.locale().firstDayOfWeek % 7
 	readonly property int cellHeight: plasmaStyle ? Math.round(Kirigami.Units.gridUnit * 2.6) : Math.round(Kirigami.Units.gridUnit * 2.1)
 
 	spacing: Kirigami.Units.smallSpacing

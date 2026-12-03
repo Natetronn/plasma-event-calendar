@@ -16,13 +16,77 @@ ConfigPage {
 		text: i18n("Popup layout")
 	}
 
-	ConfigRadioButtonGroup {
-		configKey: 'popupLayout'
-		model: [
-			{ value: 'standard', text: i18n("Plasma-native: the month and a 5-day forecast beside the agenda") },
-			{ value: 'today', text: i18n("Today first: today's date and weather, the next hours, then the month and agenda") },
-			{ value: 'compact', text: i18n("Compact: one narrow column with Agenda, Month and Timer tabs") },
+	// One card per layout, with a picture of it: click a card to switch (the popup changes straight away).
+	Flow {
+		id: layoutCards
+		Layout.fillWidth: true
+		Layout.preferredHeight: childrenRect.height // a Flow in a layout doesn't report its wrapped height
+		spacing: Kirigami.Units.largeSpacing
+
+		readonly property var layouts: [
+			{ value: 'standard', image: 'standard', name: i18n("Plasma-native"), text: i18n("The month and a 5-day forecast beside the agenda") },
+			{ value: 'today', image: 'today', name: i18n("Today first"), text: i18n("Today's date and weather, the next hours, then the month and agenda") },
+			{ value: 'compact', image: 'compact', name: i18n("Compact"), text: i18n("One narrow column with Agenda, Month and Timer tabs") },
 		]
+
+		Repeater {
+			model: layoutCards.layouts
+
+			delegate: QQC2.AbstractButton {
+				id: card
+				width: Kirigami.Units.gridUnit * 14
+				checkable: true
+				autoExclusive: true
+				checked: plasmoid.configuration.popupLayout === modelData.value
+				onClicked: {
+					checked = true
+					plasmoid.configuration.popupLayout = modelData.value
+				}
+				padding: Kirigami.Units.largeSpacing
+
+				background: Rectangle {
+					radius: Kirigami.Units.cornerRadius
+					color: card.hovered ? Qt.alpha(Kirigami.Theme.textColor, 0.08) : Qt.alpha(Kirigami.Theme.textColor, 0.04)
+					border.width: card.checked ? 2 : 1
+					border.color: card.checked ? Kirigami.Theme.highlightColor : Qt.alpha(Kirigami.Theme.textColor, 0.2)
+				}
+
+				contentItem: ColumnLayout {
+					spacing: Kirigami.Units.smallSpacing
+
+					Image {
+						Layout.alignment: Qt.AlignHCenter
+						Layout.preferredHeight: Kirigami.Units.gridUnit * 9
+						Layout.preferredWidth: Kirigami.Units.gridUnit * 12.5
+						source: Qt.resolvedUrl("../../images/layouts/" + modelData.image + ".png")
+						fillMode: Image.PreserveAspectFit
+						smooth: true
+					}
+					RowLayout {
+						Layout.fillWidth: true
+						Kirigami.Icon {
+							source: "checkmark"
+							visible: card.checked
+							color: Kirigami.Theme.highlightColor
+							Layout.preferredWidth: Kirigami.Units.iconSizes.small
+							Layout.preferredHeight: Kirigami.Units.iconSizes.small
+						}
+						QQC2.Label {
+							Layout.fillWidth: true
+							text: modelData.name
+							font.bold: true
+						}
+					}
+					QQC2.Label {
+						Layout.fillWidth: true
+						text: modelData.text
+						wrapMode: Text.Wrap
+						opacity: 0.7
+						font: Kirigami.Theme.smallFont
+					}
+				}
+			}
+		}
 	}
 
 	QQC2.Label {

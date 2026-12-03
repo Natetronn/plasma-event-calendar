@@ -54,6 +54,10 @@ ConfigPage {
 
 	ConfigSection {
 		ConfigCheckBox {
+			configKey: 'agendaPlaceOverdueTasksOnToday'
+			text: i18n("Show overdue tasks under today")
+		}
+		ConfigCheckBox {
 			configKey: 'agendaNewEventRememberCalendar'
 			text: i18n("New event form remembers the last calendar used")
 		}

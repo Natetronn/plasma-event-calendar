@@ -2,70 +2,28 @@ import QtQuick
 import QtQuick.Controls as QQC2
 import QtQuick.Layouts
 
-import "../lib"
+import org.kde.plasma.workspace.calendar as PlasmaCalendar
 
+import "../lib"
+import "../calendars/PlasmaCalendarUtils.js" as PlasmaCalendarUtils
+
+// The month, and where its events come from.
 ConfigPage {
 	id: page
 
-
-	ConfigSection {
-		ConfigRadioButtonGroup {
-			id: clickDateGroup
-			label: i18n("Click Date:")
-			QQC2.RadioButton {
-				text: i18n("Scroll to event in Agenda")
-				QQC2.ButtonGroup.group: clickDateGroup.exclusiveGroup
-				checked: true
-			}
-		}
-	}
-
-	ConfigSection {
-		ConfigRadioButtonGroup {
-			id: doubleClickDateGroup
-			label: i18n("Double-click on Date:")
-			configKey: 'monthDayDoubleClick'
-			model: [
-				{ value: 'GoogleCalWeb', text: i18n("New Google Calendar Event (Web Browser)")  },
-				{ value: 'DoNothing', text: i18n("Do Nothing") },
-			]
-		}
+	// Plasma 6: EventPluginsManager is no longer a singleton, so it must be instantiated.
+	PlasmaCalendar.EventPluginsManager {
+		id: eventPluginsManager
 	}
 
 	HeaderText {
-		text: i18n("Style")
+		text: i18n("Month")
 	}
+
 	ConfigSection {
 		RowLayout {
-			Layout.fillWidth: true
 			QQC2.Label {
-				text: i18n("Current Month Title:")
-			}
-			ConfigString {
-				id: monthCurrentCustomTitleFormat
-				configKey: 'monthCurrentCustomTitleFormat'
-				placeholderText: i18nc("calendar title format for current month", "MMMM yyyy")
-			}
-			QQC2.Label {
-				text: Qt.formatDateTime(new Date(), monthCurrentCustomTitleFormat.value)
-			}
-		}
-
-		ConfigCheckBox {
-			configKey: 'monthShowBorder'
-			text: i18n("Show Borders")
-		}
-		ConfigCheckBox {
-			configKey: 'monthShowWeekNumbers'
-			text: i18n("Show Week Numbers")
-		}
-		ConfigCheckBox {
-			configKey: 'monthHighlightCurrentDayWeek'
-			text: i18n("Highlight Current Day / Week")
-		}
-		RowLayout {
-			QQC2.Label {
-				text: i18n("First day of week:")
+				text: i18n("First day of the week:")
 			}
 			QQC2.ComboBox {
 				// [-1, 0, 1, 2, 3, 4, 5, 6] // Default = -1, 0..6 = Sun..Sat
@@ -74,7 +32,7 @@ ConfigPage {
 
 				Component.onCompleted: {
 					model.append({
-						text: i18n("Default"),
+						text: i18n("Follow my language and region settings"),
 						value: -1,
 					})
 					for (var i = 0; i < 7; i++) {
@@ -92,39 +50,50 @@ ConfigPage {
 				}
 			}
 		}
-		ConfigRadioButtonGroup {
-			configKey: 'monthEventBadgeType'
-			label: i18n("Event Badge:")
-			model: [
-				{ value: 'dots', text: i18n("Dots (3 Maximum)") },
-				{ value: 'theme', text: i18n("Theme") },
-				{ value: 'bottomBar', text: i18n("Bottom Bar (Event Color)") },
-				{ value: 'bottomBarHighlight', text: i18n("Bottom Bar (Highlight)") },
-				{ value: 'count', text: i18n("Count") },
-			]
-		}
-
-		// The default "Accent Outline" style has its own rounded cells; the radius only
-		// applies to the other two.
-		ConfigSlider {
-			visible: plasmoid.configuration.monthTodayStyle !== 'modern'
-			configKey: 'monthCellRadius'
-			minimumValue: 0
-			maximumValue: 1
-			before: i18n("Cell corner radius:")
-			after: "" + Math.round(value*100) + "%"
-			Layout.fillWidth: false
-		}
 
 		ConfigRadioButtonGroup {
-			configKey: 'monthTodayStyle'
-			label: i18n("Today:")
+			id: doubleClickDateGroup
+			label: i18n("Double-clicking a day:")
+			configKey: 'monthDayDoubleClick'
 			model: [
-				{ value: 'modern', text: i18n("Accent Outline") },
-				{ value: 'theme', text: i18n("Solid Color (Inverted)") },
-				{ value: 'bigNumber', text: i18n("Big Number") },
+				{ value: 'GoogleCalWeb', text: i18n("Starts a new event in Google Calendar (opens your browser)") },
+				{ value: 'DoNothing', text: i18n("Does nothing") },
 			]
 		}
 	}
 
+	HeaderText {
+		text: i18n("Calendar sources")
+	}
+
+	QQC2.Label {
+		Layout.fillWidth: true
+		wrapMode: Text.Wrap
+		opacity: 0.7
+		text: i18n("Google Calendar and Google Tasks are set up on the Google Calendar page. Plasma's own calendar plugins, such as holidays:")
+	}
+
+	// From digitalclock's configCalendar.qml
+	signal configurationChanged()
+	ConfigSection {
+		Repeater {
+			id: calendarPluginsRepeater
+			model: eventPluginsManager.model
+			delegate: QQC2.CheckBox {
+				text: model.display
+				checked: model.checked
+				onClicked: {
+					model.checked = checked // needed for model's setData to be called
+					// page.configurationChanged()
+					page.saveConfig()
+				}
+			}
+		}
+	}
+	function saveConfig() {
+		plasmoid.configuration.enabledCalendarPlugins = PlasmaCalendarUtils.pluginIdListToFilenameList(eventPluginsManager.enabledPlugins)
+	}
+	Component.onCompleted: {
+		PlasmaCalendarUtils.populateEnabledPluginsByFilename(eventPluginsManager, plasmoid.configuration.enabledCalendarPlugins)
+	}
 }

@@ -13,15 +13,10 @@ ConfigModel {
 	property var eventPluginsManager: PlasmaCalendar.EventPluginsManager {}
 
 	ConfigCategory {
-		name: i18n("General")
+		name: i18n("Clock")
 		icon: "preferences-system-time"
 		source: "config/ConfigGeneral.qml"
 	}
-	// ConfigCategory {
-	// 	name: i18n("Clock")
-	// 	icon: "clock"
-	// 	source: "config/ConfigClock.qml"
-	// }
 	ConfigCategory {
 		name: i18n("Layout")
 		icon: "preferences-desktop-plasma"

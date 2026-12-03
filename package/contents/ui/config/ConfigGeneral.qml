@@ -20,19 +20,30 @@ ConfigPage {
 	property bool showDebug: plasmoid.configuration.debugging
 	property int indentWidth: 24 * Kirigami.Units.devicePixelRatio
 
-	function setMouseWheelCommands(up, down) {
-		plasmoid.configuration.clockMouseWheel == 'RunCommands'
-		clockMousewheelGroupRunCommands.checked = true
-		plasmoid.configuration.clockMouseWheelUp = up
-		plasmoid.configuration.clockMouseWheelDown = down
+	// Plasma's own volume shortcuts, which show its on-screen display. (dbus-send ships with
+	// D-Bus everywhere; "qdbus" is "qdbus6" on many Plasma 6 systems.)
+	readonly property string volumeUpCommand: 'dbus-send --session --dest=org.kde.kglobalaccel /component/kmix org.kde.kglobalaccel.Component.invokeShortcut string:increase_volume'
+	readonly property string volumeDownCommand: 'dbus-send --session --dest=org.kde.kglobalaccel /component/kmix org.kde.kglobalaccel.Component.invokeShortcut string:decrease_volume'
+	// 'none' | 'volume' | 'custom', worked out from what's saved.
+	readonly property string wheelMode: {
+		if (plasmoid.configuration.clockMouseWheel !== 'RunCommands') {
+			return 'none'
+		}
+		if (plasmoid.configuration.clockMouseWheelUp === volumeUpCommand && plasmoid.configuration.clockMouseWheelDown === volumeDownCommand) {
+			return 'volume'
+		}
+		return 'custom'
 	}
 
 
 
 	//---
 
-	HeaderText {
-		text: i18n("Clock")
+	QQC2.Label {
+		Layout.fillWidth: true
+		wrapMode: Text.Wrap
+		opacity: 0.7
+		text: i18n("These settings are for the clock shown when the widget is in a panel.")
 	}
 	ColumnLayout {
 		HeaderText {
@@ -44,18 +55,6 @@ ConfigPage {
 			text: '<a href="https://doc.qt.io/qt-6/qml-qtqml-qt.html#formatDateTime-method">' + i18n("Time Format Documentation") + '</a>'
 		}
 
-		QQC2.Label {
-			Layout.fillWidth: true
-			wrapMode: Text.Wrap
-			text: i18n("The default font for the Breeze theme is Noto Sans which is hard to read with small text. Try using the Sans Serif font if you find the text too small when adding a second line.")
-		}
-
-		QQC2.Label {
-			Layout.fillWidth: true
-			wrapMode: Text.Wrap
-			text: i18n("You can also use %1 or %2 to style a section. Note the single quotes around the tags are used to bypass the time format.", "<b>\'&lt;b&gt;\'ddd\'&lt;\/b&gt;\'</b>", "<b>\'&lt;font color=\"#77aaadd\"&gt;\'ddd\'&lt;\/font&gt;\'</b>")
-		}
-
 		ConfigSection {
 			ConfigFontFamily {
 				id: clockFontFamily
@@ -63,30 +62,13 @@ ConfigPage {
 				before: i18n("Font:")
 			}
 
-			RowLayout {
-				QQC2.Label {
-					text: i18n("Fixed Clock Height: ")
-				}
-
-				ConfigSpinBox {
-					configKey: 'clockMaxHeight'
-					suffix: i18n("px")
-					minimumValue: 0
-				}
-
-				QQC2.Label {
-					text: i18n(" (0px = scale to fit)")
-				}
-			}
 		}
 
 		ConfigSection {
 			RowLayout {
 				Layout.fillWidth: true
-				QQC2.CheckBox {
-					checked: true
+				QQC2.Label {
 					text: i18n("Line 1:")
-					onCheckedChanged: checked = true
 				}
 				ConfigString {
 					id: clockTimeFormat
@@ -120,25 +102,6 @@ ConfigPage {
 				QQC2.Button {
 					property string dateFormat: 'MMM d, ' + Qt.locale().timeFormat(Locale.ShortFormat)
 					text: Qt.formatDateTime(new Date(), dateFormat)
-					onClicked: clockTimeFormat.value = dateFormat
-				}
-			}
-
-			RowLayout {
-				Layout.fillWidth: true
-				Text { width: indentWidth } // indent
-				QQC2.Label {
-					text: i18n("Preset:")
-					color: "transparent"
-				}
-				ColorTextButton {
-					property string dateFormat: '\'<font color="#3daee9">\'MMM d\'</font>\' ' + Qt.locale().timeFormat(Locale.ShortFormat)
-					label: Qt.formatDateTime(new Date(), dateFormat.replace())
-					onClicked: clockTimeFormat.value = dateFormat
-				}
-				ColorTextButton {
-					property string dateFormat: '\'<font color="#888">\'ddd<>d\'</font>\' h:mm\'<font color="#888">\'AP\'</font>\''
-					label: Qt.formatDateTime(new Date(), dateFormat.replace())
 					onClicked: clockTimeFormat.value = dateFormat
 				}
 			}
@@ -200,10 +163,6 @@ ConfigPage {
 					text: Qt.formatDateTime(new Date(), dateFormat)
 					onClicked: clockTimeFormat2.value = dateFormat
 				}
-				QQC2.Button {
-					text: "Sans Serif"
-					onClicked: clockFontFamily.selectValue("Sans Serif")
-				}
 			}
 
 			RowLayout {
@@ -215,41 +174,81 @@ ConfigPage {
 				}
 			}
 
-			RowLayout {
-				Layout.fillWidth: true
-				Text { width: indentWidth } // indent
-				ConfigSlider {
-					configKey: 'clockLine2HeightRatio'
-					before: i18n("Height:")
-					after: Math.floor(value * 100) + '%'
-					minimumValue: 0.3
-					maximumValue: 0.7
-					stepSize: 0.01
-				}
-			}
 		}
 
 
 
+		QQC2.ToolButton {
+			id: sizeToggle
+			checkable: true
+			icon.name: checked ? "arrow-down" : "arrow-right"
+			text: i18n("Size")
+		}
+		ConfigSection {
+			visible: sizeToggle.checked
+
+			RowLayout {
+				QQC2.Label {
+					text: i18n("Fixed clock height:")
+				}
+				ConfigSpinBox {
+					configKey: 'clockMaxHeight'
+					suffix: i18n("px")
+					minimumValue: 0
+				}
+				QQC2.Label {
+					text: i18n("(0px = scale to fit)")
+				}
+			}
+
+			ConfigSlider {
+				configKey: 'clockLine2HeightRatio'
+				before: i18n("Line 2 height:")
+				after: Math.floor(value * 100) + '%'
+				minimumValue: 0.3
+				maximumValue: 0.7
+				stepSize: 0.01
+			}
+		}
+
 		HeaderText {
-			text: i18n("Mouse Wheel")
+			text: i18n("Scrolling over the clock")
 			level: 3
 		}
 		ConfigSection {
 			QQC2.ButtonGroup { id: clockMousewheelGroup }
 
 			QQC2.RadioButton {
-				id: clockMousewheelGroupRunCommands
-				text: i18n("Run Commands")
+				text: i18n("Does nothing")
 				QQC2.ButtonGroup.group: clockMousewheelGroup
-				checked: plasmoid.configuration.clockMouseWheel == 'RunCommands'
+				checked: page.wheelMode === 'none'
+				onClicked: plasmoid.configuration.clockMouseWheel = 'None'
+			}
+
+			QQC2.RadioButton {
+				text: i18n("Changes the volume (with Plasma's on-screen display)")
+				QQC2.ButtonGroup.group: clockMousewheelGroup
+				checked: page.wheelMode === 'volume'
+				onClicked: {
+					plasmoid.configuration.clockMouseWheel = 'RunCommands'
+					plasmoid.configuration.clockMouseWheelUp = page.volumeUpCommand
+					plasmoid.configuration.clockMouseWheelDown = page.volumeDownCommand
+				}
+			}
+
+			QQC2.RadioButton {
+				id: customWheelRadio
+				text: i18n("Runs a command of your own")
+				QQC2.ButtonGroup.group: clockMousewheelGroup
+				checked: page.wheelMode === 'custom'
 				onClicked: plasmoid.configuration.clockMouseWheel = 'RunCommands'
 			}
 			RowLayout {
 				Layout.fillWidth: true
+				enabled: customWheelRadio.checked
 				Text { width: indentWidth } // indent
 				QQC2.Label {
-					text: i18n("Scroll Up:")
+					text: i18n("Scroll up:")
 				}
 				ConfigString {
 					id: clockMouseWheelUp
@@ -258,56 +257,33 @@ ConfigPage {
 			}
 			RowLayout {
 				Layout.fillWidth: true
+				enabled: customWheelRadio.checked
 				Text { width: indentWidth } // indent
 				QQC2.Label {
-					text: i18n("Scroll Down:")
+					text: i18n("Scroll down:")
 				}
 				ConfigString {
 					id: clockMouseWheelDown
 					configKey: 'clockMouseWheelDown'
 				}
 			}
-
-			QQC2.RadioButton {
-				QQC2.ButtonGroup.group: clockMousewheelGroup
-				checked: false
-				text: i18n("Volume (No UI) (amixer)")
-				property string upCommand:   'amixer -q sset Master 10%+'
-				property string downCommand: 'amixer -q sset Master 10%-'
-				onClicked: setMouseWheelCommands(upCommand, downCommand)
-			}
-
-			QQC2.RadioButton {
-				QQC2.ButtonGroup.group: clockMousewheelGroup
-				checked: false
-				text: i18n("Volume, with Plasma's on-screen display")
-				// dbus-send ships with D-Bus everywhere; "qdbus" is "qdbus6" on many Plasma 6 systems.
-				property string upCommand:   'dbus-send --session --dest=org.kde.kglobalaccel /component/kmix org.kde.kglobalaccel.Component.invokeShortcut string:increase_volume'
-				property string downCommand: 'dbus-send --session --dest=org.kde.kglobalaccel /component/kmix org.kde.kglobalaccel.Component.invokeShortcut string:decrease_volume'
-				onClicked: setMouseWheelCommands(upCommand, downCommand)
-			}
 		}
 
 	}
 
 	HeaderText {
-		text: i18n("Misc")
-	}
-
-
-	HeaderText {
-		text: i18n("Debugging")
+		text: i18n("Troubleshooting")
 	}
 	ConfigSection {
 		QQC2.Label {
-			text: i18n("Debugging will log sensitive information to:")
-				+ '<br/><b>Kubuntu:</b> ~/.xsession-errors'
-				+ '<br/><b>Arch/Manjaro:</b> journalctl -b0 _COMM=plasmashell'
+			Layout.fillWidth: true
+			wrapMode: Text.Wrap
+			text: i18n("Debug logging can record sensitive information, such as calendar details. Read it with %1.", "<b>journalctl --user -u plasma-plasmashell</b>")
 			textFormat: Text.StyledText
 		}
 		ConfigCheckBox {
 			configKey: 'debugging'
-			text: i18n("Enable Debugging")
+			text: i18n("Log debugging details")
 		}
 	}
 }

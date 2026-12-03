@@ -44,12 +44,6 @@ QtObject {
 			copy('clock_mousewheel_down', 'clockMouseWheelDown')
 			copy('show_outlines', 'showOutlines')
 
-			copy('month_show_border', 'monthShowBorder')
-			copy('month_show_weeknumbers', 'monthShowWeekNumbers')
-			copy('month_eventbadge_type', 'monthEventBadgeType')
-			copy('month_today_style', 'monthTodayStyle')
-			copy('month_cell_radius', 'monthCellRadius')
-
 			copy('agenda_newevent_remember_calendar', 'agendaNewEventRememberCalendar')
 			copy('agenda_newevent_last_calendar_id', 'agendaNewEventLastCalendarId')
 			copy('agenda_breakup_multiday_events', 'agendaBreakupMultiDayEvents')

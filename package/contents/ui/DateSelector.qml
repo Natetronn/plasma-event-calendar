@@ -68,20 +68,15 @@ PlasmaComponents3.TextField {
 		topMargin: 6 * Screen.devicePixelRatio
 		bottomMargin: 6 * Screen.devicePixelRatio
 
-		// https://github.com/KDE/plasma-framework/blob/master/src/declarativeimports/calendar/qml/MonthView.qml
-		contentItem: MonthView {
+		contentItem: MonthGrid {
 			id: dateSelectorMonthView
 
+			gridStyle: "today"
 			implicitWidth: 280 * Screen.devicePixelRatio
-			implicitHeight: 280 * Screen.devicePixelRatio
 
 			today: new Date()
 			currentDate: dateSelector.dateTime
 			displayedDate: dateSelector.dateTime
-
-			showTooltips: false
-			showTodaysDate: false
-			headingFontLevel: 3
 
 			onDateClicked: {
 				// console.log('onDateSelected', currentDate, '(popup.visible: ', popup.visible, ')')
