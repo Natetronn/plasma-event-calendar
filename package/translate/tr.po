@@ -1146,10 +1146,10 @@ msgid "%1h"
 msgstr "%1s"
 
 #: ../contents/ui/LocaleFuncs.js
-#, c-format
+#, no-c-format
 msgctxt "short form for %1 minutes"
 msgid "%1m"
-msgstr "%1dk"
+msgstr "%1 dk"
 
 #: ../contents/ui/LocaleFuncs.js
 #, c-format

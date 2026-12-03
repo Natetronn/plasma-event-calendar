@@ -105,7 +105,9 @@ last release was v76 (below). By Nathan Doyle (@Natetronn).
   Start focus) sit at the left, and utilities (Clock, Refresh, Settings, Keep Open) at the
   right. Plasma Native's Clock button moved to the right side of its footer.
 * Weather: the sun is drawn in yellow (the theme's neutral colour on light themes), as on the
-  design boards.
+  design boards; snow is light blue and storms amber.
+* Plasma Native: when the popup is wide enough (about 64 grid units) the Clock stands beside the
+  agenda as a third column, always visible, and the footer's Clock button steps aside.
 * Fix every notification failing on Plasma 6 (event reminders, "event starting", timer
   finished and the new alarms): the helper script's path came from `Plasmoid.file()`, which
   Plasma 6 no longer has. Also fix the extra time zones in the clock tooltip showing no time.

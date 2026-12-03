@@ -117,7 +117,9 @@ This creates `plasma-event-calendar-v<version>.plasmoid` from `package/`, using 
 
 Translations live in [`package/translate/`](package/translate/); see its README for how to add
 one. After changing any text in the widget, refresh the template and merge it into every
-language with `python3 tools/kpac i18n` (needs gettext), then commit the changed `.po` files.
+language with `python3 tools/kpac i18n` (needs gettext), then commit the changed `.po` files. The translations were written without a native-speaker
+review; if a word reads wrong ("Focus", "Alarm" and the Google Cloud setup steps are the likeliest),
+please open an issue.
 
 ## Reporting bugs
 

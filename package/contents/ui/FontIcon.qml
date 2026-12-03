@@ -8,12 +8,19 @@ Item {
 	width: 16
 	height: 16
 	property string source: ""
-	// The sun is drawn in a sunny colour; every other icon in `color`. Set `tintSun: false` to
-	// keep the sun in `color` too.
+	// The sun is drawn yellow, snow light blue and storms amber; every other icon in `color`.
+	// Set `tintSun: false` to keep them all in `color`.
 	property color color: Kirigami.Theme.textColor
 	property bool tintSun: true
 	// Breeze's yellow on dark themes; on light ones the theme's own "neutral" colour reads better.
-	readonly property color sunColor: Kirigami.Theme.textColor.hslLightness > 0.5 ? "#fdbc4b" : Kirigami.Theme.neutralTextColor
+	readonly property bool darkTheme: Kirigami.Theme.textColor.hslLightness > 0.5
+	readonly property color sunColor: darkTheme ? "#fdbc4b" : Kirigami.Theme.neutralTextColor
+	readonly property color snowColor: darkTheme ? "#8fd0f5" : "#2b7fb8"
+	readonly property color stormColor: darkTheme ? "#ffa726" : "#c26a00"
+	readonly property color tint: source === 'weather-clear' ? sunColor
+		: source.indexOf('weather-snow') === 0 ? snowColor
+		: source.indexOf('weather-storm') === 0 ? stormColor
+		: color
 	property bool showOutline: true
 	
 	// FontLoader {
@@ -23,7 +30,7 @@ Item {
 	PlasmaComponents3.Label {
 		id: iconText
 		text: ''
-		color: (parent.tintSun && parent.source === 'weather-clear') ? parent.sunColor : parent.color
+		color: parent.tintSun ? parent.tint : parent.color
 		style: showOutline ? Text.Outline : Text.Normal
 		styleColor: Kirigami.Theme.backgroundColor
 

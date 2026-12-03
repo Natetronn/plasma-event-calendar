@@ -22,7 +22,9 @@ PopupBase {
 	readonly property int rightColumnWidth: Kirigami.Units.gridUnit * 23
 	readonly property bool showForecast: Plasmoid.configuration.widgetShowMeteogram
 	readonly property bool showTimer: Plasmoid.configuration.widgetShowTimer
-	readonly property bool timerShown: showTimer && timerButton.checked
+	// Wide enough for the clock to stand beside the agenda as a third column, always visible.
+	readonly property bool wide: width >= Kirigami.Units.gridUnit * 64
+	readonly property bool timerShown: showTimer && !wide && timerButton.checked
 
 	// Plasma remembers a popup's size, even across layout changes, so keep a minimum that
 	// never squeezes the month and agenda.
@@ -112,6 +114,19 @@ PopupBase {
 					}
 				}
 			}
+			// The clock as a third column when the popup is wide
+			Kirigami.Separator {
+				visible: popup.showTimer && popup.wide
+				Layout.fillHeight: true
+			}
+			ClockPanel {
+				visible: popup.showTimer && popup.wide
+				compact: false
+				Layout.preferredWidth: Kirigami.Units.gridUnit * 20
+				Layout.maximumWidth: Kirigami.Units.gridUnit * 20
+				Layout.fillHeight: true
+				Layout.margins: Kirigami.Units.largeSpacing * 1.5
+			}
 		}
 
 		// Footer toolbar, on a slightly darker strip.
@@ -147,7 +162,7 @@ PopupBase {
 
 				PlasmaComponents3.ToolButton {
 					id: timerButton
-					visible: popup.showTimer
+					visible: popup.showTimer && !popup.wide
 					checkable: true
 					icon.name: "chronometer"
 					text: timerModel.running ? timerModel.formatTimer(timerModel.secondsLeft)

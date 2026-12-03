@@ -9,9 +9,12 @@ ColumnLayout {
 	id: panel
 	spacing: Kirigami.Units.smallSpacing
 
+	// Smaller type on the Focus page; false where the panel is tall.
+	property bool compact: true
+
 	ClockPage {
 		id: page
-		compact: true
+		compact: panel.compact
 		Layout.fillWidth: true
 		Layout.fillHeight: true
 		// Shrink to the panel instead of pushing the action button out of the frame.
