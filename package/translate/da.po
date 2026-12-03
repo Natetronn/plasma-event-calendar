@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: eventcalendar\n"
 "Report-Msgid-Bugs-To: https://github.com/Natetronn/plasma-event-calendar\n"
-"POT-Creation-Date: 2026-12-03 09:57-0800\n"
+"POT-Creation-Date: 2026-12-03 10:25-0800\n"
 "PO-Revision-Date: 2019-05-04 00:48-0400\n"
 "Last-Translator: Chris Darnell <chris@cedeel.com>\n"
 "Language-Team: Chris Darnell <chris@cedeel.com>\n"
@@ -28,7 +28,7 @@ msgid ""
 "Plasmoid for a calendar+agenda with weather that syncs to Google Calendar."
 msgstr ""
 
-#: ../contents/config/config.qml
+#: ../contents/config/config.qml ../contents/ui/PopupCompact.qml
 msgid "Clock"
 msgstr "Ur"
 
@@ -195,6 +195,76 @@ msgstr ""
 msgid "Task"
 msgstr ""
 
+#: ../contents/ui/AlarmModel.qml
+msgid "Once"
+msgstr ""
+
+#: ../contents/ui/AlarmModel.qml
+msgid "Every day"
+msgstr ""
+
+#: ../contents/ui/AlarmModel.qml
+msgid "Weekdays"
+msgstr ""
+
+#: ../contents/ui/AlarmModel.qml
+msgid "Weekends"
+msgstr ""
+
+#: ../contents/ui/AlarmModel.qml
+msgid "Alarm"
+msgstr ""
+
+#: ../contents/ui/AlarmModel.qml
+msgid "Missed alarm from %1"
+msgstr ""
+
+#: ../contents/ui/AlarmModel.qml
+msgid "Snooze %1 minute"
+msgid_plural "Snooze %1 minutes"
+msgstr[0] ""
+msgstr[1] ""
+
+#: ../contents/ui/AlarmModel.qml
+msgid "Dismiss"
+msgstr ""
+
+#: ../contents/ui/AlarmsView.qml
+msgid "No alarms yet"
+msgstr ""
+
+#: ../contents/ui/AlarmsView.qml
+msgid "Alarm on"
+msgstr ""
+
+#: ../contents/ui/AlarmsView.qml ../contents/ui/TimerListView.qml
+msgid "Delete"
+msgstr ""
+
+#: ../contents/ui/AlarmsView.qml
+msgid "New alarm"
+msgstr ""
+
+#: ../contents/ui/AlarmsView.qml
+msgid "Time:"
+msgstr ""
+
+#: ../contents/ui/AlarmsView.qml
+msgid "Label (optional), eg. Wake up"
+msgstr ""
+
+#: ../contents/ui/AlarmsView.qml
+msgid "Repeat (none = once):"
+msgstr ""
+
+#: ../contents/ui/AlarmsView.qml ../contents/ui/TimerListView.qml
+msgid "Cancel"
+msgstr ""
+
+#: ../contents/ui/AlarmsView.qml
+msgid "Save"
+msgstr ""
+
 #: ../contents/ui/calendars/CalendarManager.qml
 msgctxt "event with no summary"
 msgid "(No title)"
@@ -244,6 +314,14 @@ msgstr ""
 
 #: ../contents/ui/calendars/GoogleApiSession.qml
 msgid "Too many web requests. Will try again soon."
+msgstr ""
+
+#: ../contents/ui/ClockPage.qml
+msgid "Timers"
+msgstr ""
+
+#: ../contents/ui/ClockPage.qml ../contents/ui/config/ConfigLayout.qml
+msgid "Alarms"
 msgstr ""
 
 #: ../contents/ui/config/ConfigAgenda.qml
@@ -630,7 +708,7 @@ msgid "Compact"
 msgstr ""
 
 #: ../contents/ui/config/ConfigLayout.qml
-msgid "One narrow column with Agenda, Month and Timer tabs"
+msgid "One narrow column with Agenda, Month and Clock tabs"
 msgstr ""
 
 #: ../contents/ui/config/ConfigLayout.qml
@@ -647,15 +725,24 @@ msgstr ""
 msgid "Weather forecast"
 msgstr ""
 
-#: ../contents/ui/config/ConfigLayout.qml ../contents/ui/PopupCompact.qml
-#: ../contents/ui/PopupStandard.qml ../contents/ui/PopupToday.qml
+#: ../contents/ui/config/ConfigLayout.qml ../contents/ui/PopupStandard.qml
+#: ../contents/ui/PopupToday.qml ../contents/ui/TimerListModel.qml
 #: ../contents/ui/TimerModel.qml
 msgid "Timer"
 msgstr "Timer"
 
 #: ../contents/ui/config/ConfigLayout.qml
-#: ../contents/ui/lib/ConfigNotification.qml
-msgid "Sound:"
+msgid "Timer sound:"
+msgstr ""
+
+#: ../contents/ui/config/ConfigLayout.qml
+msgid ""
+"Alarms and extra timers are on the Clock tab of the Compact layout. They "
+"ring while the popup is closed."
+msgstr ""
+
+#: ../contents/ui/config/ConfigLayout.qml
+msgid "Alarm sound:"
 msgstr ""
 
 #: ../contents/ui/config/ConfigLayout.qml
@@ -900,6 +987,10 @@ msgctxt "Use default font"
 msgid "Default"
 msgstr "Standard"
 
+#: ../contents/ui/lib/ConfigNotification.qml
+msgid "Sound:"
+msgstr ""
+
 #: ../contents/ui/lib/ConfigSound.qml
 msgid "Choose a sound effect"
 msgstr "Vælg en lydeffekt"
@@ -1054,13 +1145,76 @@ msgstr ""
 msgid "&Start"
 msgstr "&Start"
 
-#: ../contents/ui/TimerModel.qml
+#: ../contents/ui/TimerListModel.qml ../contents/ui/TimerModel.qml
 msgid "Timer finished"
 msgstr "Timer udløbet"
 
-#: ../contents/ui/TimerModel.qml
+#: ../contents/ui/TimerListModel.qml
+msgid "Timer finished: %1 has passed"
+msgstr ""
+
+#: ../contents/ui/TimerListModel.qml ../contents/ui/TimerModel.qml
 msgid "%1 has passed"
 msgstr "%1 er udløbet"
+
+#: ../contents/ui/TimerListView.qml
+msgid "Other timers"
+msgstr ""
+
+#: ../contents/ui/TimerListView.qml
+msgid "Finished"
+msgstr ""
+
+#: ../contents/ui/TimerListView.qml
+msgid "Paused"
+msgstr ""
+
+#: ../contents/ui/TimerListView.qml
+msgid "Ready"
+msgstr ""
+
+#: ../contents/ui/TimerListView.qml
+msgid "of %1"
+msgstr ""
+
+#: ../contents/ui/TimerListView.qml
+msgid "Pause"
+msgstr ""
+
+#: ../contents/ui/TimerListView.qml
+msgid "Start"
+msgstr ""
+
+#: ../contents/ui/TimerListView.qml
+msgid "Add a minute"
+msgstr ""
+
+#: ../contents/ui/TimerListView.qml
+msgid "Reset"
+msgstr ""
+
+#: ../contents/ui/TimerListView.qml
+msgid "Add another timer"
+msgstr ""
+
+#: ../contents/ui/TimerListView.qml
+msgid "Label (optional), eg. Pasta"
+msgstr ""
+
+#: ../contents/ui/TimerListView.qml
+msgctxt "hours, short"
+msgid "%1 h"
+msgstr ""
+
+#: ../contents/ui/TimerListView.qml
+msgctxt "minutes, short"
+msgid "%1 min"
+msgstr ""
+
+#: ../contents/ui/TimerListView.qml
+msgctxt "seconds, short"
+msgid "%1 s"
+msgstr ""
 
 #: ../contents/ui/TimerModel.qml ../contents/ui/TimerView.qml
 msgid "Repeat"
