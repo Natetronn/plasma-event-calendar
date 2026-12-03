@@ -6,7 +6,7 @@
 	<group name="General">
 		<entry name="popupLayout" type="string">
 			<!-- "standard" (B, Plasma Native: month + forecast beside the agenda, footer toolbar),
-			     "today" (A, Today first: date + weather header, hourly strip, month + agenda) or
+			     "today" (A, Today First: date + weather header, hourly strip, month + agenda) or
 			     "compact" (C: one narrow column with Agenda / Month / Timer tabs). -->
 			<default>standard</default>
 		</entry>

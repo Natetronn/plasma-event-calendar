@@ -50,7 +50,7 @@ last release was v76 (below). By Nathan Doyle (@Natetronn).
 * Three new popup layouts, picked on the Layout settings page (and switched without restarting):
   - **Plasma Native** (the default): the month and a 5-day forecast beside the agenda, with a
     footer for the timer, new events, refresh and settings, and when events were last updated.
-  - **Today first**: today's date and current weather up top, the next hours' forecast with
+  - **Today First**: today's date and current weather up top, the next hours' forecast with
     rain amounts, then a compact month beside the agenda (an "in 25 min" pill on the next
     event, and a Join button for video calls).
   - **Compact**: one narrow column with Agenda / Month / Clock tabs, opening on an "Up next"

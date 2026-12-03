@@ -14,7 +14,7 @@ This is a Plasma 6 port of [Chris Holland's](https://github.com/Zren/plasma-appl
 - **Three layouts**, picked in Configure → Layout:
   - **Plasma Native** (the default): the month and a 5-day forecast beside your agenda, with a
     footer for the timer, new events, refresh and settings
-  - **Today first**: today's date and weather up top, the next hours' forecast, then the month
+  - **Today First**: today's date and weather up top, the next hours' forecast, then the month
     and agenda
   - **Compact**: one narrow column with Agenda, Month and Clock tabs, opening on an "Up next"
     card with your next event and today's weather
@@ -93,7 +93,7 @@ kpackagetool6 -t Plasma/Applet -r io.github.natetronn.eventcalendar
    search can't find it, try searching the web for
    [site:openweathermap.org/city](https://www.google.com/search?q=site%3Aopenweathermap.org%2Fcity+toronto)
    plus your city's name. Canadian cities can use Environment Canada instead, with no key.
-5. On the **Layout** page, choose a popup layout (Plasma Native, Today first or Compact).
+5. On the **Layout** page, choose a popup layout (Plasma Native, Today First or Compact).
 
 ## Building a release
 

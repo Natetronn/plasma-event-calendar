@@ -8,7 +8,7 @@ import "lib"
 import "Shared.js" as Shared
 import "./weather/WeatherApi.js" as WeatherApi
 
-// Layout A, "Today first", drawn from its design board: today's date and the current weather in
+// Layout A, "Today First", drawn from its design board: today's date and the current weather in
 // a header (with New event, Timer, Settings and Keep Open as icons), the next hours' forecast as a
 // strip, then a compact month beside the agenda. The timer takes the strip's place while it's
 // toggled on or running.

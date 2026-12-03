@@ -672,7 +672,7 @@ msgid "The month and a 5-day forecast beside the agenda"
 msgstr ""
 
 #: ../contents/ui/config/ConfigLayout.qml
-msgid "Today first"
+msgid "Today First"
 msgstr ""
 
 #: ../contents/ui/config/ConfigLayout.qml

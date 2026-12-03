@@ -26,7 +26,7 @@ ConfigPage {
 
 		readonly property var layouts: [
 			{ value: 'standard', image: 'standard', name: i18n("Plasma Native"), text: i18n("The month and a 5-day forecast beside the agenda") },
-			{ value: 'today', image: 'today', name: i18n("Today first"), text: i18n("Today's date and weather, the next hours, then the month and agenda") },
+			{ value: 'today', image: 'today', name: i18n("Today First"), text: i18n("Today's date and weather, the next hours, then the month and agenda") },
 			{ value: 'compact', image: 'compact', name: i18n("Compact"), text: i18n("One narrow column with Agenda, Month and Clock tabs") },
 		]
 
