@@ -104,6 +104,8 @@ last release was v76 (below). By Nathan Doyle (@Natetronn).
 * One rule for the buttons: actions that create something (New event, Add timer, New alarm,
   Start focus) sit at the left, and utilities (Clock, Refresh, Settings, Keep Open) at the
   right. Plasma Native's Clock button moved to the right side of its footer.
+* New logo: an agenda page with colour-coded events, a sun in the header and metal binder rings,
+  in place of the plain calendar.
 * Weather: the sun is drawn in yellow (the theme's neutral colour on light themes), as on the
   design boards; snow is light blue and storms amber.
 * Plasma Native: when the popup is wide enough (about 64 grid units) the Clock stands beside the
