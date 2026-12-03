@@ -59,7 +59,9 @@ These pictures are design mock-ups with sample data (the sources are in
 ## Requirements
 
 - Plasma 6
-- Python 3, for logging in to Google (a small local script catches Google's login redirect)
+- Python 3, only for logging in to Google (a small local script, using just Python's standard
+  library, catches Google's login redirect). Notifications and their sounds go through Plasma
+  itself, so nothing else is needed.
 
 ## Install
 

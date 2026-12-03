@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+* Notifications (event reminders, timers, alarms and Focus) now go through Plasma's own
+  KNotification instead of a Python script that needed PyGObject, libnotify and libcanberra.
+  Python 3 is now only used for the Google login. Alarm buttons (Snooze, Dismiss) and the
+  timer's Repeat work as before; sounds are played by Plasma, so Do Not Disturb mutes them.
+
 ## v1.0.0 - Nov 30 2026
 
 First release as **Plasma Event Calendar** (`plasma-event-calendar`, widget ID
