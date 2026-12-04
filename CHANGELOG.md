@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.2.1 - Dec 4 2026
+
+* The new Google login messages and setup steps from v1.2.0 are now translated into all 20
+  languages, instead of showing in English.
+
 ## v1.2.0 - Dec 3 2026
 
 * The Google login is now kept in the system keyring (KWallet on Plasma) instead of the widget's

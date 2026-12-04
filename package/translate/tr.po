@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: eventcalendar\n"
 "Report-Msgid-Bugs-To: https://github.com/Natetronn/plasma-event-calendar\n"
-"POT-Creation-Date: 2026-12-03 12:09-0800\n"
+"POT-Creation-Date: 2026-12-04 00:11-0800\n"
 "PO-Revision-Date: 2019-06-02 22:28+0300\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -148,8 +148,8 @@ msgctxt "agenda heading for tomorrow, %1 = date"
 msgid "Tomorrow · %1"
 msgstr "Yarın · %1"
 
-#: ../contents/ui/AgendaListItem.qml ../contents/ui/ForecastRow.qml
-#: ../contents/ui/MonthGrid.qml
+#: ../contents/ui/AgendaListItem.qml ../contents/ui/DailyLine.qml
+#: ../contents/ui/ForecastRow.qml ../contents/ui/MonthGrid.qml
 msgid "Today"
 msgstr "Bugün"
 
@@ -275,29 +275,14 @@ msgstr "(Başlık yok)"
 msgid "[No Calendars]"
 msgstr "[Takvim Yok]"
 
-#: ../contents/ui/calendars/GoogleApiSession.qml ../contents/ui/Logic.qml
+#: ../contents/ui/calendars/GoogleApiSession.qml
+#: ../contents/ui/lib/GoogleAuth.qml ../contents/ui/Logic.qml
 msgid "Logged out of Google. Please login again."
 msgstr "Google oturumu kapatıldı. Lütfen yeniden giriş yapın."
 
 #: ../contents/ui/calendars/GoogleApiSession.qml
-msgid "Could not connect to Google. Will try again soon."
-msgstr "Google'a bağlanılamadı. Yakında yeniden denenecek."
-
-#: ../contents/ui/calendars/GoogleApiSession.qml
-msgid "Could not refresh the Google login (%1). Will try again soon."
-msgstr "Google oturumu yenilenemedi (%1). Yakında yeniden denenecek."
-
-#: ../contents/ui/calendars/GoogleApiSession.qml
-msgid "Could not refresh the Google login. Will try again soon."
-msgstr "Google oturumu yenilenemedi. Yakında yeniden denenecek."
-
-#: ../contents/ui/calendars/GoogleApiSession.qml
-msgid ""
-"Your Google login has expired. Open the widget's settings → Google Calendar, "
-"then logout and login again."
-msgstr ""
-"Google oturumunuzun süresi doldu. Widget ayarları → Google Calendar "
-"sayfasını açın, ardından çıkış yapıp yeniden giriş yapın."
+msgid "The Google login changed. Will try again soon."
+msgstr "Google oturumu değişti. Yakında yeniden denenecek."
 
 #: ../contents/ui/calendars/GoogleApiSession.qml ../contents/ui/Logic.qml
 msgid "Could not connect"
@@ -307,7 +292,8 @@ msgstr "Bağlanılamadı"
 msgid "HTTP Error %1: %2"
 msgstr "HTTP Hatası %1: %2"
 
-#: ../contents/ui/calendars/GoogleApiSession.qml ../contents/ui/Logic.qml
+#: ../contents/ui/calendars/GoogleApiSession.qml
+#: ../contents/ui/lib/GoogleAuth.qml ../contents/ui/Logic.qml
 msgid "Will try again soon."
 msgstr "Yakında yeniden denenecek."
 
@@ -575,12 +561,26 @@ msgid "Log debugging details"
 msgstr "Hata ayıklama ayrıntılarını günlüğe kaydet"
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
+msgid ""
+"The Google login is now kept in your system keyring instead of the widget's "
+"settings file, and asks Google only for what the widget uses: your events, "
+"your list of calendars, and Google Tasks. Please login again."
+msgstr ""
+"Google oturumu artık widget'ın ayar dosyası yerine sistem anahtarlığınızda "
+"saklanıyor ve Google'dan yalnızca widget'ın kullandıklarını istiyor: "
+"etkinlikleriniz, takvim listeniz ve Google Tasks. Lütfen yeniden giriş yapın."
+
+#: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid "Login"
 msgstr "Giriş Yap"
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
-msgid "Logged in. Your calendars sync automatically."
-msgstr "Giriş yapıldı. Takvimleriniz otomatik olarak eşitlenir."
+msgid ""
+"Logged in. Your calendars sync automatically. The login is kept in your "
+"system keyring."
+msgstr ""
+"Giriş yapıldı. Takvimleriniz otomatik olarak eşitlenir. Oturum, sistem "
+"anahtarlığınızda saklanır."
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid "Logout"
@@ -603,8 +603,62 @@ msgstr ""
 "Kimliğini ve İstemci Gizli Anahtarını aşağıya yapıştırın."
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
-msgid "Setup steps in Google Cloud (about 5 minutes)"
-msgstr "Google Cloud'da kurulum adımları (yaklaşık 5 dakika)"
+msgid "Setup steps in Google Cloud (about 3 minutes)"
+msgstr "Google Cloud'da kurulum adımları (yaklaşık 3 dakika)"
+
+#: ../contents/ui/config/ConfigGoogleCalendar.qml
+msgid ""
+"1. In your browser, sign in to Google with <b>the account whose calendar you "
+"want to see</b> (only that account will be able to use this login client). "
+"Then open Google Cloud's <a href=\"%1\">Personal mode setup</a>."
+msgstr ""
+"1. Tarayıcınızda Google'a <b>takvimini görmek istediğiniz hesapla</b> giriş "
+"yapın (bu oturum açma istemcisini yalnızca o hesap kullanabilecek). Ardından "
+"Google Cloud'un <a href=\"%1\">Kişisel mod kurulumu</a> sayfasını açın."
+
+#: ../contents/ui/config/ConfigGoogleCalendar.qml
+msgid ""
+"2. Keep the suggested new project (or name it), choose application type "
+"<b>Desktop app</b>, accept the terms and click Continue."
+msgstr ""
+"2. Önerilen yeni projeyi koruyun (veya ona bir ad verin), uygulama türü "
+"olarak <b>Masaüstü uygulaması</b>'nı seçin, şartları kabul edin ve Devam'a "
+"tıklayın."
+
+#: ../contents/ui/config/ConfigGoogleCalendar.qml
+msgid ""
+"3. <b>Copy the Client ID and Client Secret into the two fields below right "
+"away:</b> Google shows the secret only once. (If you lose it, open the "
+"client in Google Cloud and click \"Add secret\" for a new one.)"
+msgstr ""
+"3. <b>İstemci Kimliğini ve İstemci Gizli Anahtarını hemen aşağıdaki iki "
+"alana kopyalayın:</b> Google gizli anahtarı yalnızca bir kez gösterir. "
+"(Kaybederseniz istemciyi Google Cloud'da açın ve yeni bir tane için \"Gizli "
+"anahtar ekle\"ye tıklayın.)"
+
+#: ../contents/ui/config/ConfigGoogleCalendar.qml
+msgid ""
+"4. Open <a href=\"%1\">API Library</a> and enable the <b>Google Calendar "
+"API</b> and <b>Google Tasks API</b> for that project."
+msgstr ""
+"4. <a href=\"%1\">API Kitaplığı</a>'nı açın ve o proje için <b>Google "
+"Calendar API</b> ile <b>Google Tasks API</b>'yi etkinleştirin."
+
+#: ../contents/ui/config/ConfigGoogleCalendar.qml
+msgid ""
+"That's all: no publishing or review, and the login doesn't expire. When you "
+"log in, tick every box on Google's permissions page."
+msgstr ""
+"Hepsi bu kadar: yayınlama veya inceleme gerekmez ve oturumun süresi dolmaz. "
+"Giriş yaparken Google'ın izinler sayfasındaki tüm kutuları işaretleyin."
+
+#: ../contents/ui/config/ConfigGoogleCalendar.qml
+msgid ""
+"Need other Google accounts to use the same client? Set up an External app "
+"instead"
+msgstr ""
+"Aynı istemciyi başka Google hesaplarının da kullanması mı gerekiyor? Bunun "
+"yerine Harici bir uygulama kurun"
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid ""
@@ -628,15 +682,15 @@ msgstr ""
 msgid ""
 "3. On the \"Branding\" tab, fill in <b>Application home page</b> and "
 "<b>Application privacy policy link</b>, and add that site's domain under "
-"<b>Authorized domains</b>. Google won't let you publish the app without "
-"them. Any page you control works, eg. this widget's GitHub page (https://"
-"github.com/Natetronn/plasma-event-calendar) with github.com as the domain. "
-"Leave the logo empty, since a logo makes Google require a review. Click Save."
+"<b>Authorized domains</b>: Google requires them for a published app. Any "
+"page you control works, eg. this widget's GitHub page (https://github.com/"
+"Natetronn/plasma-event-calendar) with github.com as the domain. Leave the "
+"logo empty, since a logo makes Google require a review. Click Save."
 msgstr ""
 "3. \"Marka oluşturma\" sekmesinde <b>Uygulama ana sayfası</b> ve <b>Uygulama "
 "gizlilik politikası bağlantısı</b> alanlarını doldurun ve o sitenin alan "
-"adını <b>Yetkili alan adları</b> altına ekleyin. Bunlar olmadan Google "
-"uygulamayı yayınlamanıza izin vermez. Kontrol ettiğiniz herhangi bir sayfa "
+"adını <b>Yetkili alan adları</b> altına ekleyin: Google, yayınlanan bir "
+"uygulama için bunları zorunlu tutar. Kontrol ettiğiniz herhangi bir sayfa "
 "olur, örneğin bu widget'ın GitHub sayfası (https://github.com/Natetronn/"
 "plasma-event-calendar) ve alan adı olarak github.com. Logo alanını boş "
 "bırakın, çünkü logo Google'ın inceleme istemesine yol açar. Kaydet'e "
@@ -650,7 +704,8 @@ msgid ""
 "have to log in again every week. Personal use needs no review from Google, "
 "even though the confirm dialog mentions verification. When you log in, "
 "Google warns that the app isn't verified; click \"Advanced\" and then \"Go "
-"to (your app name)\" to continue."
+"to (your app name)\" to continue. An unverified app can be used by up to 100 "
+"Google accounts."
 msgstr ""
 "4. <b>Önemli:</b> \"Hedef kitle\" sekmesinde <b>Uygulamayı yayınla</b>'ya "
 "tıklayıp onaylayın, böylece yayın durumu \"Üretimde\" olsun. \"Test\" "
@@ -659,7 +714,8 @@ msgstr ""
 "penceresi doğrulamadan söz etse de kişisel kullanım için Google incelemesi "
 "gerekmez. Giriş yaparken Google uygulamanın doğrulanmadığı uyarısını verir; "
 "devam etmek için \"Gelişmiş\"e ve ardından \"(uygulamanızın adı) "
-"uygulamasına git\"e tıklayın."
+"uygulamasına git\"e tıklayın. Doğrulanmamış bir uygulamayı en fazla 100 "
+"Google hesabı kullanabilir."
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid ""
@@ -684,11 +740,11 @@ msgstr ""
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid ""
-"7. Copy the Client ID and Client Secret it shows you into the two fields "
-"below."
+"7. Copy the Client ID and Client Secret into the two fields below right "
+"away: Google shows the secret only once."
 msgstr ""
-"7. Gösterilen İstemci Kimliğini ve İstemci Gizli Anahtarını aşağıdaki iki "
-"alana kopyalayın."
+"7. İstemci Kimliğini ve İstemci Gizli Anahtarını hemen aşağıdaki iki alana "
+"kopyalayın: Google gizli anahtarı yalnızca bir kez gösterir."
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid "Client ID:"
@@ -701,6 +757,10 @@ msgstr "Örn: 1234567890-abc...xyz.apps.googleusercontent.com"
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid "Client Secret:"
 msgstr "İstemci Gizli Anahtarı:"
+
+#: ../contents/ui/config/ConfigGoogleCalendar.qml
+msgid "Saved in the system keyring"
+msgstr "Sistem anahtarlığında saklandı"
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid "Eg: GOCSPX-..."
@@ -972,29 +1032,83 @@ msgstr ""
 "kolay görülür)"
 
 #: ../contents/ui/config/GoogleLoginManager.qml
+msgid "Could not run the Google login script (%1). It needs python3."
+msgstr "Google giriş betiği çalıştırılamadı (%1). python3 gerekiyor."
+
+#: ../contents/ui/config/GoogleLoginManager.qml
 msgid "Google login was cancelled."
 msgstr "Google girişi iptal edildi."
 
 #: ../contents/ui/config/GoogleLoginManager.qml
 msgid ""
-"Could not start the local login listener (port %1 is already in use). Close "
-"whatever's using it and try again."
+"This login client was made in Personal mode, so only the Google account that "
+"created it can log in. Log in with that account, or create a client while "
+"signed in as the account you want to use."
 msgstr ""
-"Yerel giriş dinleyicisi başlatılamadı (%1 numaralı bağlantı noktası zaten "
-"kullanımda). Onu kullanan şeyi kapatıp yeniden deneyin."
+"Bu oturum açma istemcisi Kişisel modda oluşturuldu, bu yüzden yalnızca onu "
+"oluşturan Google hesabı giriş yapabilir. O hesapla giriş yapın veya "
+"kullanmak istediğiniz hesapla oturum açmışken bir istemci oluşturun."
 
 #: ../contents/ui/config/GoogleLoginManager.qml
 msgid "Google login timed out. Please try again."
 msgstr "Google girişi zaman aşımına uğradı. Lütfen yeniden deneyin."
 
 #: ../contents/ui/config/GoogleLoginManager.qml
+msgid ""
+"Paste the Client Secret again: the one saved in the system keyring is for a "
+"different Client ID."
+msgstr ""
+"İstemci Gizli Anahtarını yeniden yapıştırın: sistem anahtarlığında kayıtlı "
+"olan, farklı bir İstemci Kimliğine ait."
+
+#: ../contents/ui/config/GoogleLoginManager.qml
+msgid "view and edit events"
+msgstr "etkinlikleri görüntüleme ve düzenleme"
+
+#: ../contents/ui/config/GoogleLoginManager.qml
+msgid "see your list of calendars"
+msgstr "takvim listenizi görme"
+
+#: ../contents/ui/config/GoogleLoginManager.qml
+msgid "Google Tasks"
+msgstr "Google Tasks"
+
+#: ../contents/ui/config/GoogleLoginManager.qml
+msgid ""
+"Google didn't give the widget access to: %1. Login again and tick every box "
+"on Google's permissions page."
+msgstr ""
+"Google, widget'a şunlara erişim vermedi: %1. Yeniden giriş yapın ve "
+"Google'ın izinler sayfasındaki tüm kutuları işaretleyin."
+
+#: ../contents/ui/config/GoogleLoginManager.qml
+msgid "Google didn't return a lasting login. Please try again."
+msgstr "Google kalıcı bir oturum döndürmedi. Lütfen yeniden deneyin."
+
+#: ../contents/ui/config/GoogleLoginManager.qml
+msgid "Could not connect to Google: %1"
+msgstr "Google'a bağlanılamadı: %1"
+
+#: ../contents/ui/config/GoogleLoginManager.qml
+msgid "Google refused the login: %1. Check the Client ID and Client Secret."
+msgstr ""
+"Google girişi reddetti: %1. İstemci Kimliğini ve İstemci Gizli Anahtarını "
+"kontrol edin."
+
+#: ../contents/ui/config/GoogleLoginManager.qml
 msgid "Google login failed: %1"
 msgstr "Google girişi başarısız oldu: %1"
 
 #: ../contents/ui/config/GoogleLoginManager.qml
-msgid "Google login failed: unexpected response from the local login listener."
+msgid "Google login failed: unexpected response from the login script."
+msgstr "Google girişi başarısız oldu: giriş betiğinden beklenmeyen yanıt."
+
+#: ../contents/ui/config/GoogleLoginManager.qml
+msgid ""
+"Logged out here, but the login could not be removed from the system keyring: "
+"%1"
 msgstr ""
-"Google girişi başarısız oldu: yerel giriş dinleyicisinden beklenmeyen yanıt."
+"Burada çıkış yapıldı, ancak oturum sistem anahtarlığından kaldırılamadı: %1"
 
 #: ../contents/ui/config/OpenWeatherMapCityDialog.qml
 #: ../contents/ui/config/WeatherCanadaCityDialog.qml
@@ -1030,6 +1144,12 @@ msgstr "Şehir Sayfası"
 #: ../contents/ui/config/WeatherCanadaCityDialog.qml
 msgid "Open Link"
 msgstr "Linki Aç"
+
+#: ../contents/ui/DailyLine.qml ../contents/ui/HourlyStrip.qml
+#: ../contents/ui/NextEventCard.qml
+msgctxt "label before the wind speed and direction"
+msgid "Wind: %1"
+msgstr "Rüzgâr: %1"
 
 #: ../contents/ui/DateTimeSelector.qml
 msgctxt "event editor date format"
@@ -1090,11 +1210,6 @@ msgctxt "the current hour in the forecast"
 msgid "Now"
 msgstr "Şimdi"
 
-#: ../contents/ui/HourlyStrip.qml ../contents/ui/NextEventCard.qml
-msgctxt "label before the wind speed and direction"
-msgid "Wind: %1"
-msgstr "Rüzgâr: %1"
-
 #: ../contents/ui/HourlyStrip.qml
 msgctxt "label before the rain amount"
 msgid "Rain: %1"
@@ -1120,6 +1235,48 @@ msgstr "Ses dosyaları (%1)"
 #: ../contents/ui/lib/ConfigSound.qml
 msgid "All files (%1)"
 msgstr "Tüm dosyalar (%1)"
+
+#: ../contents/ui/lib/GoogleAuth.qml
+msgid ""
+"The Google login is kept in the system keyring, which needs the secret-tool "
+"command. Install it (package libsecret-tools on Debian and Ubuntu, libsecret "
+"on most other distributions), then try again."
+msgstr ""
+"Google oturumu sistem anahtarlığında saklanır ve bunun için secret-tool "
+"komutu gerekir. Bu komutu kurun (Debian ve Ubuntu'da libsecret-tools paketi, "
+"diğer çoğu dağıtımda libsecret), ardından yeniden deneyin."
+
+#: ../contents/ui/lib/GoogleAuth.qml
+msgid "Could not use the system keyring (KWallet) for the Google login: %1"
+msgstr "Google oturumu için sistem anahtarlığı (KWallet) kullanılamadı: %1"
+
+#: ../contents/ui/lib/GoogleAuth.qml
+msgid ""
+"The %1 is turned off in your Google Cloud project. Open API Library in "
+"Google Cloud (step 4 of the setup steps on the Google Calendar settings "
+"page), enable the Google Calendar API and the Google Tasks API, then wait a "
+"few minutes and try again."
+msgstr ""
+"%1, Google Cloud projenizde kapalı. Google Cloud'da API Kitaplığı'nı açın "
+"(Google Calendar ayarlar sayfasındaki kurulum adımlarının 4. adımı), Google "
+"Calendar API ile Google Tasks API'yi etkinleştirin, ardından birkaç dakika "
+"bekleyip yeniden deneyin."
+
+#: ../contents/ui/lib/GoogleAuth.qml
+msgid ""
+"Your Google login has expired. Open the widget's settings → Google Calendar, "
+"then logout and login again."
+msgstr ""
+"Google oturumunuzun süresi doldu. Widget ayarları → Google Calendar "
+"sayfasını açın, ardından çıkış yapıp yeniden giriş yapın."
+
+#: ../contents/ui/lib/GoogleAuth.qml
+msgid "Could not connect to Google. Will try again soon."
+msgstr "Google'a bağlanılamadı. Yakında yeniden denenecek."
+
+#: ../contents/ui/lib/GoogleAuth.qml
+msgid "Could not refresh the Google login (%1). Will try again soon."
+msgstr "Google oturumu yenilenemedi (%1). Yakında yeniden denenecek."
 
 #: ../contents/ui/LocaleFuncs.js
 msgctxt "event time on the hour (24 hour clock)"
@@ -1188,6 +1345,15 @@ msgstr "%1 sa %2 dk"
 #: ../contents/ui/Logic.qml
 msgid "Weather API limit reached"
 msgstr "Hava durumu API sınırına ulaşıldı"
+
+#: ../contents/ui/Logic.qml
+msgid ""
+"The Google login is now kept in your system keyring, and asks Google for "
+"less access. Open the widget's settings → Google Calendar and login again."
+msgstr ""
+"Google oturumu artık sistem anahtarlığınızda saklanıyor ve Google'dan daha "
+"az erişim istiyor. Widget ayarları → Google Calendar sayfasını açın ve "
+"yeniden giriş yapın."
 
 #: ../contents/ui/main.qml
 msgid "Copy to Clipboard"
@@ -1520,6 +1686,71 @@ msgstr "%1 in"
 msgctxt "rain amount in millimetres"
 msgid "%1 mm"
 msgstr "%1 mm"
+
+#~ msgid "Could not refresh the Google login. Will try again soon."
+#~ msgstr "Google oturumu yenilenemedi. Yakında yeniden denenecek."
+
+#~ msgid "Logged in. Your calendars sync automatically."
+#~ msgstr "Giriş yapıldı. Takvimleriniz otomatik olarak eşitlenir."
+
+#~ msgid "Setup steps in Google Cloud (about 5 minutes)"
+#~ msgstr "Google Cloud'da kurulum adımları (yaklaşık 5 dakika)"
+
+#~ msgid ""
+#~ "3. On the \"Branding\" tab, fill in <b>Application home page</b> and "
+#~ "<b>Application privacy policy link</b>, and add that site's domain under "
+#~ "<b>Authorized domains</b>. Google won't let you publish the app without "
+#~ "them. Any page you control works, eg. this widget's GitHub page (https://"
+#~ "github.com/Natetronn/plasma-event-calendar) with github.com as the "
+#~ "domain. Leave the logo empty, since a logo makes Google require a review. "
+#~ "Click Save."
+#~ msgstr ""
+#~ "3. \"Marka oluşturma\" sekmesinde <b>Uygulama ana sayfası</b> ve "
+#~ "<b>Uygulama gizlilik politikası bağlantısı</b> alanlarını doldurun ve o "
+#~ "sitenin alan adını <b>Yetkili alan adları</b> altına ekleyin. Bunlar "
+#~ "olmadan Google uygulamayı yayınlamanıza izin vermez. Kontrol ettiğiniz "
+#~ "herhangi bir sayfa olur, örneğin bu widget'ın GitHub sayfası (https://"
+#~ "github.com/Natetronn/plasma-event-calendar) ve alan adı olarak "
+#~ "github.com. Logo alanını boş bırakın, çünkü logo Google'ın inceleme "
+#~ "istemesine yol açar. Kaydet'e tıklayın."
+
+#~ msgid ""
+#~ "4. <b>Important:</b> on the \"Audience\" tab, click <b>Publish app</b> "
+#~ "and confirm, so the publishing status is \"In production\". Don't leave "
+#~ "it in \"Testing\": Google expires a Testing app's logins after 7 days, so "
+#~ "you'd have to log in again every week. Personal use needs no review from "
+#~ "Google, even though the confirm dialog mentions verification. When you "
+#~ "log in, Google warns that the app isn't verified; click \"Advanced\" and "
+#~ "then \"Go to (your app name)\" to continue."
+#~ msgstr ""
+#~ "4. <b>Önemli:</b> \"Hedef kitle\" sekmesinde <b>Uygulamayı yayınla</b>'ya "
+#~ "tıklayıp onaylayın, böylece yayın durumu \"Üretimde\" olsun. \"Test\" "
+#~ "durumunda bırakmayın: Google, Test durumundaki bir uygulamanın "
+#~ "oturumlarını 7 gün sonra sonlandırır ve her hafta yeniden giriş yapmanız "
+#~ "gerekir. Onay penceresi doğrulamadan söz etse de kişisel kullanım için "
+#~ "Google incelemesi gerekmez. Giriş yaparken Google uygulamanın "
+#~ "doğrulanmadığı uyarısını verir; devam etmek için \"Gelişmiş\"e ve "
+#~ "ardından \"(uygulamanızın adı) uygulamasına git\"e tıklayın."
+
+#~ msgid ""
+#~ "7. Copy the Client ID and Client Secret it shows you into the two fields "
+#~ "below."
+#~ msgstr ""
+#~ "7. Gösterilen İstemci Kimliğini ve İstemci Gizli Anahtarını aşağıdaki iki "
+#~ "alana kopyalayın."
+
+#~ msgid ""
+#~ "Could not start the local login listener (port %1 is already in use). "
+#~ "Close whatever's using it and try again."
+#~ msgstr ""
+#~ "Yerel giriş dinleyicisi başlatılamadı (%1 numaralı bağlantı noktası zaten "
+#~ "kullanımda). Onu kullanan şeyi kapatıp yeniden deneyin."
+
+#~ msgid ""
+#~ "Google login failed: unexpected response from the local login listener."
+#~ msgstr ""
+#~ "Google girişi başarısız oldu: yerel giriş dinleyicisinden beklenmeyen "
+#~ "yanıt."
 
 #~ msgid ""
 #~ "Plasmoid for a calendar+agenda with weather that syncs to Google Calendar."

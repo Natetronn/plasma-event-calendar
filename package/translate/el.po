@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: eventcalendar\n"
 "Report-Msgid-Bugs-To: https://github.com/Natetronn/plasma-event-calendar\n"
-"POT-Creation-Date: 2026-12-03 12:09-0800\n"
+"POT-Creation-Date: 2026-12-04 00:11-0800\n"
 "PO-Revision-Date: 2018-06-07 01:37+0300\n"
 "Last-Translator: Chris P <skylin@protonmail.com>\n"
 "Language-Team: Chris P <skylin@protonmail.com>\n"
@@ -148,8 +148,8 @@ msgctxt "agenda heading for tomorrow, %1 = date"
 msgid "Tomorrow · %1"
 msgstr "Αύριο · %1"
 
-#: ../contents/ui/AgendaListItem.qml ../contents/ui/ForecastRow.qml
-#: ../contents/ui/MonthGrid.qml
+#: ../contents/ui/AgendaListItem.qml ../contents/ui/DailyLine.qml
+#: ../contents/ui/ForecastRow.qml ../contents/ui/MonthGrid.qml
 msgid "Today"
 msgstr "Σήμερα"
 
@@ -275,34 +275,14 @@ msgstr "(Χωρίς Τίτλο)"
 msgid "[No Calendars]"
 msgstr "[Χωρίς Ημερολόγια]"
 
-#: ../contents/ui/calendars/GoogleApiSession.qml ../contents/ui/Logic.qml
+#: ../contents/ui/calendars/GoogleApiSession.qml
+#: ../contents/ui/lib/GoogleAuth.qml ../contents/ui/Logic.qml
 msgid "Logged out of Google. Please login again."
 msgstr "Έγινε αποσύνδεση από το Google. Συνδεθείτε ξανά."
 
 #: ../contents/ui/calendars/GoogleApiSession.qml
-msgid "Could not connect to Google. Will try again soon."
-msgstr ""
-"Δεν ήταν δυνατή η σύνδεση με το Google. Θα γίνει νέα προσπάθεια σύντομα."
-
-#: ../contents/ui/calendars/GoogleApiSession.qml
-msgid "Could not refresh the Google login (%1). Will try again soon."
-msgstr ""
-"Δεν ήταν δυνατή η ανανέωση της σύνδεσης Google (%1). Θα γίνει νέα προσπάθεια "
-"σύντομα."
-
-#: ../contents/ui/calendars/GoogleApiSession.qml
-msgid "Could not refresh the Google login. Will try again soon."
-msgstr ""
-"Δεν ήταν δυνατή η ανανέωση της σύνδεσης Google. Θα γίνει νέα προσπάθεια "
-"σύντομα."
-
-#: ../contents/ui/calendars/GoogleApiSession.qml
-msgid ""
-"Your Google login has expired. Open the widget's settings → Google Calendar, "
-"then logout and login again."
-msgstr ""
-"Η σύνδεσή σας στο Google έχει λήξει. Ανοίξτε τις ρυθμίσεις του widget → "
-"Google Calendar και κάντε αποσύνδεση και ξανά σύνδεση."
+msgid "The Google login changed. Will try again soon."
+msgstr "Η σύνδεση Google άλλαξε. Θα γίνει νέα προσπάθεια σύντομα."
 
 #: ../contents/ui/calendars/GoogleApiSession.qml ../contents/ui/Logic.qml
 msgid "Could not connect"
@@ -312,7 +292,8 @@ msgstr "Δεν ήταν δυνατή η σύνδεση"
 msgid "HTTP Error %1: %2"
 msgstr "Σφάλμα HTTP %1: %2"
 
-#: ../contents/ui/calendars/GoogleApiSession.qml ../contents/ui/Logic.qml
+#: ../contents/ui/calendars/GoogleApiSession.qml
+#: ../contents/ui/lib/GoogleAuth.qml ../contents/ui/Logic.qml
 msgid "Will try again soon."
 msgstr "Θα γίνει νέα προσπάθεια σύντομα."
 
@@ -584,12 +565,27 @@ msgid "Log debugging details"
 msgstr "Καταγραφή λεπτομερειών αποσφαλμάτωσης"
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
+msgid ""
+"The Google login is now kept in your system keyring instead of the widget's "
+"settings file, and asks Google only for what the widget uses: your events, "
+"your list of calendars, and Google Tasks. Please login again."
+msgstr ""
+"Η σύνδεση Google φυλάσσεται πλέον στο πορτοφόλι του συστήματος και όχι στο "
+"αρχείο ρυθμίσεων του widget, και ζητά από το Google μόνο ό,τι χρησιμοποιεί "
+"το widget: τα συμβάντα σας, τη λίστα των ημερολογίων σας και το Google "
+"Tasks. Συνδεθείτε ξανά."
+
+#: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid "Login"
 msgstr "Σύνδεση"
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
-msgid "Logged in. Your calendars sync automatically."
-msgstr "Έχετε συνδεθεί. Τα ημερολόγιά σας συγχρονίζονται αυτόματα."
+msgid ""
+"Logged in. Your calendars sync automatically. The login is kept in your "
+"system keyring."
+msgstr ""
+"Έχετε συνδεθεί. Τα ημερολόγιά σας συγχρονίζονται αυτόματα. Η σύνδεση "
+"φυλάσσεται στο πορτοφόλι του συστήματος."
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid "Logout"
@@ -611,8 +607,62 @@ msgstr ""
 "επικολλήστε παρακάτω το Client ID και το Client Secret του."
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
-msgid "Setup steps in Google Cloud (about 5 minutes)"
-msgstr "Βήματα ρύθμισης στο Google Cloud (περίπου 5 λεπτά)"
+msgid "Setup steps in Google Cloud (about 3 minutes)"
+msgstr "Βήματα ρύθμισης στο Google Cloud (περίπου 3 λεπτά)"
+
+#: ../contents/ui/config/ConfigGoogleCalendar.qml
+msgid ""
+"1. In your browser, sign in to Google with <b>the account whose calendar you "
+"want to see</b> (only that account will be able to use this login client). "
+"Then open Google Cloud's <a href=\"%1\">Personal mode setup</a>."
+msgstr ""
+"1. Στο πρόγραμμα περιήγησης, συνδεθείτε στο Google με <b>τον λογαριασμό του "
+"οποίου το ημερολόγιο θέλετε να βλέπετε</b> (μόνο αυτός ο λογαριασμός θα "
+"μπορεί να χρησιμοποιεί αυτόν τον πελάτη σύνδεσης). Έπειτα ανοίξτε το <a "
+"href=\"%1\">Personal mode setup</a> του Google Cloud."
+
+#: ../contents/ui/config/ConfigGoogleCalendar.qml
+msgid ""
+"2. Keep the suggested new project (or name it), choose application type "
+"<b>Desktop app</b>, accept the terms and click Continue."
+msgstr ""
+"2. Κρατήστε το προτεινόμενο νέο έργο (ή δώστε του όνομα), επιλέξτε τύπο "
+"εφαρμογής <b>Desktop app</b>, αποδεχτείτε τους όρους και πατήστε Continue."
+
+#: ../contents/ui/config/ConfigGoogleCalendar.qml
+msgid ""
+"3. <b>Copy the Client ID and Client Secret into the two fields below right "
+"away:</b> Google shows the secret only once. (If you lose it, open the "
+"client in Google Cloud and click \"Add secret\" for a new one.)"
+msgstr ""
+"3. <b>Αντιγράψτε αμέσως το Client ID και το Client Secret στα δύο πεδία "
+"παρακάτω:</b> το Google εμφανίζει το μυστικό μόνο μία φορά. (Αν το χάσετε, "
+"ανοίξτε τον πελάτη στο Google Cloud και πατήστε «Add secret» για να "
+"δημιουργήσετε νέο.)"
+
+#: ../contents/ui/config/ConfigGoogleCalendar.qml
+msgid ""
+"4. Open <a href=\"%1\">API Library</a> and enable the <b>Google Calendar "
+"API</b> and <b>Google Tasks API</b> for that project."
+msgstr ""
+"4. Ανοίξτε τη <a href=\"%1\">βιβλιοθήκη API</a> και ενεργοποιήστε το "
+"<b>Google Calendar API</b> και το <b>Google Tasks API</b> για αυτό το έργο."
+
+#: ../contents/ui/config/ConfigGoogleCalendar.qml
+msgid ""
+"That's all: no publishing or review, and the login doesn't expire. When you "
+"log in, tick every box on Google's permissions page."
+msgstr ""
+"Αυτό ήταν: χωρίς δημοσίευση ή έλεγχο, και η σύνδεση δεν λήγει. Όταν "
+"συνδεθείτε, επιλέξτε όλα τα πλαίσια στη σελίδα αδειών του Google."
+
+#: ../contents/ui/config/ConfigGoogleCalendar.qml
+msgid ""
+"Need other Google accounts to use the same client? Set up an External app "
+"instead"
+msgstr ""
+"Θέλετε να χρησιμοποιούν τον ίδιο πελάτη κι άλλοι λογαριασμοί Google; "
+"Ρυθμίστε αντ' αυτού μια εφαρμογή τύπου External"
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid ""
@@ -637,18 +687,18 @@ msgstr ""
 msgid ""
 "3. On the \"Branding\" tab, fill in <b>Application home page</b> and "
 "<b>Application privacy policy link</b>, and add that site's domain under "
-"<b>Authorized domains</b>. Google won't let you publish the app without "
-"them. Any page you control works, eg. this widget's GitHub page (https://"
-"github.com/Natetronn/plasma-event-calendar) with github.com as the domain. "
-"Leave the logo empty, since a logo makes Google require a review. Click Save."
+"<b>Authorized domains</b>: Google requires them for a published app. Any "
+"page you control works, eg. this widget's GitHub page (https://github.com/"
+"Natetronn/plasma-event-calendar) with github.com as the domain. Leave the "
+"logo empty, since a logo makes Google require a review. Click Save."
 msgstr ""
 "3. Στην καρτέλα «Branding», συμπληρώστε το <b>Application home page</b> και "
 "το <b>Application privacy policy link</b> και προσθέστε τον τομέα αυτού του "
-"ιστότοπου στο <b>Authorized domains</b>. Χωρίς αυτά το Google δεν σας "
-"επιτρέπει να δημοσιεύσετε την εφαρμογή. Κάθε σελίδα που ελέγχετε είναι "
-"κατάλληλη, π.χ. η σελίδα GitHub αυτού του widget (https://github.com/"
-"Natetronn/plasma-event-calendar) με τομέα το github.com. Αφήστε το λογότυπο "
-"κενό, γιατί το λογότυπο αναγκάζει το Google να ζητήσει έλεγχο. Πατήστε Save."
+"ιστότοπου στο <b>Authorized domains</b>: το Google τα απαιτεί για μια "
+"δημοσιευμένη εφαρμογή. Κάθε σελίδα που ελέγχετε είναι κατάλληλη, π.χ. η "
+"σελίδα GitHub αυτού του widget (https://github.com/Natetronn/plasma-event-"
+"calendar) με τομέα το github.com. Αφήστε το λογότυπο κενό, γιατί το λογότυπο "
+"αναγκάζει το Google να ζητήσει έλεγχο. Πατήστε Save."
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid ""
@@ -658,7 +708,8 @@ msgid ""
 "have to log in again every week. Personal use needs no review from Google, "
 "even though the confirm dialog mentions verification. When you log in, "
 "Google warns that the app isn't verified; click \"Advanced\" and then \"Go "
-"to (your app name)\" to continue."
+"to (your app name)\" to continue. An unverified app can be used by up to 100 "
+"Google accounts."
 msgstr ""
 "4. <b>Σημαντικό:</b> στην καρτέλα «Audience», πατήστε <b>Publish app</b> και "
 "επιβεβαιώστε, ώστε η κατάσταση δημοσίευσης να είναι «In production». Μην την "
@@ -667,7 +718,8 @@ msgstr ""
 "προσωπική χρήση δεν χρειάζεται έλεγχο από το Google, ακόμη κι αν το παράθυρο "
 "επιβεβαίωσης αναφέρει επαλήθευση. Όταν συνδεθείτε, το Google προειδοποιεί "
 "ότι η εφαρμογή δεν έχει επαληθευτεί· πατήστε «Advanced» και μετά «Go to (το "
-"όνομα της εφαρμογής σας)» για να συνεχίσετε."
+"όνομα της εφαρμογής σας)» για να συνεχίσετε. Μια μη επαληθευμένη εφαρμογή "
+"μπορούν να τη χρησιμοποιούν έως 100 λογαριασμοί Google."
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid ""
@@ -692,11 +744,11 @@ msgstr ""
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid ""
-"7. Copy the Client ID and Client Secret it shows you into the two fields "
-"below."
+"7. Copy the Client ID and Client Secret into the two fields below right "
+"away: Google shows the secret only once."
 msgstr ""
-"7. Αντιγράψτε το Client ID και το Client Secret που εμφανίζονται στα δύο "
-"πεδία παρακάτω."
+"7. Αντιγράψτε αμέσως το Client ID και το Client Secret στα δύο πεδία "
+"παρακάτω: το Google εμφανίζει το μυστικό μόνο μία φορά."
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid "Client ID:"
@@ -709,6 +761,10 @@ msgstr "Π.χ.: 1234567890-abc...xyz.apps.googleusercontent.com"
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid "Client Secret:"
 msgstr "Client Secret:"
+
+#: ../contents/ui/config/ConfigGoogleCalendar.qml
+msgid "Saved in the system keyring"
+msgstr "Αποθηκεύτηκε στο πορτοφόλι του συστήματος"
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid "Eg: GOCSPX-..."
@@ -983,30 +1039,88 @@ msgstr ""
 "Εικονίδια καιρού με περίγραμμα (πιο ευδιάκριτα σε πολυσύνθετες ταπετσαρίες)"
 
 #: ../contents/ui/config/GoogleLoginManager.qml
+msgid "Could not run the Google login script (%1). It needs python3."
+msgstr ""
+"Δεν ήταν δυνατή η εκτέλεση του σεναρίου σύνδεσης Google (%1). Απαιτείται "
+"python3."
+
+#: ../contents/ui/config/GoogleLoginManager.qml
 msgid "Google login was cancelled."
 msgstr "Η σύνδεση με το Google ακυρώθηκε."
 
 #: ../contents/ui/config/GoogleLoginManager.qml
 msgid ""
-"Could not start the local login listener (port %1 is already in use). Close "
-"whatever's using it and try again."
+"This login client was made in Personal mode, so only the Google account that "
+"created it can log in. Log in with that account, or create a client while "
+"signed in as the account you want to use."
 msgstr ""
-"Δεν ήταν δυνατή η εκκίνηση του τοπικού ακροατή σύνδεσης (η θύρα %1 "
-"χρησιμοποιείται ήδη). Κλείστε ό,τι τη χρησιμοποιεί και δοκιμάστε ξανά."
+"Αυτός ο πελάτης σύνδεσης δημιουργήθηκε σε προσωπική λειτουργία (Personal "
+"mode), οπότε μπορεί να συνδεθεί μόνο ο λογαριασμός Google που τον "
+"δημιούργησε. Συνδεθείτε με αυτόν τον λογαριασμό ή δημιουργήστε πελάτη ενώ "
+"είστε συνδεδεμένοι με τον λογαριασμό που θέλετε να χρησιμοποιήσετε."
 
 #: ../contents/ui/config/GoogleLoginManager.qml
 msgid "Google login timed out. Please try again."
 msgstr "Η σύνδεση με το Google έληξε. Δοκιμάστε ξανά."
 
 #: ../contents/ui/config/GoogleLoginManager.qml
+msgid ""
+"Paste the Client Secret again: the one saved in the system keyring is for a "
+"different Client ID."
+msgstr ""
+"Επικολλήστε ξανά το Client Secret: αυτό που είναι αποθηκευμένο στο πορτοφόλι "
+"του συστήματος αντιστοιχεί σε διαφορετικό Client ID."
+
+#: ../contents/ui/config/GoogleLoginManager.qml
+msgid "view and edit events"
+msgstr "προβολή και επεξεργασία συμβάντων"
+
+#: ../contents/ui/config/GoogleLoginManager.qml
+msgid "see your list of calendars"
+msgstr "προβολή της λίστας των ημερολογίων σας"
+
+#: ../contents/ui/config/GoogleLoginManager.qml
+msgid "Google Tasks"
+msgstr "Google Tasks"
+
+#: ../contents/ui/config/GoogleLoginManager.qml
+msgid ""
+"Google didn't give the widget access to: %1. Login again and tick every box "
+"on Google's permissions page."
+msgstr ""
+"Το Google δεν έδωσε στο widget πρόσβαση σε: %1. Συνδεθείτε ξανά και επιλέξτε "
+"όλα τα πλαίσια στη σελίδα αδειών του Google."
+
+#: ../contents/ui/config/GoogleLoginManager.qml
+msgid "Google didn't return a lasting login. Please try again."
+msgstr "Το Google δεν επέστρεψε μόνιμη σύνδεση. Δοκιμάστε ξανά."
+
+#: ../contents/ui/config/GoogleLoginManager.qml
+msgid "Could not connect to Google: %1"
+msgstr "Δεν ήταν δυνατή η σύνδεση με το Google: %1"
+
+#: ../contents/ui/config/GoogleLoginManager.qml
+msgid "Google refused the login: %1. Check the Client ID and Client Secret."
+msgstr ""
+"Το Google απέρριψε τη σύνδεση: %1. Ελέγξτε το Client ID και το Client Secret."
+
+#: ../contents/ui/config/GoogleLoginManager.qml
 msgid "Google login failed: %1"
 msgstr "Η σύνδεση με το Google απέτυχε: %1"
 
 #: ../contents/ui/config/GoogleLoginManager.qml
-msgid "Google login failed: unexpected response from the local login listener."
+msgid "Google login failed: unexpected response from the login script."
 msgstr ""
-"Η σύνδεση με το Google απέτυχε: μη αναμενόμενη απάντηση από τον τοπικό "
-"ακροατή σύνδεσης."
+"Η σύνδεση με το Google απέτυχε: μη αναμενόμενη απάντηση από το σενάριο "
+"σύνδεσης."
+
+#: ../contents/ui/config/GoogleLoginManager.qml
+msgid ""
+"Logged out here, but the login could not be removed from the system keyring: "
+"%1"
+msgstr ""
+"Έγινε αποσύνδεση εδώ, αλλά δεν ήταν δυνατή η αφαίρεση της σύνδεσης από το "
+"πορτοφόλι του συστήματος: %1"
 
 #: ../contents/ui/config/OpenWeatherMapCityDialog.qml
 #: ../contents/ui/config/WeatherCanadaCityDialog.qml
@@ -1042,6 +1156,12 @@ msgstr "Ιστοσελίδα Πόλης"
 #: ../contents/ui/config/WeatherCanadaCityDialog.qml
 msgid "Open Link"
 msgstr "Άνοιγμα Συνδέσμου"
+
+#: ../contents/ui/DailyLine.qml ../contents/ui/HourlyStrip.qml
+#: ../contents/ui/NextEventCard.qml
+msgctxt "label before the wind speed and direction"
+msgid "Wind: %1"
+msgstr "Άνεμος: %1"
 
 #: ../contents/ui/DateTimeSelector.qml
 msgctxt "event editor date format"
@@ -1102,11 +1222,6 @@ msgctxt "the current hour in the forecast"
 msgid "Now"
 msgstr "Τώρα"
 
-#: ../contents/ui/HourlyStrip.qml ../contents/ui/NextEventCard.qml
-msgctxt "label before the wind speed and direction"
-msgid "Wind: %1"
-msgstr "Άνεμος: %1"
-
 #: ../contents/ui/HourlyStrip.qml
 msgctxt "label before the rain amount"
 msgid "Rain: %1"
@@ -1132,6 +1247,54 @@ msgstr "Αρχεία ήχου (%1)"
 #: ../contents/ui/lib/ConfigSound.qml
 msgid "All files (%1)"
 msgstr "Όλα τα αρχεία (%1)"
+
+#: ../contents/ui/lib/GoogleAuth.qml
+msgid ""
+"The Google login is kept in the system keyring, which needs the secret-tool "
+"command. Install it (package libsecret-tools on Debian and Ubuntu, libsecret "
+"on most other distributions), then try again."
+msgstr ""
+"Η σύνδεση Google φυλάσσεται στο πορτοφόλι του συστήματος, το οποίο "
+"χρειάζεται την εντολή secret-tool. Εγκαταστήστε την (πακέτο libsecret-tools "
+"σε Debian και Ubuntu, libsecret στις περισσότερες άλλες διανομές) και "
+"δοκιμάστε ξανά."
+
+#: ../contents/ui/lib/GoogleAuth.qml
+msgid "Could not use the system keyring (KWallet) for the Google login: %1"
+msgstr ""
+"Δεν ήταν δυνατή η χρήση του πορτοφολιού του συστήματος (KWallet) για τη "
+"σύνδεση Google: %1"
+
+#: ../contents/ui/lib/GoogleAuth.qml
+msgid ""
+"The %1 is turned off in your Google Cloud project. Open API Library in "
+"Google Cloud (step 4 of the setup steps on the Google Calendar settings "
+"page), enable the Google Calendar API and the Google Tasks API, then wait a "
+"few minutes and try again."
+msgstr ""
+"Το %1 είναι απενεργοποιημένο στο έργο σας στο Google Cloud. Ανοίξτε τη "
+"βιβλιοθήκη API στο Google Cloud (βήμα 4 των βημάτων ρύθμισης στη σελίδα "
+"ρυθμίσεων Ημερολόγιο Google), ενεργοποιήστε το Google Calendar API και το "
+"Google Tasks API, έπειτα περιμένετε λίγα λεπτά και δοκιμάστε ξανά."
+
+#: ../contents/ui/lib/GoogleAuth.qml
+msgid ""
+"Your Google login has expired. Open the widget's settings → Google Calendar, "
+"then logout and login again."
+msgstr ""
+"Η σύνδεσή σας στο Google έχει λήξει. Ανοίξτε τις ρυθμίσεις του widget → "
+"Google Calendar και κάντε αποσύνδεση και ξανά σύνδεση."
+
+#: ../contents/ui/lib/GoogleAuth.qml
+msgid "Could not connect to Google. Will try again soon."
+msgstr ""
+"Δεν ήταν δυνατή η σύνδεση με το Google. Θα γίνει νέα προσπάθεια σύντομα."
+
+#: ../contents/ui/lib/GoogleAuth.qml
+msgid "Could not refresh the Google login (%1). Will try again soon."
+msgstr ""
+"Δεν ήταν δυνατή η ανανέωση της σύνδεσης Google (%1). Θα γίνει νέα προσπάθεια "
+"σύντομα."
 
 #: ../contents/ui/LocaleFuncs.js
 msgctxt "event time on the hour (24 hour clock)"
@@ -1169,7 +1332,7 @@ msgid "%1h"
 msgstr "%1h"
 
 #: ../contents/ui/LocaleFuncs.js
-#, c-format
+#, no-c-format
 msgctxt "short form for %1 minutes"
 msgid "%1m"
 msgstr "%1m"
@@ -1200,6 +1363,15 @@ msgstr "%1 ώ %2 λ"
 #: ../contents/ui/Logic.qml
 msgid "Weather API limit reached"
 msgstr "Συμπληρώθηκε το όριο του API καιρού"
+
+#: ../contents/ui/Logic.qml
+msgid ""
+"The Google login is now kept in your system keyring, and asks Google for "
+"less access. Open the widget's settings → Google Calendar and login again."
+msgstr ""
+"Η σύνδεση Google φυλάσσεται πλέον στο πορτοφόλι του συστήματος και ζητά από "
+"το Google λιγότερη πρόσβαση. Ανοίξτε τις ρυθμίσεις του widget → Ημερολόγιο "
+"Google και συνδεθείτε ξανά."
 
 #: ../contents/ui/main.qml
 msgid "Copy to Clipboard"
@@ -1532,6 +1704,74 @@ msgstr "%1 in"
 msgctxt "rain amount in millimetres"
 msgid "%1 mm"
 msgstr "%1 mm"
+
+#~ msgid "Could not refresh the Google login. Will try again soon."
+#~ msgstr ""
+#~ "Δεν ήταν δυνατή η ανανέωση της σύνδεσης Google. Θα γίνει νέα προσπάθεια "
+#~ "σύντομα."
+
+#~ msgid "Logged in. Your calendars sync automatically."
+#~ msgstr "Έχετε συνδεθεί. Τα ημερολόγιά σας συγχρονίζονται αυτόματα."
+
+#~ msgid "Setup steps in Google Cloud (about 5 minutes)"
+#~ msgstr "Βήματα ρύθμισης στο Google Cloud (περίπου 5 λεπτά)"
+
+#~ msgid ""
+#~ "3. On the \"Branding\" tab, fill in <b>Application home page</b> and "
+#~ "<b>Application privacy policy link</b>, and add that site's domain under "
+#~ "<b>Authorized domains</b>. Google won't let you publish the app without "
+#~ "them. Any page you control works, eg. this widget's GitHub page (https://"
+#~ "github.com/Natetronn/plasma-event-calendar) with github.com as the "
+#~ "domain. Leave the logo empty, since a logo makes Google require a review. "
+#~ "Click Save."
+#~ msgstr ""
+#~ "3. Στην καρτέλα «Branding», συμπληρώστε το <b>Application home page</b> "
+#~ "και το <b>Application privacy policy link</b> και προσθέστε τον τομέα "
+#~ "αυτού του ιστότοπου στο <b>Authorized domains</b>. Χωρίς αυτά το Google "
+#~ "δεν σας επιτρέπει να δημοσιεύσετε την εφαρμογή. Κάθε σελίδα που ελέγχετε "
+#~ "είναι κατάλληλη, π.χ. η σελίδα GitHub αυτού του widget (https://"
+#~ "github.com/Natetronn/plasma-event-calendar) με τομέα το github.com. "
+#~ "Αφήστε το λογότυπο κενό, γιατί το λογότυπο αναγκάζει το Google να ζητήσει "
+#~ "έλεγχο. Πατήστε Save."
+
+#~ msgid ""
+#~ "4. <b>Important:</b> on the \"Audience\" tab, click <b>Publish app</b> "
+#~ "and confirm, so the publishing status is \"In production\". Don't leave "
+#~ "it in \"Testing\": Google expires a Testing app's logins after 7 days, so "
+#~ "you'd have to log in again every week. Personal use needs no review from "
+#~ "Google, even though the confirm dialog mentions verification. When you "
+#~ "log in, Google warns that the app isn't verified; click \"Advanced\" and "
+#~ "then \"Go to (your app name)\" to continue."
+#~ msgstr ""
+#~ "4. <b>Σημαντικό:</b> στην καρτέλα «Audience», πατήστε <b>Publish app</b> "
+#~ "και επιβεβαιώστε, ώστε η κατάσταση δημοσίευσης να είναι «In production». "
+#~ "Μην την αφήσετε σε «Testing»: το Google λήγει τις συνδέσεις μιας "
+#~ "εφαρμογής σε Testing μετά από 7 ημέρες και θα έπρεπε να συνδέεστε ξανά "
+#~ "κάθε εβδομάδα. Η προσωπική χρήση δεν χρειάζεται έλεγχο από το Google, "
+#~ "ακόμη κι αν το παράθυρο επιβεβαίωσης αναφέρει επαλήθευση. Όταν "
+#~ "συνδεθείτε, το Google προειδοποιεί ότι η εφαρμογή δεν έχει επαληθευτεί· "
+#~ "πατήστε «Advanced» και μετά «Go to (το όνομα της εφαρμογής σας)» για να "
+#~ "συνεχίσετε."
+
+#~ msgid ""
+#~ "7. Copy the Client ID and Client Secret it shows you into the two fields "
+#~ "below."
+#~ msgstr ""
+#~ "7. Αντιγράψτε το Client ID και το Client Secret που εμφανίζονται στα δύο "
+#~ "πεδία παρακάτω."
+
+#~ msgid ""
+#~ "Could not start the local login listener (port %1 is already in use). "
+#~ "Close whatever's using it and try again."
+#~ msgstr ""
+#~ "Δεν ήταν δυνατή η εκκίνηση του τοπικού ακροατή σύνδεσης (η θύρα %1 "
+#~ "χρησιμοποιείται ήδη). Κλείστε ό,τι τη χρησιμοποιεί και δοκιμάστε ξανά."
+
+#~ msgid ""
+#~ "Google login failed: unexpected response from the local login listener."
+#~ msgstr ""
+#~ "Η σύνδεση με το Google απέτυχε: μη αναμενόμενη απάντηση από τον τοπικό "
+#~ "ακροατή σύνδεσης."
 
 #~ msgid ""
 #~ "Plasmoid for a calendar+agenda with weather that syncs to Google Calendar."

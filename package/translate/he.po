@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: eventcalendar\n"
 "Report-Msgid-Bugs-To: https://github.com/Natetronn/plasma-event-calendar\n"
-"POT-Creation-Date: 2026-12-03 12:09-0800\n"
+"POT-Creation-Date: 2026-12-04 00:11-0800\n"
 "PO-Revision-Date: 2022-04-05 00:34+0300\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -151,8 +151,8 @@ msgctxt "agenda heading for tomorrow, %1 = date"
 msgid "Tomorrow · %1"
 msgstr "מחר · %1"
 
-#: ../contents/ui/AgendaListItem.qml ../contents/ui/ForecastRow.qml
-#: ../contents/ui/MonthGrid.qml
+#: ../contents/ui/AgendaListItem.qml ../contents/ui/DailyLine.qml
+#: ../contents/ui/ForecastRow.qml ../contents/ui/MonthGrid.qml
 msgid "Today"
 msgstr "היום"
 
@@ -280,29 +280,14 @@ msgstr "(אין כותרת)"
 msgid "[No Calendars]"
 msgstr "[אין לוחות שנה]"
 
-#: ../contents/ui/calendars/GoogleApiSession.qml ../contents/ui/Logic.qml
+#: ../contents/ui/calendars/GoogleApiSession.qml
+#: ../contents/ui/lib/GoogleAuth.qml ../contents/ui/Logic.qml
 msgid "Logged out of Google. Please login again."
 msgstr "מחוץ לחשבון Google. נא להיכנס שוב."
 
 #: ../contents/ui/calendars/GoogleApiSession.qml
-msgid "Could not connect to Google. Will try again soon."
-msgstr "לא ניתן להתחבר אל Google. ייעשה ניסיון נוסף בקרוב."
-
-#: ../contents/ui/calendars/GoogleApiSession.qml
-msgid "Could not refresh the Google login (%1). Will try again soon."
-msgstr "לא ניתן לרענן את ההתחברות ל־Google‏ (%1). ייעשה ניסיון נוסף בקרוב."
-
-#: ../contents/ui/calendars/GoogleApiSession.qml
-msgid "Could not refresh the Google login. Will try again soon."
-msgstr "לא ניתן לרענן את ההתחברות ל־Google. ייעשה ניסיון נוסף בקרוב."
-
-#: ../contents/ui/calendars/GoogleApiSession.qml
-msgid ""
-"Your Google login has expired. Open the widget's settings → Google Calendar, "
-"then logout and login again."
-msgstr ""
-"תוקף ההתחברות שלך ל־Google פג. יש לפתוח את הגדרות הווידג׳ט ← Google "
-"Calendar, ואז להתנתק ולהתחבר מחדש."
+msgid "The Google login changed. Will try again soon."
+msgstr "ההתחברות ל־Google השתנתה. ייעשה ניסיון נוסף בקרוב."
 
 #: ../contents/ui/calendars/GoogleApiSession.qml ../contents/ui/Logic.qml
 msgid "Could not connect"
@@ -312,7 +297,8 @@ msgstr "לא היה ניתן להתחבר"
 msgid "HTTP Error %1: %2"
 msgstr "שגיאת HTTP‏ %1:‏ %2"
 
-#: ../contents/ui/calendars/GoogleApiSession.qml ../contents/ui/Logic.qml
+#: ../contents/ui/calendars/GoogleApiSession.qml
+#: ../contents/ui/lib/GoogleAuth.qml ../contents/ui/Logic.qml
 msgid "Will try again soon."
 msgstr "ננסה שוב בקרוב."
 
@@ -580,12 +566,26 @@ msgid "Log debugging details"
 msgstr "רישום פרטי ניפוי שגיאות"
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
+msgid ""
+"The Google login is now kept in your system keyring instead of the widget's "
+"settings file, and asks Google only for what the widget uses: your events, "
+"your list of calendars, and Google Tasks. Please login again."
+msgstr ""
+"ההתחברות ל־Google נשמרת כעת בצרור המפתחות של המערכת במקום בקובץ ההגדרות של "
+"הווידג׳ט, ומבקשת מ־Google רק את מה שהווידג׳ט משתמש בו: האירועים שלך, רשימת "
+"לוחות השנה שלך ו־Google Tasks. נא להתחבר שוב."
+
+#: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid "Login"
 msgstr "כניסה"
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
-msgid "Logged in. Your calendars sync automatically."
-msgstr "מחובר. היומנים שלך מסונכרנים אוטומטית."
+msgid ""
+"Logged in. Your calendars sync automatically. The login is kept in your "
+"system keyring."
+msgstr ""
+"ההתחברות הצליחה. לוחות השנה שלך מסתנכרנים אוטומטית. ההתחברות נשמרת בצרור "
+"המפתחות של המערכת."
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid "Logout"
@@ -605,8 +605,60 @@ msgstr ""
 "אחת ב־Google Cloud, ואז להדביק למטה את ה־Client ID וה־Client Secret שלו."
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
-msgid "Setup steps in Google Cloud (about 5 minutes)"
-msgstr "שלבי ההגדרה ב־Google Cloud (כ־5 דקות)"
+msgid "Setup steps in Google Cloud (about 3 minutes)"
+msgstr "שלבי ההגדרה ב־Google Cloud (כ־3 דקות)"
+
+#: ../contents/ui/config/ConfigGoogleCalendar.qml
+msgid ""
+"1. In your browser, sign in to Google with <b>the account whose calendar you "
+"want to see</b> (only that account will be able to use this login client). "
+"Then open Google Cloud's <a href=\"%1\">Personal mode setup</a>."
+msgstr ""
+"1. בדפדפן, היכנסו ל־Google עם <b>החשבון שאת לוח השנה שלו ברצונכם לראות</b> "
+"(רק חשבון זה יוכל להשתמש בלקוח ההתחברות הזה). לאחר מכן פתחו את <a "
+"href=\"%1\">Personal mode setup</a> של Google Cloud."
+
+#: ../contents/ui/config/ConfigGoogleCalendar.qml
+msgid ""
+"2. Keep the suggested new project (or name it), choose application type "
+"<b>Desktop app</b>, accept the terms and click Continue."
+msgstr ""
+"2. השאירו את הפרויקט החדש המוצע (או תנו לו שם), בחרו בסוג היישום <b>Desktop "
+"app</b>, אשרו את התנאים ולחצו על Continue."
+
+#: ../contents/ui/config/ConfigGoogleCalendar.qml
+msgid ""
+"3. <b>Copy the Client ID and Client Secret into the two fields below right "
+"away:</b> Google shows the secret only once. (If you lose it, open the "
+"client in Google Cloud and click \"Add secret\" for a new one.)"
+msgstr ""
+"3. <b>העתיקו מיד את ה־Client ID ואת ה־Client Secret אל שני השדות שלמטה:</b> "
+"Google מציגה את הסוד פעם אחת בלבד. (אם איבדתם אותו, פתחו את הלקוח ב־Google "
+"Cloud ולחצו על \"Add secret\" כדי ליצור סוד חדש.)"
+
+#: ../contents/ui/config/ConfigGoogleCalendar.qml
+msgid ""
+"4. Open <a href=\"%1\">API Library</a> and enable the <b>Google Calendar "
+"API</b> and <b>Google Tasks API</b> for that project."
+msgstr ""
+"4. פתחו את <a href=\"%1\">API Library</a> והפעילו את <b>Google Calendar API</"
+"b> ואת <b>Google Tasks API</b> עבור אותו פרויקט."
+
+#: ../contents/ui/config/ConfigGoogleCalendar.qml
+msgid ""
+"That's all: no publishing or review, and the login doesn't expire. When you "
+"log in, tick every box on Google's permissions page."
+msgstr ""
+"זה הכול: אין צורך בפרסום או בבדיקה, וההתחברות לא פגה. בעת ההתחברות, סמנו את "
+"כל התיבות בדף ההרשאות של Google."
+
+#: ../contents/ui/config/ConfigGoogleCalendar.qml
+msgid ""
+"Need other Google accounts to use the same client? Set up an External app "
+"instead"
+msgstr ""
+"צריכים שחשבונות Google נוספים ישתמשו באותו לקוח? הגדירו במקום זאת יישום "
+"External"
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid ""
@@ -630,14 +682,14 @@ msgstr ""
 msgid ""
 "3. On the \"Branding\" tab, fill in <b>Application home page</b> and "
 "<b>Application privacy policy link</b>, and add that site's domain under "
-"<b>Authorized domains</b>. Google won't let you publish the app without "
-"them. Any page you control works, eg. this widget's GitHub page (https://"
-"github.com/Natetronn/plasma-event-calendar) with github.com as the domain. "
-"Leave the logo empty, since a logo makes Google require a review. Click Save."
+"<b>Authorized domains</b>: Google requires them for a published app. Any "
+"page you control works, eg. this widget's GitHub page (https://github.com/"
+"Natetronn/plasma-event-calendar) with github.com as the domain. Leave the "
+"logo empty, since a logo makes Google require a review. Click Save."
 msgstr ""
 "3. בלשונית \"Branding\", מלאו את <b>Application home page</b> ואת "
 "<b>Application privacy policy link</b>, והוסיפו את הדומיין של אותו אתר תחת "
-"<b>Authorized domains</b>. בלעדיהם Google לא תאפשר לפרסם את היישום. כל עמוד "
+"<b>Authorized domains</b>: Google דורשת אותם עבור יישום שפורסם. כל עמוד "
 "שבשליטתכם מתאים, למשל עמוד ה־GitHub של הווידג׳ט (https://github.com/"
 "Natetronn/plasma-event-calendar) עם הדומיין github.com. השאירו את הלוגו ריק, "
 "כי לוגו גורם ל־Google לדרוש בדיקה. לחצו על Save."
@@ -650,14 +702,16 @@ msgid ""
 "have to log in again every week. Personal use needs no review from Google, "
 "even though the confirm dialog mentions verification. When you log in, "
 "Google warns that the app isn't verified; click \"Advanced\" and then \"Go "
-"to (your app name)\" to continue."
+"to (your app name)\" to continue. An unverified app can be used by up to 100 "
+"Google accounts."
 msgstr ""
 "4. <b>חשוב:</b> בלשונית \"Audience\", לחצו על <b>Publish app</b> ואשרו, כך "
 "שסטטוס הפרסום יהיה \"In production\". אל תשאירו אותו ב־\"Testing\": Google "
 "מפקיעה את ההתחברויות של יישום במצב Testing אחרי 7 ימים, ותצטרכו להתחבר מחדש "
 "מדי שבוע. שימוש אישי אינו דורש בדיקה מצד Google, גם אם חלון האישור מזכיר "
 "אימות. בעת ההתחברות Google תזהיר שהיישום לא אומת; לחצו על \"Advanced\" ואז "
-"על \"Go to (שם היישום שלכם)\" כדי להמשיך."
+"על \"Go to (שם היישום שלכם)\" כדי להמשיך. ביישום שלא אומת יכולים להשתמש עד "
+"100 חשבונות Google."
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid ""
@@ -681,10 +735,11 @@ msgstr ""
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid ""
-"7. Copy the Client ID and Client Secret it shows you into the two fields "
-"below."
+"7. Copy the Client ID and Client Secret into the two fields below right "
+"away: Google shows the secret only once."
 msgstr ""
-"7. העתיקו את ה־Client ID ואת ה־Client Secret שמוצגים לכם אל שני השדות שלמטה."
+"7. העתיקו מיד את ה־Client ID ואת ה־Client Secret אל שני השדות שלמטה: Google "
+"מציגה את הסוד פעם אחת בלבד."
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid "Client ID:"
@@ -697,6 +752,10 @@ msgstr "למשל: 1234567890-abc...xyz.apps.googleusercontent.com"
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid "Client Secret:"
 msgstr "Client Secret:"
+
+#: ../contents/ui/config/ConfigGoogleCalendar.qml
+msgid "Saved in the system keyring"
+msgstr "נשמר בצרור המפתחות של המערכת"
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid "Eg: GOCSPX-..."
@@ -961,28 +1020,82 @@ msgid "Outline weather icons (easier to see on busy wallpapers)"
 msgstr "סמלי מזג אוויר עם מתאר (קל יותר לראות על רקעים עמוסים)"
 
 #: ../contents/ui/config/GoogleLoginManager.qml
+msgid "Could not run the Google login script (%1). It needs python3."
+msgstr "לא ניתן להריץ את סקריפט ההתחברות ל־Google‏ (%1). נדרש python3."
+
+#: ../contents/ui/config/GoogleLoginManager.qml
 msgid "Google login was cancelled."
 msgstr "ההתחברות ל־Google בוטלה."
 
 #: ../contents/ui/config/GoogleLoginManager.qml
 msgid ""
-"Could not start the local login listener (port %1 is already in use). Close "
-"whatever's using it and try again."
+"This login client was made in Personal mode, so only the Google account that "
+"created it can log in. Log in with that account, or create a client while "
+"signed in as the account you want to use."
 msgstr ""
-"לא ניתן להפעיל את מאזין ההתחברות המקומי (יציאה %1 כבר בשימוש). סגרו את מה "
-"שמשתמש בה ונסו שוב."
+"לקוח התחברות זה נוצר ב־Personal mode, ולכן רק חשבון ה־Google שיצר אותו יכול "
+"להתחבר. יש להתחבר עם אותו חשבון, או ליצור לקוח בזמן שמחוברים עם החשבון שבו "
+"רוצים להשתמש."
 
 #: ../contents/ui/config/GoogleLoginManager.qml
 msgid "Google login timed out. Please try again."
 msgstr "הזמן הקצוב להתחברות ל־Google חלף. נסו שוב."
 
 #: ../contents/ui/config/GoogleLoginManager.qml
+msgid ""
+"Paste the Client Secret again: the one saved in the system keyring is for a "
+"different Client ID."
+msgstr ""
+"יש להדביק שוב את ה־Client Secret: הסוד השמור בצרור המפתחות של המערכת שייך "
+"ל־Client ID אחר."
+
+#: ../contents/ui/config/GoogleLoginManager.qml
+msgid "view and edit events"
+msgstr "צפייה באירועים ועריכתם"
+
+#: ../contents/ui/config/GoogleLoginManager.qml
+msgid "see your list of calendars"
+msgstr "צפייה ברשימת לוחות השנה שלך"
+
+#: ../contents/ui/config/GoogleLoginManager.qml
+msgid "Google Tasks"
+msgstr "Google Tasks"
+
+#: ../contents/ui/config/GoogleLoginManager.qml
+msgid ""
+"Google didn't give the widget access to: %1. Login again and tick every box "
+"on Google's permissions page."
+msgstr ""
+"Google לא העניקה לווידג׳ט גישה אל: %1. יש להתחבר שוב ולסמן את כל התיבות בדף "
+"ההרשאות של Google."
+
+#: ../contents/ui/config/GoogleLoginManager.qml
+msgid "Google didn't return a lasting login. Please try again."
+msgstr "Google לא החזירה התחברות מתמשכת. נא לנסות שוב."
+
+#: ../contents/ui/config/GoogleLoginManager.qml
+msgid "Could not connect to Google: %1"
+msgstr "לא ניתן להתחבר אל Google: %1"
+
+#: ../contents/ui/config/GoogleLoginManager.qml
+msgid "Google refused the login: %1. Check the Client ID and Client Secret."
+msgstr ""
+"Google דחתה את ההתחברות: %1. יש לבדוק את ה־Client ID ואת ה־Client Secret."
+
+#: ../contents/ui/config/GoogleLoginManager.qml
 msgid "Google login failed: %1"
 msgstr "ההתחברות ל־Google נכשלה: %1"
 
 #: ../contents/ui/config/GoogleLoginManager.qml
-msgid "Google login failed: unexpected response from the local login listener."
-msgstr "ההתחברות ל־Google נכשלה: תגובה בלתי צפויה ממאזין ההתחברות המקומי."
+msgid "Google login failed: unexpected response from the login script."
+msgstr "ההתחברות ל־Google נכשלה: תגובה בלתי צפויה מסקריפט ההתחברות."
+
+#: ../contents/ui/config/GoogleLoginManager.qml
+msgid ""
+"Logged out here, but the login could not be removed from the system keyring: "
+"%1"
+msgstr ""
+"בוצעה התנתקות כאן, אך לא ניתן להסיר את ההתחברות מצרור המפתחות של המערכת: %1"
 
 #: ../contents/ui/config/OpenWeatherMapCityDialog.qml
 #: ../contents/ui/config/WeatherCanadaCityDialog.qml
@@ -1018,6 +1131,12 @@ msgstr "אתר האינטרנט של העיר"
 #: ../contents/ui/config/WeatherCanadaCityDialog.qml
 msgid "Open Link"
 msgstr "פתיחת הקישור"
+
+#: ../contents/ui/DailyLine.qml ../contents/ui/HourlyStrip.qml
+#: ../contents/ui/NextEventCard.qml
+msgctxt "label before the wind speed and direction"
+msgid "Wind: %1"
+msgstr "רוח: %1"
 
 #: ../contents/ui/DateTimeSelector.qml
 msgctxt "event editor date format"
@@ -1078,11 +1197,6 @@ msgctxt "the current hour in the forecast"
 msgid "Now"
 msgstr "עכשיו"
 
-#: ../contents/ui/HourlyStrip.qml ../contents/ui/NextEventCard.qml
-msgctxt "label before the wind speed and direction"
-msgid "Wind: %1"
-msgstr "רוח: %1"
-
 #: ../contents/ui/HourlyStrip.qml
 msgctxt "label before the rain amount"
 msgid "Rain: %1"
@@ -1108,6 +1222,48 @@ msgstr "קובצי שמע (%1)"
 #: ../contents/ui/lib/ConfigSound.qml
 msgid "All files (%1)"
 msgstr "כל הקבצים (%1)"
+
+#: ../contents/ui/lib/GoogleAuth.qml
+msgid ""
+"The Google login is kept in the system keyring, which needs the secret-tool "
+"command. Install it (package libsecret-tools on Debian and Ubuntu, libsecret "
+"on most other distributions), then try again."
+msgstr ""
+"ההתחברות ל־Google נשמרת בצרור המפתחות של המערכת, שדורש את הפקודה secret-"
+"tool. יש להתקין אותה (החבילה libsecret-tools ב־Debian וב־Ubuntu, ו־libsecret "
+"ברוב ההפצות האחרות) ולנסות שוב."
+
+#: ../contents/ui/lib/GoogleAuth.qml
+msgid "Could not use the system keyring (KWallet) for the Google login: %1"
+msgstr ""
+"לא ניתן להשתמש בצרור המפתחות של המערכת (KWallet) עבור ההתחברות ל־Google: %1"
+
+#: ../contents/ui/lib/GoogleAuth.qml
+msgid ""
+"The %1 is turned off in your Google Cloud project. Open API Library in "
+"Google Cloud (step 4 of the setup steps on the Google Calendar settings "
+"page), enable the Google Calendar API and the Google Tasks API, then wait a "
+"few minutes and try again."
+msgstr ""
+"ה־%1 כבוי בפרויקט Google Cloud שלך. יש לפתוח את API Library ב־Google Cloud "
+"(שלב 4 בשלבי ההגדרה בעמוד ההגדרות של Google Calendar), להפעיל את Google "
+"Calendar API ואת Google Tasks API, ואז להמתין כמה דקות ולנסות שוב."
+
+#: ../contents/ui/lib/GoogleAuth.qml
+msgid ""
+"Your Google login has expired. Open the widget's settings → Google Calendar, "
+"then logout and login again."
+msgstr ""
+"תוקף ההתחברות שלך ל־Google פג. יש לפתוח את הגדרות הווידג׳ט ← Google "
+"Calendar, ואז להתנתק ולהתחבר מחדש."
+
+#: ../contents/ui/lib/GoogleAuth.qml
+msgid "Could not connect to Google. Will try again soon."
+msgstr "לא ניתן להתחבר אל Google. ייעשה ניסיון נוסף בקרוב."
+
+#: ../contents/ui/lib/GoogleAuth.qml
+msgid "Could not refresh the Google login (%1). Will try again soon."
+msgstr "לא ניתן לרענן את ההתחברות ל־Google‏ (%1). ייעשה ניסיון נוסף בקרוב."
 
 #: ../contents/ui/LocaleFuncs.js
 msgctxt "event time on the hour (24 hour clock)"
@@ -1145,7 +1301,7 @@ msgid "%1h"
 msgstr "%1h"
 
 #: ../contents/ui/LocaleFuncs.js
-#, c-format
+#, no-c-format
 msgctxt "short form for %1 minutes"
 msgid "%1m"
 msgstr "%1m"
@@ -1180,6 +1336,14 @@ msgstr "%1 שע׳ %2 דק׳"
 #: ../contents/ui/Logic.qml
 msgid "Weather API limit reached"
 msgstr "הגעת למכסת ה־API של תחזית מזג האוויר"
+
+#: ../contents/ui/Logic.qml
+msgid ""
+"The Google login is now kept in your system keyring, and asks Google for "
+"less access. Open the widget's settings → Google Calendar and login again."
+msgstr ""
+"ההתחברות ל־Google נשמרת כעת בצרור המפתחות של המערכת, ומבקשת מ־Google פחות "
+"גישה. יש לפתוח את הגדרות הווידג׳ט ← Google Calendar ולהתחבר שוב."
 
 #: ../contents/ui/main.qml
 msgid "Copy to Clipboard"
@@ -1515,6 +1679,65 @@ msgstr "%1 in"
 msgctxt "rain amount in millimetres"
 msgid "%1 mm"
 msgstr "%1 מ״מ"
+
+#~ msgid "Could not refresh the Google login. Will try again soon."
+#~ msgstr "לא ניתן לרענן את ההתחברות ל־Google. ייעשה ניסיון נוסף בקרוב."
+
+#~ msgid "Logged in. Your calendars sync automatically."
+#~ msgstr "מחובר. היומנים שלך מסונכרנים אוטומטית."
+
+#~ msgid "Setup steps in Google Cloud (about 5 minutes)"
+#~ msgstr "שלבי ההגדרה ב־Google Cloud (כ־5 דקות)"
+
+#~ msgid ""
+#~ "3. On the \"Branding\" tab, fill in <b>Application home page</b> and "
+#~ "<b>Application privacy policy link</b>, and add that site's domain under "
+#~ "<b>Authorized domains</b>. Google won't let you publish the app without "
+#~ "them. Any page you control works, eg. this widget's GitHub page (https://"
+#~ "github.com/Natetronn/plasma-event-calendar) with github.com as the "
+#~ "domain. Leave the logo empty, since a logo makes Google require a review. "
+#~ "Click Save."
+#~ msgstr ""
+#~ "3. בלשונית \"Branding\", מלאו את <b>Application home page</b> ואת "
+#~ "<b>Application privacy policy link</b>, והוסיפו את הדומיין של אותו אתר "
+#~ "תחת <b>Authorized domains</b>. בלעדיהם Google לא תאפשר לפרסם את היישום. "
+#~ "כל עמוד שבשליטתכם מתאים, למשל עמוד ה־GitHub של הווידג׳ט (https://"
+#~ "github.com/Natetronn/plasma-event-calendar) עם הדומיין github.com. השאירו "
+#~ "את הלוגו ריק, כי לוגו גורם ל־Google לדרוש בדיקה. לחצו על Save."
+
+#~ msgid ""
+#~ "4. <b>Important:</b> on the \"Audience\" tab, click <b>Publish app</b> "
+#~ "and confirm, so the publishing status is \"In production\". Don't leave "
+#~ "it in \"Testing\": Google expires a Testing app's logins after 7 days, so "
+#~ "you'd have to log in again every week. Personal use needs no review from "
+#~ "Google, even though the confirm dialog mentions verification. When you "
+#~ "log in, Google warns that the app isn't verified; click \"Advanced\" and "
+#~ "then \"Go to (your app name)\" to continue."
+#~ msgstr ""
+#~ "4. <b>חשוב:</b> בלשונית \"Audience\", לחצו על <b>Publish app</b> ואשרו, "
+#~ "כך שסטטוס הפרסום יהיה \"In production\". אל תשאירו אותו ב־\"Testing\": "
+#~ "Google מפקיעה את ההתחברויות של יישום במצב Testing אחרי 7 ימים, ותצטרכו "
+#~ "להתחבר מחדש מדי שבוע. שימוש אישי אינו דורש בדיקה מצד Google, גם אם חלון "
+#~ "האישור מזכיר אימות. בעת ההתחברות Google תזהיר שהיישום לא אומת; לחצו על "
+#~ "\"Advanced\" ואז על \"Go to (שם היישום שלכם)\" כדי להמשיך."
+
+#~ msgid ""
+#~ "7. Copy the Client ID and Client Secret it shows you into the two fields "
+#~ "below."
+#~ msgstr ""
+#~ "7. העתיקו את ה־Client ID ואת ה־Client Secret שמוצגים לכם אל שני השדות "
+#~ "שלמטה."
+
+#~ msgid ""
+#~ "Could not start the local login listener (port %1 is already in use). "
+#~ "Close whatever's using it and try again."
+#~ msgstr ""
+#~ "לא ניתן להפעיל את מאזין ההתחברות המקומי (יציאה %1 כבר בשימוש). סגרו את מה "
+#~ "שמשתמש בה ונסו שוב."
+
+#~ msgid ""
+#~ "Google login failed: unexpected response from the local login listener."
+#~ msgstr "ההתחברות ל־Google נכשלה: תגובה בלתי צפויה ממאזין ההתחברות המקומי."
 
 #~ msgid ""
 #~ "Plasmoid for a calendar+agenda with weather that syncs to Google Calendar."

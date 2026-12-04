@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: eventcalendar\n"
 "Report-Msgid-Bugs-To: https://github.com/Natetronn/plasma-event-calendar\n"
-"POT-Creation-Date: 2026-12-03 12:09-0800\n"
+"POT-Creation-Date: 2026-12-04 00:11-0800\n"
 "PO-Revision-Date: 2021-07-29 01:08+0200\n"
 "Last-Translator: Ugo Ugowsky <ugowsky@gmail.com>\n"
 "Language-Team: Slovenian <lugos-slo@lugos.si>\n"
@@ -151,8 +151,8 @@ msgctxt "agenda heading for tomorrow, %1 = date"
 msgid "Tomorrow · %1"
 msgstr "Jutri · %1"
 
-#: ../contents/ui/AgendaListItem.qml ../contents/ui/ForecastRow.qml
-#: ../contents/ui/MonthGrid.qml
+#: ../contents/ui/AgendaListItem.qml ../contents/ui/DailyLine.qml
+#: ../contents/ui/ForecastRow.qml ../contents/ui/MonthGrid.qml
 msgid "Today"
 msgstr "Danes"
 
@@ -280,30 +280,14 @@ msgstr "(brez naslova)"
 msgid "[No Calendars]"
 msgstr "[Ni koledarjev]"
 
-#: ../contents/ui/calendars/GoogleApiSession.qml ../contents/ui/Logic.qml
+#: ../contents/ui/calendars/GoogleApiSession.qml
+#: ../contents/ui/lib/GoogleAuth.qml ../contents/ui/Logic.qml
 msgid "Logged out of Google. Please login again."
 msgstr "Odjavljen/a iz Googla. Potrebna je ponovna prijava."
 
 #: ../contents/ui/calendars/GoogleApiSession.qml
-msgid "Could not connect to Google. Will try again soon."
-msgstr "Povezava z Google ni uspela. Kmalu bomo poskusili znova."
-
-#: ../contents/ui/calendars/GoogleApiSession.qml
-msgid "Could not refresh the Google login (%1). Will try again soon."
-msgstr ""
-"Prijave v Google ni bilo mogoče osvežiti (%1). Kmalu bomo poskusili znova."
-
-#: ../contents/ui/calendars/GoogleApiSession.qml
-msgid "Could not refresh the Google login. Will try again soon."
-msgstr "Prijave v Google ni bilo mogoče osvežiti. Kmalu bomo poskusili znova."
-
-#: ../contents/ui/calendars/GoogleApiSession.qml
-msgid ""
-"Your Google login has expired. Open the widget's settings → Google Calendar, "
-"then logout and login again."
-msgstr ""
-"Vaša prijava v Google je potekla. Odprite nastavitve gradnika → Google "
-"Calendar, nato se odjavite in znova prijavite."
+msgid "The Google login changed. Will try again soon."
+msgstr "Prijava v Google se je spremenila. Kmalu bomo poskusili znova."
 
 #: ../contents/ui/calendars/GoogleApiSession.qml ../contents/ui/Logic.qml
 msgid "Could not connect"
@@ -313,7 +297,8 @@ msgstr "Ni povezave"
 msgid "HTTP Error %1: %2"
 msgstr "HTTP napaka %1: %2"
 
-#: ../contents/ui/calendars/GoogleApiSession.qml ../contents/ui/Logic.qml
+#: ../contents/ui/calendars/GoogleApiSession.qml
+#: ../contents/ui/lib/GoogleAuth.qml ../contents/ui/Logic.qml
 msgid "Will try again soon."
 msgstr "Ponovni poizkus kmalu."
 
@@ -581,12 +566,27 @@ msgid "Log debugging details"
 msgstr "Beleži podrobnosti razhroščevanja"
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
+msgid ""
+"The Google login is now kept in your system keyring instead of the widget's "
+"settings file, and asks Google only for what the widget uses: your events, "
+"your list of calendars, and Google Tasks. Please login again."
+msgstr ""
+"Podatki za prijavo v Google so zdaj shranjeni v sistemski listnici namesto v "
+"datoteki z nastavitvami gradnika, gradnik pa od Googla zahteva le dostop do "
+"tega, kar uporablja: do vaših dogodkov, seznama vaših koledarjev in Google "
+"Tasks. Znova se prijavite."
+
+#: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid "Login"
 msgstr "Prijava"
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
-msgid "Logged in. Your calendars sync automatically."
-msgstr "Prijavljeni ste. Vaši koledarji se sinhronizirajo samodejno."
+msgid ""
+"Logged in. Your calendars sync automatically. The login is kept in your "
+"system keyring."
+msgstr ""
+"Prijavljeni ste. Vaši koledarji se sinhronizirajo samodejno. Podatki za "
+"prijavo so shranjeni v sistemski listnici."
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid "Logout"
@@ -608,8 +608,60 @@ msgstr ""
 "Client ID in Client Secret."
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
-msgid "Setup steps in Google Cloud (about 5 minutes)"
-msgstr "Koraki nastavitve v Google Cloud (približno 5 minut)"
+msgid "Setup steps in Google Cloud (about 3 minutes)"
+msgstr "Koraki nastavitve v Google Cloud (približno 3 minute)"
+
+#: ../contents/ui/config/ConfigGoogleCalendar.qml
+msgid ""
+"1. In your browser, sign in to Google with <b>the account whose calendar you "
+"want to see</b> (only that account will be able to use this login client). "
+"Then open Google Cloud's <a href=\"%1\">Personal mode setup</a>."
+msgstr ""
+"1. V brskalniku se v Google prijavite z <b>računom, katerega koledar želite "
+"videti</b> (le ta račun bo lahko uporabljal tega prijavnega odjemalca). Nato "
+"v Google Cloud odprite <a href=\"%1\">Personal mode setup</a>."
+
+#: ../contents/ui/config/ConfigGoogleCalendar.qml
+msgid ""
+"2. Keep the suggested new project (or name it), choose application type "
+"<b>Desktop app</b>, accept the terms and click Continue."
+msgstr ""
+"2. Obdržite predlagani novi projekt (ali ga poimenujte), izberite vrsto "
+"aplikacije <b>Desktop app</b>, sprejmite pogoje in kliknite »Continue«."
+
+#: ../contents/ui/config/ConfigGoogleCalendar.qml
+msgid ""
+"3. <b>Copy the Client ID and Client Secret into the two fields below right "
+"away:</b> Google shows the secret only once. (If you lose it, open the "
+"client in Google Cloud and click \"Add secret\" for a new one.)"
+msgstr ""
+"3. <b>Client ID in Client Secret takoj kopirajte v spodnji polji:</b> Google "
+"skrivnost prikaže le enkrat. (Če jo izgubite, v Google Cloud odprite "
+"odjemalca in kliknite »Add secret«, da ustvarite novo.)"
+
+#: ../contents/ui/config/ConfigGoogleCalendar.qml
+msgid ""
+"4. Open <a href=\"%1\">API Library</a> and enable the <b>Google Calendar "
+"API</b> and <b>Google Tasks API</b> for that project."
+msgstr ""
+"4. Odprite <a href=\"%1\">API Library</a> in za ta projekt omogočite "
+"<b>Google Calendar API</b> in <b>Google Tasks API</b>."
+
+#: ../contents/ui/config/ConfigGoogleCalendar.qml
+msgid ""
+"That's all: no publishing or review, and the login doesn't expire. When you "
+"log in, tick every box on Google's permissions page."
+msgstr ""
+"To je vse: brez objave ali pregleda, prijava pa ne poteče. Ob prijavi na "
+"Googlovi strani z dovoljenji označite vsa polja."
+
+#: ../contents/ui/config/ConfigGoogleCalendar.qml
+msgid ""
+"Need other Google accounts to use the same client? Set up an External app "
+"instead"
+msgstr ""
+"Želite, da istega odjemalca uporabljajo tudi drugi računi Google? Namesto "
+"tega nastavite aplikacijo vrste External"
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid ""
@@ -633,15 +685,15 @@ msgstr ""
 msgid ""
 "3. On the \"Branding\" tab, fill in <b>Application home page</b> and "
 "<b>Application privacy policy link</b>, and add that site's domain under "
-"<b>Authorized domains</b>. Google won't let you publish the app without "
-"them. Any page you control works, eg. this widget's GitHub page (https://"
-"github.com/Natetronn/plasma-event-calendar) with github.com as the domain. "
-"Leave the logo empty, since a logo makes Google require a review. Click Save."
+"<b>Authorized domains</b>: Google requires them for a published app. Any "
+"page you control works, eg. this widget's GitHub page (https://github.com/"
+"Natetronn/plasma-event-calendar) with github.com as the domain. Leave the "
+"logo empty, since a logo makes Google require a review. Click Save."
 msgstr ""
 "3. Na zavihku »Branding« izpolnite <b>Application home page</b> in "
 "<b>Application privacy policy link</b> ter dodajte domeno tega spletnega "
-"mesta pod <b>Authorized domains</b>. Brez tega Google ne dovoli objave "
-"aplikacije. Deluje katera koli stran, ki jo nadzirate, npr. stran tega "
+"mesta pod <b>Authorized domains</b>: Google jih zahteva za objavljeno "
+"aplikacijo. Deluje katera koli stran, ki jo nadzirate, npr. stran tega "
 "gradnika na GitHubu (https://github.com/Natetronn/plasma-event-calendar) z "
 "domeno github.com. Logotip pustite prazen, saj Google zaradi logotipa "
 "zahteva pregled. Kliknite »Save«."
@@ -654,7 +706,8 @@ msgid ""
 "have to log in again every week. Personal use needs no review from Google, "
 "even though the confirm dialog mentions verification. When you log in, "
 "Google warns that the app isn't verified; click \"Advanced\" and then \"Go "
-"to (your app name)\" to continue."
+"to (your app name)\" to continue. An unverified app can be used by up to 100 "
+"Google accounts."
 msgstr ""
 "4. <b>Pomembno:</b> na zavihku »Audience« kliknite <b>Publish app</b> in "
 "potrdite, tako da je stanje objave »In production«. Ne pustite ga na "
@@ -662,7 +715,8 @@ msgstr ""
 "zato bi se morali prijaviti vsak teden. Za osebno uporabo Googlov pregled ni "
 "potreben, čeprav pogovorno okno za potrditev omenja preverjanje. Ob prijavi "
 "Google opozori, da aplikacija ni preverjena; kliknite »Advanced« in nato »Go "
-"to (ime vaše aplikacije)«, da nadaljujete."
+"to (ime vaše aplikacije)«, da nadaljujete. Nepreverjeno aplikacijo lahko "
+"uporablja do 100 računov Google."
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid ""
@@ -687,9 +741,11 @@ msgstr ""
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid ""
-"7. Copy the Client ID and Client Secret it shows you into the two fields "
-"below."
-msgstr "7. Prikazana Client ID in Client Secret kopirajte v spodnji polji."
+"7. Copy the Client ID and Client Secret into the two fields below right "
+"away: Google shows the secret only once."
+msgstr ""
+"7. Client ID in Client Secret takoj kopirajte v spodnji polji: Google "
+"skrivnost prikaže le enkrat."
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid "Client ID:"
@@ -702,6 +758,10 @@ msgstr "Npr.: 1234567890-abc...xyz.apps.googleusercontent.com"
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid "Client Secret:"
 msgstr "Client Secret:"
+
+#: ../contents/ui/config/ConfigGoogleCalendar.qml
+msgid "Saved in the system keyring"
+msgstr "Shranjeno v sistemski listnici"
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid "Eg: GOCSPX-..."
@@ -968,30 +1028,84 @@ msgid "Outline weather icons (easier to see on busy wallpapers)"
 msgstr "Obrobljene vremenske ikone (bolje vidne na pisanih ozadjih)"
 
 #: ../contents/ui/config/GoogleLoginManager.qml
+msgid "Could not run the Google login script (%1). It needs python3."
+msgstr ""
+"Skripte za prijavo v Google ni bilo mogoče zagnati (%1). Potrebuje python3."
+
+#: ../contents/ui/config/GoogleLoginManager.qml
 msgid "Google login was cancelled."
 msgstr "Prijava v Google je bila preklicana."
 
 #: ../contents/ui/config/GoogleLoginManager.qml
 msgid ""
-"Could not start the local login listener (port %1 is already in use). Close "
-"whatever's using it and try again."
+"This login client was made in Personal mode, so only the Google account that "
+"created it can log in. Log in with that account, or create a client while "
+"signed in as the account you want to use."
 msgstr ""
-"Lokalnega poslušalca za prijavo ni bilo mogoče zagnati (vrata %1 so že "
-"zasedena). Zaprite program, ki jih uporablja, in poskusite znova."
+"Ta prijavni odjemalec je bil ustvarjen v osebnem načinu (Personal mode), "
+"zato se lahko prijavi le račun Google, ki ga je ustvaril. Prijavite se s tem "
+"računom ali ustvarite odjemalca, ko ste prijavljeni z računom, ki ga želite "
+"uporabljati."
 
 #: ../contents/ui/config/GoogleLoginManager.qml
 msgid "Google login timed out. Please try again."
 msgstr "Časovna omejitev prijave v Google je potekla. Poskusite znova."
 
 #: ../contents/ui/config/GoogleLoginManager.qml
+msgid ""
+"Paste the Client Secret again: the one saved in the system keyring is for a "
+"different Client ID."
+msgstr ""
+"Znova prilepite Client Secret: tisti, ki je shranjen v sistemski listnici, "
+"pripada drugemu Client ID."
+
+#: ../contents/ui/config/GoogleLoginManager.qml
+msgid "view and edit events"
+msgstr "ogled in urejanje dogodkov"
+
+#: ../contents/ui/config/GoogleLoginManager.qml
+msgid "see your list of calendars"
+msgstr "ogled seznama vaših koledarjev"
+
+#: ../contents/ui/config/GoogleLoginManager.qml
+msgid "Google Tasks"
+msgstr "Google Tasks"
+
+#: ../contents/ui/config/GoogleLoginManager.qml
+msgid ""
+"Google didn't give the widget access to: %1. Login again and tick every box "
+"on Google's permissions page."
+msgstr ""
+"Google gradniku ni dal dostopa do: %1. Znova se prijavite in na Googlovi "
+"strani z dovoljenji označite vsa polja."
+
+#: ../contents/ui/config/GoogleLoginManager.qml
+msgid "Google didn't return a lasting login. Please try again."
+msgstr "Google ni vrnil trajne prijave. Poskusite znova."
+
+#: ../contents/ui/config/GoogleLoginManager.qml
+msgid "Could not connect to Google: %1"
+msgstr "Povezava z Google ni uspela: %1"
+
+#: ../contents/ui/config/GoogleLoginManager.qml
+msgid "Google refused the login: %1. Check the Client ID and Client Secret."
+msgstr "Google je zavrnil prijavo: %1. Preverite Client ID in Client Secret."
+
+#: ../contents/ui/config/GoogleLoginManager.qml
 msgid "Google login failed: %1"
 msgstr "Prijava v Google ni uspela: %1"
 
 #: ../contents/ui/config/GoogleLoginManager.qml
-msgid "Google login failed: unexpected response from the local login listener."
+msgid "Google login failed: unexpected response from the login script."
+msgstr "Prijava v Google ni uspela: nepričakovan odgovor skripte za prijavo."
+
+#: ../contents/ui/config/GoogleLoginManager.qml
+msgid ""
+"Logged out here, but the login could not be removed from the system keyring: "
+"%1"
 msgstr ""
-"Prijava v Google ni uspela: nepričakovan odgovor lokalnega poslušalca za "
-"prijavo."
+"Tukaj ste odjavljeni, vendar podatkov za prijavo ni bilo mogoče odstraniti "
+"iz sistemske listnice: %1"
 
 #: ../contents/ui/config/OpenWeatherMapCityDialog.qml
 #: ../contents/ui/config/WeatherCanadaCityDialog.qml
@@ -1027,6 +1141,12 @@ msgstr "Spletna stran mesta"
 #: ../contents/ui/config/WeatherCanadaCityDialog.qml
 msgid "Open Link"
 msgstr "Odpri povezavo"
+
+#: ../contents/ui/DailyLine.qml ../contents/ui/HourlyStrip.qml
+#: ../contents/ui/NextEventCard.qml
+msgctxt "label before the wind speed and direction"
+msgid "Wind: %1"
+msgstr "Veter: %1"
 
 #: ../contents/ui/DateTimeSelector.qml
 msgctxt "event editor date format"
@@ -1087,11 +1207,6 @@ msgctxt "the current hour in the forecast"
 msgid "Now"
 msgstr "Zdaj"
 
-#: ../contents/ui/HourlyStrip.qml ../contents/ui/NextEventCard.qml
-msgctxt "label before the wind speed and direction"
-msgid "Wind: %1"
-msgstr "Veter: %1"
-
 #: ../contents/ui/HourlyStrip.qml
 msgctxt "label before the rain amount"
 msgid "Rain: %1"
@@ -1117,6 +1232,50 @@ msgstr "Zvokovne datoteke (%1)"
 #: ../contents/ui/lib/ConfigSound.qml
 msgid "All files (%1)"
 msgstr "Vse datoteke (%1)"
+
+#: ../contents/ui/lib/GoogleAuth.qml
+msgid ""
+"The Google login is kept in the system keyring, which needs the secret-tool "
+"command. Install it (package libsecret-tools on Debian and Ubuntu, libsecret "
+"on most other distributions), then try again."
+msgstr ""
+"Podatki za prijavo v Google so shranjeni v sistemski listnici, ki potrebuje "
+"ukaz secret-tool. Namestite ga (paket libsecret-tools v distribucijah Debian "
+"in Ubuntu, libsecret v večini drugih distribucij) in poskusite znova."
+
+#: ../contents/ui/lib/GoogleAuth.qml
+msgid "Could not use the system keyring (KWallet) for the Google login: %1"
+msgstr ""
+"Sistemske listnice (KWallet) ni bilo mogoče uporabiti za prijavo v Google: %1"
+
+#: ../contents/ui/lib/GoogleAuth.qml
+msgid ""
+"The %1 is turned off in your Google Cloud project. Open API Library in "
+"Google Cloud (step 4 of the setup steps on the Google Calendar settings "
+"page), enable the Google Calendar API and the Google Tasks API, then wait a "
+"few minutes and try again."
+msgstr ""
+"Storitev %1 je v vašem projektu Google Cloud izklopljena. V Google Cloud "
+"odprite API Library (4. korak navodil za nastavitev na strani z nastavitvami "
+"»Googlov koledar«), omogočite Google Calendar API in Google Tasks API, nato "
+"počakajte nekaj minut in poskusite znova."
+
+#: ../contents/ui/lib/GoogleAuth.qml
+msgid ""
+"Your Google login has expired. Open the widget's settings → Google Calendar, "
+"then logout and login again."
+msgstr ""
+"Vaša prijava v Google je potekla. Odprite nastavitve gradnika → Google "
+"Calendar, nato se odjavite in znova prijavite."
+
+#: ../contents/ui/lib/GoogleAuth.qml
+msgid "Could not connect to Google. Will try again soon."
+msgstr "Povezava z Google ni uspela. Kmalu bomo poskusili znova."
+
+#: ../contents/ui/lib/GoogleAuth.qml
+msgid "Could not refresh the Google login (%1). Will try again soon."
+msgstr ""
+"Prijave v Google ni bilo mogoče osvežiti (%1). Kmalu bomo poskusili znova."
 
 #: ../contents/ui/LocaleFuncs.js
 msgctxt "event time on the hour (24 hour clock)"
@@ -1154,7 +1313,7 @@ msgid "%1h"
 msgstr "%1h"
 
 #: ../contents/ui/LocaleFuncs.js
-#, c-format
+#, no-c-format
 msgctxt "short form for %1 minutes"
 msgid "%1m"
 msgstr "%1m"
@@ -1189,6 +1348,15 @@ msgstr "%1 h %2 min"
 #: ../contents/ui/Logic.qml
 msgid "Weather API limit reached"
 msgstr "Dosežena omejitev API-ja za vreme"
+
+#: ../contents/ui/Logic.qml
+msgid ""
+"The Google login is now kept in your system keyring, and asks Google for "
+"less access. Open the widget's settings → Google Calendar and login again."
+msgstr ""
+"Podatki za prijavo v Google so zdaj shranjeni v sistemski listnici, gradnik "
+"pa od Googla zahteva manj dostopa. Odprite nastavitve gradnika → Googlov "
+"koledar in se znova prijavite."
 
 #: ../contents/ui/main.qml
 msgid "Copy to Clipboard"
@@ -1525,6 +1693,68 @@ msgstr "%1 in"
 msgctxt "rain amount in millimetres"
 msgid "%1 mm"
 msgstr "%1 mm"
+
+#~ msgid "Could not refresh the Google login. Will try again soon."
+#~ msgstr ""
+#~ "Prijave v Google ni bilo mogoče osvežiti. Kmalu bomo poskusili znova."
+
+#~ msgid "Logged in. Your calendars sync automatically."
+#~ msgstr "Prijavljeni ste. Vaši koledarji se sinhronizirajo samodejno."
+
+#~ msgid "Setup steps in Google Cloud (about 5 minutes)"
+#~ msgstr "Koraki nastavitve v Google Cloud (približno 5 minut)"
+
+#~ msgid ""
+#~ "3. On the \"Branding\" tab, fill in <b>Application home page</b> and "
+#~ "<b>Application privacy policy link</b>, and add that site's domain under "
+#~ "<b>Authorized domains</b>. Google won't let you publish the app without "
+#~ "them. Any page you control works, eg. this widget's GitHub page (https://"
+#~ "github.com/Natetronn/plasma-event-calendar) with github.com as the "
+#~ "domain. Leave the logo empty, since a logo makes Google require a review. "
+#~ "Click Save."
+#~ msgstr ""
+#~ "3. Na zavihku »Branding« izpolnite <b>Application home page</b> in "
+#~ "<b>Application privacy policy link</b> ter dodajte domeno tega spletnega "
+#~ "mesta pod <b>Authorized domains</b>. Brez tega Google ne dovoli objave "
+#~ "aplikacije. Deluje katera koli stran, ki jo nadzirate, npr. stran tega "
+#~ "gradnika na GitHubu (https://github.com/Natetronn/plasma-event-calendar) "
+#~ "z domeno github.com. Logotip pustite prazen, saj Google zaradi logotipa "
+#~ "zahteva pregled. Kliknite »Save«."
+
+#~ msgid ""
+#~ "4. <b>Important:</b> on the \"Audience\" tab, click <b>Publish app</b> "
+#~ "and confirm, so the publishing status is \"In production\". Don't leave "
+#~ "it in \"Testing\": Google expires a Testing app's logins after 7 days, so "
+#~ "you'd have to log in again every week. Personal use needs no review from "
+#~ "Google, even though the confirm dialog mentions verification. When you "
+#~ "log in, Google warns that the app isn't verified; click \"Advanced\" and "
+#~ "then \"Go to (your app name)\" to continue."
+#~ msgstr ""
+#~ "4. <b>Pomembno:</b> na zavihku »Audience« kliknite <b>Publish app</b> in "
+#~ "potrdite, tako da je stanje objave »In production«. Ne pustite ga na "
+#~ "»Testing«: Google prijavam v testni aplikaciji poteče veljavnost po 7 "
+#~ "dneh, zato bi se morali prijaviti vsak teden. Za osebno uporabo Googlov "
+#~ "pregled ni potreben, čeprav pogovorno okno za potrditev omenja "
+#~ "preverjanje. Ob prijavi Google opozori, da aplikacija ni preverjena; "
+#~ "kliknite »Advanced« in nato »Go to (ime vaše aplikacije)«, da nadaljujete."
+
+#~ msgid ""
+#~ "7. Copy the Client ID and Client Secret it shows you into the two fields "
+#~ "below."
+#~ msgstr "7. Prikazana Client ID in Client Secret kopirajte v spodnji polji."
+
+#~ msgid ""
+#~ "Could not start the local login listener (port %1 is already in use). "
+#~ "Close whatever's using it and try again."
+#~ msgstr ""
+#~ "Lokalnega poslušalca za prijavo ni bilo mogoče zagnati (vrata %1 so že "
+#~ "zasedena). Zaprite program, ki jih uporablja, in poskusite znova."
+
+#~ msgid ""
+#~ "Google login failed: unexpected response from the local login listener."
+#~ msgstr ""
+#~ "Prijava v Google ni uspela: nepričakovan odgovor lokalnega poslušalca za "
+#~ "prijavo."
 
 #~ msgid ""
 #~ "Plasmoid for a calendar+agenda with weather that syncs to Google Calendar."

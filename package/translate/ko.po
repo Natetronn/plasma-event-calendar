@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: eventcalendar\n"
 "Report-Msgid-Bugs-To: https://github.com/Natetronn/plasma-event-calendar\n"
-"POT-Creation-Date: 2026-12-03 12:09-0800\n"
+"POT-Creation-Date: 2026-12-04 00:11-0800\n"
 "PO-Revision-Date: 2022-10-25 17:15+0900\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -147,8 +147,8 @@ msgctxt "agenda heading for tomorrow, %1 = date"
 msgid "Tomorrow · %1"
 msgstr "내일 · %1"
 
-#: ../contents/ui/AgendaListItem.qml ../contents/ui/ForecastRow.qml
-#: ../contents/ui/MonthGrid.qml
+#: ../contents/ui/AgendaListItem.qml ../contents/ui/DailyLine.qml
+#: ../contents/ui/ForecastRow.qml ../contents/ui/MonthGrid.qml
 msgid "Today"
 msgstr "오늘"
 
@@ -273,29 +273,14 @@ msgstr "(제목 없음)"
 msgid "[No Calendars]"
 msgstr "[달력 없음]"
 
-#: ../contents/ui/calendars/GoogleApiSession.qml ../contents/ui/Logic.qml
+#: ../contents/ui/calendars/GoogleApiSession.qml
+#: ../contents/ui/lib/GoogleAuth.qml ../contents/ui/Logic.qml
 msgid "Logged out of Google. Please login again."
 msgstr "Google에 로그아웃되었습니다. 다시 로그인하십시오."
 
 #: ../contents/ui/calendars/GoogleApiSession.qml
-msgid "Could not connect to Google. Will try again soon."
-msgstr "Google에 연결할 수 없습니다. 나중에 다시 시도합니다."
-
-#: ../contents/ui/calendars/GoogleApiSession.qml
-msgid "Could not refresh the Google login (%1). Will try again soon."
-msgstr "Google 로그인을 새로 고칠 수 없습니다(%1). 나중에 다시 시도합니다."
-
-#: ../contents/ui/calendars/GoogleApiSession.qml
-msgid "Could not refresh the Google login. Will try again soon."
-msgstr "Google 로그인을 새로 고칠 수 없습니다. 나중에 다시 시도합니다."
-
-#: ../contents/ui/calendars/GoogleApiSession.qml
-msgid ""
-"Your Google login has expired. Open the widget's settings → Google Calendar, "
-"then logout and login again."
-msgstr ""
-"Google 로그인이 만료되었습니다. 위젯 설정 → Google Calendar를 열고 로그아웃"
-"한 후 다시 로그인하십시오."
+msgid "The Google login changed. Will try again soon."
+msgstr "Google 로그인이 변경되었습니다. 나중에 다시 시도합니다."
 
 #: ../contents/ui/calendars/GoogleApiSession.qml ../contents/ui/Logic.qml
 msgid "Could not connect"
@@ -305,7 +290,8 @@ msgstr "연결 실패"
 msgid "HTTP Error %1: %2"
 msgstr "HTTP 오류 %1: %2"
 
-#: ../contents/ui/calendars/GoogleApiSession.qml ../contents/ui/Logic.qml
+#: ../contents/ui/calendars/GoogleApiSession.qml
+#: ../contents/ui/lib/GoogleAuth.qml ../contents/ui/Logic.qml
 msgid "Will try again soon."
 msgstr "나중에 다시 시도하십시오."
 
@@ -573,12 +559,26 @@ msgid "Log debugging details"
 msgstr "디버그 정보 기록"
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
+msgid ""
+"The Google login is now kept in your system keyring instead of the widget's "
+"settings file, and asks Google only for what the widget uses: your events, "
+"your list of calendars, and Google Tasks. Please login again."
+msgstr ""
+"이제 Google 로그인 정보는 위젯 설정 파일 대신 시스템 키링에 보관되며, Google"
+"에는 위젯이 사용하는 항목(이벤트, 캘린더 목록, Google Tasks)에 대한 권한만 요"
+"청합니다. 다시 로그인하십시오."
+
+#: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid "Login"
 msgstr "로그인"
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
-msgid "Logged in. Your calendars sync automatically."
-msgstr "로그인했습니다. 달력이 자동으로 동기화됩니다."
+msgid ""
+"Logged in. Your calendars sync automatically. The login is kept in your "
+"system keyring."
+msgstr ""
+"로그인되었습니다. 캘린더가 자동으로 동기화됩니다. 로그인 정보는 시스템 키링"
+"에 보관됩니다."
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid "Logout"
@@ -600,8 +600,60 @@ msgstr ""
 "을 아래에 붙여 넣으십시오."
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
-msgid "Setup steps in Google Cloud (about 5 minutes)"
-msgstr "Google Cloud 설정 단계(약 5분)"
+msgid "Setup steps in Google Cloud (about 3 minutes)"
+msgstr "Google Cloud 설정 단계(약 3분)"
+
+#: ../contents/ui/config/ConfigGoogleCalendar.qml
+msgid ""
+"1. In your browser, sign in to Google with <b>the account whose calendar you "
+"want to see</b> (only that account will be able to use this login client). "
+"Then open Google Cloud's <a href=\"%1\">Personal mode setup</a>."
+msgstr ""
+"1. 브라우저에서 <b>보려는 캘린더의 계정</b>으로 Google에 로그인합니다(이 로그"
+"인 클라이언트는 해당 계정만 사용할 수 있습니다). 그런 다음 Google Cloud의 <a "
+"href=\"%1\">개인 모드 설정</a>을 엽니다."
+
+#: ../contents/ui/config/ConfigGoogleCalendar.qml
+msgid ""
+"2. Keep the suggested new project (or name it), choose application type "
+"<b>Desktop app</b>, accept the terms and click Continue."
+msgstr ""
+"2. 제안된 새 프로젝트를 그대로 두거나 이름을 지정하고, 애플리케이션 유형으로 "
+"<b>데스크톱 앱</b>을 선택한 다음, 약관에 동의하고 계속을 클릭합니다."
+
+#: ../contents/ui/config/ConfigGoogleCalendar.qml
+msgid ""
+"3. <b>Copy the Client ID and Client Secret into the two fields below right "
+"away:</b> Google shows the secret only once. (If you lose it, open the "
+"client in Google Cloud and click \"Add secret\" for a new one.)"
+msgstr ""
+"3. <b>클라이언트 ID와 클라이언트 보안 비밀을 바로 아래의 두 입력란에 복사합니"
+"다:</b> Google은 보안 비밀을 한 번만 표시합니다. (잃어버린 경우 Google Cloud"
+"에서 클라이언트를 열고 \"보안 비밀 추가\"를 클릭하여 새로 만듭니다.)"
+
+#: ../contents/ui/config/ConfigGoogleCalendar.qml
+msgid ""
+"4. Open <a href=\"%1\">API Library</a> and enable the <b>Google Calendar "
+"API</b> and <b>Google Tasks API</b> for that project."
+msgstr ""
+"4. <a href=\"%1\">API 라이브러리</a>를 열고 해당 프로젝트에서 <b>Google "
+"Calendar API</b>와 <b>Google Tasks API</b>를 사용 설정합니다."
+
+#: ../contents/ui/config/ConfigGoogleCalendar.qml
+msgid ""
+"That's all: no publishing or review, and the login doesn't expire. When you "
+"log in, tick every box on Google's permissions page."
+msgstr ""
+"이것으로 끝입니다. 게시나 검토가 필요 없으며 로그인도 만료되지 않습니다. 로그"
+"인할 때 Google 권한 페이지의 모든 확인란을 선택하십시오."
+
+#: ../contents/ui/config/ConfigGoogleCalendar.qml
+msgid ""
+"Need other Google accounts to use the same client? Set up an External app "
+"instead"
+msgstr ""
+"다른 Google 계정에서도 같은 클라이언트를 사용해야 합니까? 대신 외부 앱을 설정"
+"하십시오"
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid ""
@@ -625,18 +677,18 @@ msgstr ""
 msgid ""
 "3. On the \"Branding\" tab, fill in <b>Application home page</b> and "
 "<b>Application privacy policy link</b>, and add that site's domain under "
-"<b>Authorized domains</b>. Google won't let you publish the app without "
-"them. Any page you control works, eg. this widget's GitHub page (https://"
-"github.com/Natetronn/plasma-event-calendar) with github.com as the domain. "
-"Leave the logo empty, since a logo makes Google require a review. Click Save."
+"<b>Authorized domains</b>: Google requires them for a published app. Any "
+"page you control works, eg. this widget's GitHub page (https://github.com/"
+"Natetronn/plasma-event-calendar) with github.com as the domain. Leave the "
+"logo empty, since a logo makes Google require a review. Click Save."
 msgstr ""
 "3. \"브랜딩\" 탭에서 <b>애플리케이션 홈페이지</b>와 <b>애플리케이션 개인정보"
 "처리방침 링크</b>를 입력하고, 해당 사이트의 도메인을 <b>승인된 도메인</b>에 "
-"추가합니다. 이 항목이 없으면 Google에서 앱을 게시할 수 없습니다. 직접 관리하"
-"는 페이지라면 무엇이든 됩니다. 예를 들어 이 위젯의 GitHub 페이지(https://"
-"github.com/Natetronn/plasma-event-calendar)와 도메인 github.com을 사용할 수 "
-"있습니다. 로고를 넣으면 Google에서 검토를 요구하므로 로고는 비워 두십시오. 저"
-"장을 클릭합니다."
+"추가합니다. Google에서는 게시된 앱에 이 항목을 요구합니다. 직접 관리하는 페이"
+"지라면 무엇이든 됩니다. 예를 들어 이 위젯의 GitHub 페이지(https://github.com/"
+"Natetronn/plasma-event-calendar)와 도메인 github.com을 사용할 수 있습니다. 로"
+"고를 넣으면 Google에서 검토를 요구하므로 로고는 비워 두십시오. 저장을 클릭합"
+"니다."
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid ""
@@ -646,14 +698,16 @@ msgid ""
 "have to log in again every week. Personal use needs no review from Google, "
 "even though the confirm dialog mentions verification. When you log in, "
 "Google warns that the app isn't verified; click \"Advanced\" and then \"Go "
-"to (your app name)\" to continue."
+"to (your app name)\" to continue. An unverified app can be used by up to 100 "
+"Google accounts."
 msgstr ""
 "4. <b>중요:</b> \"대상\" 탭에서 <b>앱 게시</b>를 클릭하고 확인하여 게시 상태"
 "를 \"프로덕션\"으로 만듭니다. \"테스트\" 상태로 두지 마십시오. Google은 테스"
 "트 앱의 로그인을 7일 후에 만료시키므로 매주 다시 로그인해야 합니다. 개인 용도"
 "로는 확인 대화 상자에 인증이 언급되어 있더라도 Google의 검토가 필요하지 않습"
 "니다. 로그인할 때 Google에서 앱이 확인되지 않았다고 경고합니다. \"고급\"을 클"
-"릭한 다음 \"(앱 이름)(으)로 이동\"을 클릭하여 계속하십시오."
+"릭한 다음 \"(앱 이름)(으)로 이동\"을 클릭하여 계속하십시오. 확인되지 않은 앱"
+"은 최대 100개의 Google 계정에서 사용할 수 있습니다."
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid ""
@@ -678,11 +732,11 @@ msgstr ""
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid ""
-"7. Copy the Client ID and Client Secret it shows you into the two fields "
-"below."
+"7. Copy the Client ID and Client Secret into the two fields below right "
+"away: Google shows the secret only once."
 msgstr ""
-"7. 표시된 클라이언트 ID와 클라이언트 보안 비밀을 아래의 두 입력란에 복사합니"
-"다."
+"7. 클라이언트 ID와 클라이언트 보안 비밀을 바로 아래의 두 입력란에 복사합니"
+"다. Google은 보안 비밀을 한 번만 표시합니다."
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid "Client ID:"
@@ -695,6 +749,10 @@ msgstr "예: 1234567890-abc...xyz.apps.googleusercontent.com"
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid "Client Secret:"
 msgstr "클라이언트 보안 비밀:"
+
+#: ../contents/ui/config/ConfigGoogleCalendar.qml
+msgid "Saved in the system keyring"
+msgstr "시스템 키링에 저장됨"
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid "Eg: GOCSPX-..."
@@ -959,29 +1017,85 @@ msgid "Outline weather icons (easier to see on busy wallpapers)"
 msgstr "날씨 아이콘에 윤곽선 표시(복잡한 배경 화면에서 더 잘 보임)"
 
 #: ../contents/ui/config/GoogleLoginManager.qml
+msgid "Could not run the Google login script (%1). It needs python3."
+msgstr "Google 로그인 스크립트를 실행할 수 없습니다(%1). python3이 필요합니다."
+
+#: ../contents/ui/config/GoogleLoginManager.qml
 msgid "Google login was cancelled."
 msgstr "Google 로그인이 취소되었습니다."
 
 #: ../contents/ui/config/GoogleLoginManager.qml
 msgid ""
-"Could not start the local login listener (port %1 is already in use). Close "
-"whatever's using it and try again."
+"This login client was made in Personal mode, so only the Google account that "
+"created it can log in. Log in with that account, or create a client while "
+"signed in as the account you want to use."
 msgstr ""
-"로컬 로그인 수신기를 시작할 수 없습니다(포트 %1이(가) 이미 사용 중입니다). 사"
-"용 중인 프로그램을 종료한 후 다시 시도하십시오."
+"이 로그인 클라이언트는 개인 모드에서 만들어졌으므로 클라이언트를 만든 Google "
+"계정으로만 로그인할 수 있습니다. 해당 계정으로 로그인하거나, 사용하려는 계정"
+"으로 로그인한 상태에서 클라이언트를 만드십시오."
 
 #: ../contents/ui/config/GoogleLoginManager.qml
 msgid "Google login timed out. Please try again."
 msgstr "Google 로그인 시간이 초과되었습니다. 다시 시도하십시오."
 
 #: ../contents/ui/config/GoogleLoginManager.qml
+msgid ""
+"Paste the Client Secret again: the one saved in the system keyring is for a "
+"different Client ID."
+msgstr ""
+"클라이언트 보안 비밀을 다시 붙여 넣으십시오. 시스템 키링에 저장된 보안 비밀"
+"은 다른 클라이언트 ID용입니다."
+
+#: ../contents/ui/config/GoogleLoginManager.qml
+msgid "view and edit events"
+msgstr "이벤트 보기 및 편집"
+
+#: ../contents/ui/config/GoogleLoginManager.qml
+msgid "see your list of calendars"
+msgstr "캘린더 목록 보기"
+
+#: ../contents/ui/config/GoogleLoginManager.qml
+msgid "Google Tasks"
+msgstr "Google Tasks"
+
+#: ../contents/ui/config/GoogleLoginManager.qml
+msgid ""
+"Google didn't give the widget access to: %1. Login again and tick every box "
+"on Google's permissions page."
+msgstr ""
+"Google에서 위젯에 다음 항목에 대한 접근 권한을 부여하지 않았습니다: %1. 다시 "
+"로그인하고 Google 권한 페이지의 모든 확인란을 선택하십시오."
+
+#: ../contents/ui/config/GoogleLoginManager.qml
+msgid "Google didn't return a lasting login. Please try again."
+msgstr ""
+"Google에서 지속되는 로그인 정보를 반환하지 않았습니다. 다시 시도하십시오."
+
+#: ../contents/ui/config/GoogleLoginManager.qml
+msgid "Could not connect to Google: %1"
+msgstr "Google에 연결할 수 없습니다: %1"
+
+#: ../contents/ui/config/GoogleLoginManager.qml
+msgid "Google refused the login: %1. Check the Client ID and Client Secret."
+msgstr ""
+"Google에서 로그인을 거부했습니다: %1. 클라이언트 ID와 클라이언트 보안 비밀을 "
+"확인하십시오."
+
+#: ../contents/ui/config/GoogleLoginManager.qml
 msgid "Google login failed: %1"
 msgstr "Google 로그인 실패: %1"
 
 #: ../contents/ui/config/GoogleLoginManager.qml
-msgid "Google login failed: unexpected response from the local login listener."
+msgid "Google login failed: unexpected response from the login script."
+msgstr "Google 로그인 실패: 로그인 스크립트에서 예기치 않은 응답을 받았습니다."
+
+#: ../contents/ui/config/GoogleLoginManager.qml
+msgid ""
+"Logged out here, but the login could not be removed from the system keyring: "
+"%1"
 msgstr ""
-"Google 로그인 실패: 로컬 로그인 수신기에서 예기치 않은 응답을 받았습니다."
+"여기에서는 로그아웃했지만 시스템 키링에서 로그인 정보를 제거할 수 없습니다: "
+"%1"
 
 #: ../contents/ui/config/OpenWeatherMapCityDialog.qml
 #: ../contents/ui/config/WeatherCanadaCityDialog.qml
@@ -1017,6 +1131,12 @@ msgstr "도시 웹페이지"
 #: ../contents/ui/config/WeatherCanadaCityDialog.qml
 msgid "Open Link"
 msgstr "링크 열기"
+
+#: ../contents/ui/DailyLine.qml ../contents/ui/HourlyStrip.qml
+#: ../contents/ui/NextEventCard.qml
+msgctxt "label before the wind speed and direction"
+msgid "Wind: %1"
+msgstr "바람: %1"
 
 #: ../contents/ui/DateTimeSelector.qml
 msgctxt "event editor date format"
@@ -1077,11 +1197,6 @@ msgctxt "the current hour in the forecast"
 msgid "Now"
 msgstr "지금"
 
-#: ../contents/ui/HourlyStrip.qml ../contents/ui/NextEventCard.qml
-msgctxt "label before the wind speed and direction"
-msgid "Wind: %1"
-msgstr "바람: %1"
-
 #: ../contents/ui/HourlyStrip.qml
 msgctxt "label before the rain amount"
 msgid "Rain: %1"
@@ -1107,6 +1222,48 @@ msgstr "소리 파일 (%1)"
 #: ../contents/ui/lib/ConfigSound.qml
 msgid "All files (%1)"
 msgstr "모든 파일 (%1)"
+
+#: ../contents/ui/lib/GoogleAuth.qml
+msgid ""
+"The Google login is kept in the system keyring, which needs the secret-tool "
+"command. Install it (package libsecret-tools on Debian and Ubuntu, libsecret "
+"on most other distributions), then try again."
+msgstr ""
+"Google 로그인 정보는 시스템 키링에 보관되며, 이를 위해 secret-tool 명령이 필"
+"요합니다. 설치한 후(Debian 및 Ubuntu에서는 libsecret-tools 패키지, 대부분의 "
+"다른 배포판에서는 libsecret) 다시 시도하십시오."
+
+#: ../contents/ui/lib/GoogleAuth.qml
+msgid "Could not use the system keyring (KWallet) for the Google login: %1"
+msgstr "Google 로그인에 시스템 키링(KWallet)을 사용할 수 없습니다: %1"
+
+#: ../contents/ui/lib/GoogleAuth.qml
+msgid ""
+"The %1 is turned off in your Google Cloud project. Open API Library in "
+"Google Cloud (step 4 of the setup steps on the Google Calendar settings "
+"page), enable the Google Calendar API and the Google Tasks API, then wait a "
+"few minutes and try again."
+msgstr ""
+"Google Cloud 프로젝트에서 %1이(가) 사용 중지되어 있습니다. Google Cloud에서 "
+"API 라이브러리를 열고(Google Calendar 설정 페이지에 있는 설정 단계의 4단계) "
+"Google Calendar API와 Google Tasks API를 사용 설정한 다음, 몇 분 기다린 후 다"
+"시 시도하십시오."
+
+#: ../contents/ui/lib/GoogleAuth.qml
+msgid ""
+"Your Google login has expired. Open the widget's settings → Google Calendar, "
+"then logout and login again."
+msgstr ""
+"Google 로그인이 만료되었습니다. 위젯 설정 → Google Calendar를 열고 로그아웃"
+"한 후 다시 로그인하십시오."
+
+#: ../contents/ui/lib/GoogleAuth.qml
+msgid "Could not connect to Google. Will try again soon."
+msgstr "Google에 연결할 수 없습니다. 나중에 다시 시도합니다."
+
+#: ../contents/ui/lib/GoogleAuth.qml
+msgid "Could not refresh the Google login (%1). Will try again soon."
+msgstr "Google 로그인을 새로 고칠 수 없습니다(%1). 나중에 다시 시도합니다."
 
 #: ../contents/ui/LocaleFuncs.js
 msgctxt "event time on the hour (24 hour clock)"
@@ -1144,7 +1301,7 @@ msgid "%1h"
 msgstr "%1시간"
 
 #: ../contents/ui/LocaleFuncs.js
-#, c-format
+#, no-c-format
 msgctxt "short form for %1 minutes"
 msgid "%1m"
 msgstr "%1m"
@@ -1173,6 +1330,14 @@ msgstr "%1시간 %2분"
 #: ../contents/ui/Logic.qml
 msgid "Weather API limit reached"
 msgstr "날씨 API의 제한에 도달하였습니다"
+
+#: ../contents/ui/Logic.qml
+msgid ""
+"The Google login is now kept in your system keyring, and asks Google for "
+"less access. Open the widget's settings → Google Calendar and login again."
+msgstr ""
+"이제 Google 로그인 정보는 시스템 키링에 보관되며 Google에 더 적은 권한을 요청"
+"합니다. 위젯 설정 → Google Calendar를 열고 다시 로그인하십시오."
 
 #: ../contents/ui/main.qml
 msgid "Copy to Clipboard"
@@ -1503,6 +1668,67 @@ msgstr "%1 in"
 msgctxt "rain amount in millimetres"
 msgid "%1 mm"
 msgstr "%1 mm"
+
+#~ msgid "Could not refresh the Google login. Will try again soon."
+#~ msgstr "Google 로그인을 새로 고칠 수 없습니다. 나중에 다시 시도합니다."
+
+#~ msgid "Logged in. Your calendars sync automatically."
+#~ msgstr "로그인했습니다. 달력이 자동으로 동기화됩니다."
+
+#~ msgid "Setup steps in Google Cloud (about 5 minutes)"
+#~ msgstr "Google Cloud 설정 단계(약 5분)"
+
+#~ msgid ""
+#~ "3. On the \"Branding\" tab, fill in <b>Application home page</b> and "
+#~ "<b>Application privacy policy link</b>, and add that site's domain under "
+#~ "<b>Authorized domains</b>. Google won't let you publish the app without "
+#~ "them. Any page you control works, eg. this widget's GitHub page (https://"
+#~ "github.com/Natetronn/plasma-event-calendar) with github.com as the "
+#~ "domain. Leave the logo empty, since a logo makes Google require a review. "
+#~ "Click Save."
+#~ msgstr ""
+#~ "3. \"브랜딩\" 탭에서 <b>애플리케이션 홈페이지</b>와 <b>애플리케이션 개인정"
+#~ "보처리방침 링크</b>를 입력하고, 해당 사이트의 도메인을 <b>승인된 도메인</"
+#~ "b>에 추가합니다. 이 항목이 없으면 Google에서 앱을 게시할 수 없습니다. 직"
+#~ "접 관리하는 페이지라면 무엇이든 됩니다. 예를 들어 이 위젯의 GitHub 페이지"
+#~ "(https://github.com/Natetronn/plasma-event-calendar)와 도메인 github.com"
+#~ "을 사용할 수 있습니다. 로고를 넣으면 Google에서 검토를 요구하므로 로고는 "
+#~ "비워 두십시오. 저장을 클릭합니다."
+
+#~ msgid ""
+#~ "4. <b>Important:</b> on the \"Audience\" tab, click <b>Publish app</b> "
+#~ "and confirm, so the publishing status is \"In production\". Don't leave "
+#~ "it in \"Testing\": Google expires a Testing app's logins after 7 days, so "
+#~ "you'd have to log in again every week. Personal use needs no review from "
+#~ "Google, even though the confirm dialog mentions verification. When you "
+#~ "log in, Google warns that the app isn't verified; click \"Advanced\" and "
+#~ "then \"Go to (your app name)\" to continue."
+#~ msgstr ""
+#~ "4. <b>중요:</b> \"대상\" 탭에서 <b>앱 게시</b>를 클릭하고 확인하여 게시 상"
+#~ "태를 \"프로덕션\"으로 만듭니다. \"테스트\" 상태로 두지 마십시오. Google은 "
+#~ "테스트 앱의 로그인을 7일 후에 만료시키므로 매주 다시 로그인해야 합니다. 개"
+#~ "인 용도로는 확인 대화 상자에 인증이 언급되어 있더라도 Google의 검토가 필요"
+#~ "하지 않습니다. 로그인할 때 Google에서 앱이 확인되지 않았다고 경고합니다. "
+#~ "\"고급\"을 클릭한 다음 \"(앱 이름)(으)로 이동\"을 클릭하여 계속하십시오."
+
+#~ msgid ""
+#~ "7. Copy the Client ID and Client Secret it shows you into the two fields "
+#~ "below."
+#~ msgstr ""
+#~ "7. 표시된 클라이언트 ID와 클라이언트 보안 비밀을 아래의 두 입력란에 복사합"
+#~ "니다."
+
+#~ msgid ""
+#~ "Could not start the local login listener (port %1 is already in use). "
+#~ "Close whatever's using it and try again."
+#~ msgstr ""
+#~ "로컬 로그인 수신기를 시작할 수 없습니다(포트 %1이(가) 이미 사용 중입니"
+#~ "다). 사용 중인 프로그램을 종료한 후 다시 시도하십시오."
+
+#~ msgid ""
+#~ "Google login failed: unexpected response from the local login listener."
+#~ msgstr ""
+#~ "Google 로그인 실패: 로컬 로그인 수신기에서 예기치 않은 응답을 받았습니다."
 
 #~ msgid ""
 #~ "Plasmoid for a calendar+agenda with weather that syncs to Google Calendar."

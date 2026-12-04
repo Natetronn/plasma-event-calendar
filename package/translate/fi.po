@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: eventcalendar\n"
 "Report-Msgid-Bugs-To: https://github.com/Natetronn/plasma-event-calendar\n"
-"POT-Creation-Date: 2026-12-03 12:09-0800\n"
+"POT-Creation-Date: 2026-12-04 00:11-0800\n"
 "PO-Revision-Date: 2022-03-21 23:40+ZONE\n"
 "Last-Translator: Ilpo Kantonen <ilpo@iki.fi>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -142,7 +142,7 @@ msgctxt "agenda heading for tomorrow, %1 = date"
 msgid "Tomorrow · %1"
 msgstr "Huomenna · %1"
 
-#: ../contents/ui/AgendaListItem.qml ../contents/ui/ForecastRow.qml ../contents/ui/MonthGrid.qml
+#: ../contents/ui/AgendaListItem.qml ../contents/ui/DailyLine.qml ../contents/ui/ForecastRow.qml ../contents/ui/MonthGrid.qml
 msgid "Today"
 msgstr "Tänään"
 
@@ -268,25 +268,13 @@ msgstr "(Ei otsikkoa)"
 msgid "[No Calendars]"
 msgstr "[Ei kalentereja]"
 
-#: ../contents/ui/calendars/GoogleApiSession.qml ../contents/ui/Logic.qml
+#: ../contents/ui/calendars/GoogleApiSession.qml ../contents/ui/lib/GoogleAuth.qml ../contents/ui/Logic.qml
 msgid "Logged out of Google. Please login again."
 msgstr "Kirjauduttu ulos Googlesta. Ole hyvä ja kirjaudu uudelleen."
 
 #: ../contents/ui/calendars/GoogleApiSession.qml
-msgid "Could not connect to Google. Will try again soon."
-msgstr "Yhteyden muodostaminen Googleen epäonnistui. Yritetään pian uudelleen."
-
-#: ../contents/ui/calendars/GoogleApiSession.qml
-msgid "Could not refresh the Google login (%1). Will try again soon."
-msgstr "Google-kirjautumisen uusiminen epäonnistui (%1). Yritetään pian uudelleen."
-
-#: ../contents/ui/calendars/GoogleApiSession.qml
-msgid "Could not refresh the Google login. Will try again soon."
-msgstr "Google-kirjautumisen uusiminen epäonnistui. Yritetään pian uudelleen."
-
-#: ../contents/ui/calendars/GoogleApiSession.qml
-msgid "Your Google login has expired. Open the widget's settings → Google Calendar, then logout and login again."
-msgstr "Google-kirjautumisesi on vanhentunut. Avaa sovelman asetukset → Google Calendar, kirjaudu ulos ja sitten uudelleen sisään."
+msgid "The Google login changed. Will try again soon."
+msgstr "Google-kirjautuminen muuttui. Yritetään pian uudelleen."
 
 #: ../contents/ui/calendars/GoogleApiSession.qml ../contents/ui/Logic.qml
 msgid "Could not connect"
@@ -296,7 +284,7 @@ msgstr "Ei voitu yhdistää"
 msgid "HTTP Error %1: %2"
 msgstr "HTTP-virhe %1: %2"
 
-#: ../contents/ui/calendars/GoogleApiSession.qml ../contents/ui/Logic.qml
+#: ../contents/ui/calendars/GoogleApiSession.qml ../contents/ui/lib/GoogleAuth.qml ../contents/ui/Logic.qml
 msgid "Will try again soon."
 msgstr "Yhdistää uudelleen pian."
 
@@ -552,12 +540,16 @@ msgid "Log debugging details"
 msgstr "Kirjaa vianetsintätiedot"
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
+msgid "The Google login is now kept in your system keyring instead of the widget's settings file, and asks Google only for what the widget uses: your events, your list of calendars, and Google Tasks. Please login again."
+msgstr "Google-kirjautuminen säilytetään nyt järjestelmän avainnipussa sovelman asetustiedoston sijaan, ja se pyytää Googlelta vain sitä, mitä sovelma käyttää: tapahtumiasi, kalenteriluetteloasi ja Google Tasksia. Kirjaudu uudelleen."
+
+#: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid "Login"
 msgstr "Kirjautuminen"
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
-msgid "Logged in. Your calendars sync automatically."
-msgstr "Kirjautunut sisään. Kalenterisi synkronoidaan automaattisesti."
+msgid "Logged in. Your calendars sync automatically. The login is kept in your system keyring."
+msgstr "Kirjautunut sisään. Kalenterisi synkronoidaan automaattisesti. Kirjautuminen säilytetään järjestelmän avainnipussa."
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid "Logout"
@@ -572,8 +564,32 @@ msgid "Google requires each user to have their own (free) login client. Set one 
 msgstr "Google edellyttää, että jokaisella käyttäjällä on oma (ilmainen) kirjautumisasiakas. Luo sellainen kerran Google Cloudissa ja liitä sen Client ID ja Client Secret alle."
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
-msgid "Setup steps in Google Cloud (about 5 minutes)"
-msgstr "Asennusvaiheet Google Cloudissa (noin 5 minuuttia)"
+msgid "Setup steps in Google Cloud (about 3 minutes)"
+msgstr "Asennusvaiheet Google Cloudissa (noin 3 minuuttia)"
+
+#: ../contents/ui/config/ConfigGoogleCalendar.qml
+msgid "1. In your browser, sign in to Google with <b>the account whose calendar you want to see</b> (only that account will be able to use this login client). Then open Google Cloud's <a href=\"%1\">Personal mode setup</a>."
+msgstr "1. Kirjaudu selaimessa Googleen <b>tilillä, jonka kalenterin haluat nähdä</b> (vain se tili voi käyttää tätä kirjautumisasiakasta). Avaa sitten Google Cloudin <a href=\"%1\">Personal mode setup</a> -sivu."
+
+#: ../contents/ui/config/ConfigGoogleCalendar.qml
+msgid "2. Keep the suggested new project (or name it), choose application type <b>Desktop app</b>, accept the terms and click Continue."
+msgstr "2. Pidä ehdotettu uusi projekti (tai nimeä se), valitse sovellustyypiksi <b>Desktop app</b>, hyväksy ehdot ja napsauta \"Continue\"."
+
+#: ../contents/ui/config/ConfigGoogleCalendar.qml
+msgid "3. <b>Copy the Client ID and Client Secret into the two fields below right away:</b> Google shows the secret only once. (If you lose it, open the client in Google Cloud and click \"Add secret\" for a new one.)"
+msgstr "3. <b>Kopioi Client ID ja Client Secret heti alla oleviin kahteen kenttään:</b> Google näyttää salaisuuden vain kerran. (Jos kadotat sen, avaa asiakas Google Cloudissa ja napsauta \"Add secret\" saadaksesi uuden.)"
+
+#: ../contents/ui/config/ConfigGoogleCalendar.qml
+msgid "4. Open <a href=\"%1\">API Library</a> and enable the <b>Google Calendar API</b> and <b>Google Tasks API</b> for that project."
+msgstr "4. Avaa <a href=\"%1\">API Library</a> ja ota käyttöön <b>Google Calendar API</b> ja <b>Google Tasks API</b> sille projektille."
+
+#: ../contents/ui/config/ConfigGoogleCalendar.qml
+msgid "That's all: no publishing or review, and the login doesn't expire. When you log in, tick every box on Google's permissions page."
+msgstr "Siinä kaikki: ei julkaisua eikä tarkistusta, eikä kirjautuminen vanhene. Kun kirjaudut, valitse kaikki ruudut Googlen käyttöoikeussivulla."
+
+#: ../contents/ui/config/ConfigGoogleCalendar.qml
+msgid "Need other Google accounts to use the same client? Set up an External app instead"
+msgstr "Tarvitsevatko muut Google-tilit saman asiakkaan? Määritä sen sijaan External-sovellus"
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid "1. Open <a href=\"%1\">Google Cloud Console</a> and create a project (or pick an existing one) from the project dropdown at the top."
@@ -585,19 +601,19 @@ msgstr "2. Avaa <a href=\"%1\">Google Auth Platform</a> ja napsauta \"Get starte
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid ""
-"3. On the \"Branding\" tab, fill in <b>Application home page</b> and <b>Application privacy policy link</b>, and add that site's domain under <b>Authorized domains</b>. Google won't let you publish the app without them. Any page you control works, eg. this widget's GitHub page (https://github.com/Natetronn/plasma-event-calendar) with github.com as the domain. Leave the logo empty, since a logo "
-"makes Google require a review. Click Save."
+"3. On the \"Branding\" tab, fill in <b>Application home page</b> and <b>Application privacy policy link</b>, and add that site's domain under <b>Authorized domains</b>: Google requires them for a published app. Any page you control works, eg. this widget's GitHub page (https://github.com/Natetronn/plasma-event-calendar) with github.com as the domain. Leave the logo empty, since a logo makes "
+"Google require a review. Click Save."
 msgstr ""
-"3. Täytä \"Branding\"-välilehdellä <b>Application home page</b> ja <b>Application privacy policy link</b> ja lisää sivuston verkkotunnus kohtaan <b>Authorized domains</b>. Google ei salli sovelluksen julkaisemista ilman niitä. Mikä tahansa hallitsemasi sivu käy, esim. tämän sovelman GitHub-sivu (https://github.com/Natetronn/plasma-event-calendar) ja verkkotunnuksena github.com. Jätä logo "
-"tyhjäksi, koska logo saa Googlen vaatimaan tarkistuksen. Napsauta Save."
+"3. Täytä \"Branding\"-välilehdellä <b>Application home page</b> ja <b>Application privacy policy link</b> ja lisää sivuston verkkotunnus kohtaan <b>Authorized domains</b>: Google vaatii ne julkaistulta sovellukselta. Mikä tahansa hallitsemasi sivu käy, esim. tämän sovelman GitHub-sivu (https://github.com/Natetronn/plasma-event-calendar) ja verkkotunnuksena github.com. Jätä logo tyhjäksi, koska "
+"logo saa Googlen vaatimaan tarkistuksen. Napsauta Save."
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid ""
 "4. <b>Important:</b> on the \"Audience\" tab, click <b>Publish app</b> and confirm, so the publishing status is \"In production\". Don't leave it in \"Testing\": Google expires a Testing app's logins after 7 days, so you'd have to log in again every week. Personal use needs no review from Google, even though the confirm dialog mentions verification. When you log in, Google warns that the app "
-"isn't verified; click \"Advanced\" and then \"Go to (your app name)\" to continue."
+"isn't verified; click \"Advanced\" and then \"Go to (your app name)\" to continue. An unverified app can be used by up to 100 Google accounts."
 msgstr ""
 "4. <b>Tärkeää:</b> napsauta \"Audience\"-välilehdellä <b>Publish app</b> ja vahvista, jotta julkaisun tilaksi tulee \"In production\". Älä jätä sitä tilaan \"Testing\": Google vanhentaa testisovelluksen kirjautumiset 7 päivässä, jolloin joutuisit kirjautumaan uudelleen joka viikko. Henkilökohtainen käyttö ei vaadi Googlen tarkistusta, vaikka vahvistusikkuna mainitsee vahvistuksen. "
-"Kirjautuessasi Google varoittaa, ettei sovellusta ole vahvistettu. Napsauta \"Advanced\" ja sitten \"Go to (sovelluksesi nimi)\" jatkaaksesi."
+"Kirjautuessasi Google varoittaa, ettei sovellusta ole vahvistettu. Napsauta \"Advanced\" ja sitten \"Go to (sovelluksesi nimi)\" jatkaaksesi. Vahvistamatonta sovellusta voi käyttää enintään 100 Google-tiliä."
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid "5. Open <a href=\"%1\">API Library</a> and enable the <b>Google Calendar API</b> and <b>Google Tasks API</b> for this project."
@@ -608,8 +624,8 @@ msgid "6. Open <a href=\"%1\">Clients</a>, click \"Create Client\", choose appli
 msgstr "6. Avaa <a href=\"%1\">Clients</a>, napsauta \"Create Client\", valitse sovellustyypiksi <b>Desktop app</b>, anna sille mikä tahansa nimi ja luo se. (Desktop app -asiakkaille ei tarvitse lisätä uudelleenohjaus-URI:a — Google sallii tälle asiakastyypille automaattisesti minkä tahansa http://127.0.0.1:portti-osoitteen.)"
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
-msgid "7. Copy the Client ID and Client Secret it shows you into the two fields below."
-msgstr "7. Kopioi näytetty Client ID ja Client Secret alla oleviin kahteen kenttään."
+msgid "7. Copy the Client ID and Client Secret into the two fields below right away: Google shows the secret only once."
+msgstr "7. Kopioi Client ID ja Client Secret heti alla oleviin kahteen kenttään: Google näyttää salaisuuden vain kerran."
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid "Client ID:"
@@ -622,6 +638,10 @@ msgstr "Esim: 1234567890-abc...xyz.apps.googleusercontent.com"
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid "Client Secret:"
 msgstr "Client Secret:"
+
+#: ../contents/ui/config/ConfigGoogleCalendar.qml
+msgid "Saved in the system keyring"
+msgstr "Tallennettu järjestelmän avainnippuun"
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid "Eg: GOCSPX-..."
@@ -864,24 +884,64 @@ msgid "Outline weather icons (easier to see on busy wallpapers)"
 msgstr "Ääriviivalliset sääkuvakkeet (näkyvät paremmin sekavilla taustakuvilla)"
 
 #: ../contents/ui/config/GoogleLoginManager.qml
+msgid "Could not run the Google login script (%1). It needs python3."
+msgstr "Google-kirjautumisskriptiä ei voitu suorittaa (%1). Se tarvitsee python3:n."
+
+#: ../contents/ui/config/GoogleLoginManager.qml
 msgid "Google login was cancelled."
 msgstr "Google-kirjautuminen peruttiin."
 
 #: ../contents/ui/config/GoogleLoginManager.qml
-msgid "Could not start the local login listener (port %1 is already in use). Close whatever's using it and try again."
-msgstr "Paikallisen kirjautumiskuuntelijan käynnistys epäonnistui (portti %1 on jo käytössä). Sulje se, mikä sitä käyttää, ja yritä uudelleen."
+msgid "This login client was made in Personal mode, so only the Google account that created it can log in. Log in with that account, or create a client while signed in as the account you want to use."
+msgstr "Tämä kirjautumisasiakas on luotu Personal mode -tilassa, joten vain sen luonut Google-tili voi kirjautua. Kirjaudu sillä tilillä tai luo asiakas ollessasi kirjautuneena tilillä, jota haluat käyttää."
 
 #: ../contents/ui/config/GoogleLoginManager.qml
 msgid "Google login timed out. Please try again."
 msgstr "Google-kirjautuminen aikakatkaistiin. Yritä uudelleen."
 
 #: ../contents/ui/config/GoogleLoginManager.qml
+msgid "Paste the Client Secret again: the one saved in the system keyring is for a different Client ID."
+msgstr "Liitä Client Secret uudelleen: järjestelmän avainnippuun tallennettu kuuluu eri Client ID:lle."
+
+#: ../contents/ui/config/GoogleLoginManager.qml
+msgid "view and edit events"
+msgstr "nähdä ja muokata tapahtumia"
+
+#: ../contents/ui/config/GoogleLoginManager.qml
+msgid "see your list of calendars"
+msgstr "nähdä kalenteriluettelosi"
+
+#: ../contents/ui/config/GoogleLoginManager.qml
+msgid "Google Tasks"
+msgstr "Google Tasks"
+
+#: ../contents/ui/config/GoogleLoginManager.qml
+msgid "Google didn't give the widget access to: %1. Login again and tick every box on Google's permissions page."
+msgstr "Google ei antanut sovelmalle käyttöoikeutta seuraaviin: %1. Kirjaudu uudelleen ja valitse kaikki ruudut Googlen käyttöoikeussivulla."
+
+#: ../contents/ui/config/GoogleLoginManager.qml
+msgid "Google didn't return a lasting login. Please try again."
+msgstr "Google ei palauttanut pysyvää kirjautumista. Yritä uudelleen."
+
+#: ../contents/ui/config/GoogleLoginManager.qml
+msgid "Could not connect to Google: %1"
+msgstr "Googleen ei saatu yhteyttä: %1"
+
+#: ../contents/ui/config/GoogleLoginManager.qml
+msgid "Google refused the login: %1. Check the Client ID and Client Secret."
+msgstr "Google hylkäsi kirjautumisen: %1. Tarkista Client ID ja Client Secret."
+
+#: ../contents/ui/config/GoogleLoginManager.qml
 msgid "Google login failed: %1"
 msgstr "Google-kirjautuminen epäonnistui: %1"
 
 #: ../contents/ui/config/GoogleLoginManager.qml
-msgid "Google login failed: unexpected response from the local login listener."
-msgstr "Google-kirjautuminen epäonnistui: odottamaton vastaus paikalliselta kirjautumiskuuntelijalta."
+msgid "Google login failed: unexpected response from the login script."
+msgstr "Google-kirjautuminen epäonnistui: odottamaton vastaus kirjautumisskriptiltä."
+
+#: ../contents/ui/config/GoogleLoginManager.qml
+msgid "Logged out here, but the login could not be removed from the system keyring: %1"
+msgstr "Kirjauduttu ulos täällä, mutta kirjautumista ei voitu poistaa järjestelmän avainnipusta: %1"
 
 #: ../contents/ui/config/OpenWeatherMapCityDialog.qml ../contents/ui/config/WeatherCanadaCityDialog.qml
 msgid "Select city"
@@ -910,6 +970,11 @@ msgstr "Kaupungin www-sivu"
 #: ../contents/ui/config/OpenWeatherMapCityDialog.qml ../contents/ui/config/WeatherCanadaCityDialog.qml
 msgid "Open Link"
 msgstr "Avaa linkki"
+
+#: ../contents/ui/DailyLine.qml ../contents/ui/HourlyStrip.qml ../contents/ui/NextEventCard.qml
+msgctxt "label before the wind speed and direction"
+msgid "Wind: %1"
+msgstr "Tuuli: %1"
 
 #: ../contents/ui/DateTimeSelector.qml
 msgctxt "event editor date format"
@@ -969,11 +1034,6 @@ msgctxt "the current hour in the forecast"
 msgid "Now"
 msgstr "Nyt"
 
-#: ../contents/ui/HourlyStrip.qml ../contents/ui/NextEventCard.qml
-msgctxt "label before the wind speed and direction"
-msgid "Wind: %1"
-msgstr "Tuuli: %1"
-
 #: ../contents/ui/HourlyStrip.qml
 msgctxt "label before the rain amount"
 msgid "Rain: %1"
@@ -999,6 +1059,30 @@ msgstr "Äänitiedostot (%1)"
 #: ../contents/ui/lib/ConfigSound.qml
 msgid "All files (%1)"
 msgstr "Kaikki tiedostot (%1)"
+
+#: ../contents/ui/lib/GoogleAuth.qml
+msgid "The Google login is kept in the system keyring, which needs the secret-tool command. Install it (package libsecret-tools on Debian and Ubuntu, libsecret on most other distributions), then try again."
+msgstr "Google-kirjautuminen säilytetään järjestelmän avainnipussa, mikä vaatii secret-tool-komennon. Asenna se (paketti libsecret-tools Debianissa ja Ubuntussa, libsecret useimmissa muissa jakeluissa) ja yritä sitten uudelleen."
+
+#: ../contents/ui/lib/GoogleAuth.qml
+msgid "Could not use the system keyring (KWallet) for the Google login: %1"
+msgstr "Järjestelmän avainnippua (KWallet) ei voitu käyttää Google-kirjautumiseen: %1"
+
+#: ../contents/ui/lib/GoogleAuth.qml
+msgid "The %1 is turned off in your Google Cloud project. Open API Library in Google Cloud (step 4 of the setup steps on the Google Calendar settings page), enable the Google Calendar API and the Google Tasks API, then wait a few minutes and try again."
+msgstr "%1 on poistettu käytöstä Google Cloud -projektissasi. Avaa API Library Google Cloudissa (asennusvaiheiden vaihe 4 Google Calendar -asetussivulla), ota käyttöön Google Calendar API ja Google Tasks API, odota sitten muutama minuutti ja yritä uudelleen."
+
+#: ../contents/ui/lib/GoogleAuth.qml
+msgid "Your Google login has expired. Open the widget's settings → Google Calendar, then logout and login again."
+msgstr "Google-kirjautumisesi on vanhentunut. Avaa sovelman asetukset → Google Calendar, kirjaudu ulos ja sitten uudelleen sisään."
+
+#: ../contents/ui/lib/GoogleAuth.qml
+msgid "Could not connect to Google. Will try again soon."
+msgstr "Yhteyden muodostaminen Googleen epäonnistui. Yritetään pian uudelleen."
+
+#: ../contents/ui/lib/GoogleAuth.qml
+msgid "Could not refresh the Google login (%1). Will try again soon."
+msgstr "Google-kirjautumisen uusiminen epäonnistui (%1). Yritetään pian uudelleen."
 
 #: ../contents/ui/LocaleFuncs.js
 msgctxt "event time on the hour (24 hour clock)"
@@ -1036,7 +1120,7 @@ msgid "%1h"
 msgstr "%1 h"
 
 #: ../contents/ui/LocaleFuncs.js
-#, c-format
+#, no-c-format
 msgctxt "short form for %1 minutes"
 msgid "%1m"
 msgstr "%1m"
@@ -1067,6 +1151,10 @@ msgstr "%1 h %2 min"
 #: ../contents/ui/Logic.qml
 msgid "Weather API limit reached"
 msgstr "Sään API-rajoitus saavutettu"
+
+#: ../contents/ui/Logic.qml
+msgid "The Google login is now kept in your system keyring, and asks Google for less access. Open the widget's settings → Google Calendar and login again."
+msgstr "Google-kirjautuminen säilytetään nyt järjestelmän avainnipussa, ja se pyytää Googlelta vähemmän käyttöoikeuksia. Avaa sovelman asetukset → Google Calendar ja kirjaudu uudelleen."
 
 #: ../contents/ui/main.qml
 msgid "Copy to Clipboard"
@@ -1388,6 +1476,38 @@ msgstr "%1 in"
 msgctxt "rain amount in millimetres"
 msgid "%1 mm"
 msgstr "%1 mm"
+
+#~ msgid "Could not refresh the Google login. Will try again soon."
+#~ msgstr "Google-kirjautumisen uusiminen epäonnistui. Yritetään pian uudelleen."
+
+#~ msgid "Logged in. Your calendars sync automatically."
+#~ msgstr "Kirjautunut sisään. Kalenterisi synkronoidaan automaattisesti."
+
+#~ msgid "Setup steps in Google Cloud (about 5 minutes)"
+#~ msgstr "Asennusvaiheet Google Cloudissa (noin 5 minuuttia)"
+
+#~ msgid ""
+#~ "3. On the \"Branding\" tab, fill in <b>Application home page</b> and <b>Application privacy policy link</b>, and add that site's domain under <b>Authorized domains</b>. Google won't let you publish the app without them. Any page you control works, eg. this widget's GitHub page (https://github.com/Natetronn/plasma-event-calendar) with github.com as the domain. Leave the logo empty, since a "
+#~ "logo makes Google require a review. Click Save."
+#~ msgstr ""
+#~ "3. Täytä \"Branding\"-välilehdellä <b>Application home page</b> ja <b>Application privacy policy link</b> ja lisää sivuston verkkotunnus kohtaan <b>Authorized domains</b>. Google ei salli sovelluksen julkaisemista ilman niitä. Mikä tahansa hallitsemasi sivu käy, esim. tämän sovelman GitHub-sivu (https://github.com/Natetronn/plasma-event-calendar) ja verkkotunnuksena github.com. Jätä logo "
+#~ "tyhjäksi, koska logo saa Googlen vaatimaan tarkistuksen. Napsauta Save."
+
+#~ msgid ""
+#~ "4. <b>Important:</b> on the \"Audience\" tab, click <b>Publish app</b> and confirm, so the publishing status is \"In production\". Don't leave it in \"Testing\": Google expires a Testing app's logins after 7 days, so you'd have to log in again every week. Personal use needs no review from Google, even though the confirm dialog mentions verification. When you log in, Google warns that the app "
+#~ "isn't verified; click \"Advanced\" and then \"Go to (your app name)\" to continue."
+#~ msgstr ""
+#~ "4. <b>Tärkeää:</b> napsauta \"Audience\"-välilehdellä <b>Publish app</b> ja vahvista, jotta julkaisun tilaksi tulee \"In production\". Älä jätä sitä tilaan \"Testing\": Google vanhentaa testisovelluksen kirjautumiset 7 päivässä, jolloin joutuisit kirjautumaan uudelleen joka viikko. Henkilökohtainen käyttö ei vaadi Googlen tarkistusta, vaikka vahvistusikkuna mainitsee vahvistuksen. "
+#~ "Kirjautuessasi Google varoittaa, ettei sovellusta ole vahvistettu. Napsauta \"Advanced\" ja sitten \"Go to (sovelluksesi nimi)\" jatkaaksesi."
+
+#~ msgid "7. Copy the Client ID and Client Secret it shows you into the two fields below."
+#~ msgstr "7. Kopioi näytetty Client ID ja Client Secret alla oleviin kahteen kenttään."
+
+#~ msgid "Could not start the local login listener (port %1 is already in use). Close whatever's using it and try again."
+#~ msgstr "Paikallisen kirjautumiskuuntelijan käynnistys epäonnistui (portti %1 on jo käytössä). Sulje se, mikä sitä käyttää, ja yritä uudelleen."
+
+#~ msgid "Google login failed: unexpected response from the local login listener."
+#~ msgstr "Google-kirjautuminen epäonnistui: odottamaton vastaus paikalliselta kirjautumiskuuntelijalta."
 
 #~ msgid "Plasmoid for a calendar+agenda with weather that syncs to Google Calendar."
 #~ msgstr "Plasmoidi kalenteri + agenda säätietoineen synkronoitu Google Calendarin kanssa."

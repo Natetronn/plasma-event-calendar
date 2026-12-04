@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: eventcalendar\n"
 "Report-Msgid-Bugs-To: https://github.com/Natetronn/plasma-event-calendar\n"
-"POT-Creation-Date: 2026-12-03 12:09-0800\n"
+"POT-Creation-Date: 2026-12-04 00:11-0800\n"
 "PO-Revision-Date: 2019-04-17 16:43+0800\n"
 "Last-Translator: Core小睿 <i@coreja.com>\n"
 "Language-Team: \n"
@@ -146,8 +146,8 @@ msgctxt "agenda heading for tomorrow, %1 = date"
 msgid "Tomorrow · %1"
 msgstr "明天 · %1"
 
-#: ../contents/ui/AgendaListItem.qml ../contents/ui/ForecastRow.qml
-#: ../contents/ui/MonthGrid.qml
+#: ../contents/ui/AgendaListItem.qml ../contents/ui/DailyLine.qml
+#: ../contents/ui/ForecastRow.qml ../contents/ui/MonthGrid.qml
 msgid "Today"
 msgstr "今天"
 
@@ -272,29 +272,14 @@ msgstr "（没有标题）"
 msgid "[No Calendars]"
 msgstr "[没有日历]"
 
-#: ../contents/ui/calendars/GoogleApiSession.qml ../contents/ui/Logic.qml
+#: ../contents/ui/calendars/GoogleApiSession.qml
+#: ../contents/ui/lib/GoogleAuth.qml ../contents/ui/Logic.qml
 msgid "Logged out of Google. Please login again."
 msgstr "已从 Google 注销。请重新登录。"
 
 #: ../contents/ui/calendars/GoogleApiSession.qml
-msgid "Could not connect to Google. Will try again soon."
-msgstr "无法连接到 Google。稍后将重试。"
-
-#: ../contents/ui/calendars/GoogleApiSession.qml
-msgid "Could not refresh the Google login (%1). Will try again soon."
-msgstr "无法刷新 Google 登录（%1）。稍后将重试。"
-
-#: ../contents/ui/calendars/GoogleApiSession.qml
-msgid "Could not refresh the Google login. Will try again soon."
-msgstr "无法刷新 Google 登录。稍后将重试。"
-
-#: ../contents/ui/calendars/GoogleApiSession.qml
-msgid ""
-"Your Google login has expired. Open the widget's settings → Google Calendar, "
-"then logout and login again."
-msgstr ""
-"您的 Google 登录已过期。请打开小部件设置 → Google Calendar，然后注销并重新登"
-"录。"
+msgid "The Google login changed. Will try again soon."
+msgstr "Google 登录已更改。稍后将重试。"
 
 #: ../contents/ui/calendars/GoogleApiSession.qml ../contents/ui/Logic.qml
 msgid "Could not connect"
@@ -304,7 +289,8 @@ msgstr "无法连接"
 msgid "HTTP Error %1: %2"
 msgstr "HTTP 错误 %1：%2"
 
-#: ../contents/ui/calendars/GoogleApiSession.qml ../contents/ui/Logic.qml
+#: ../contents/ui/calendars/GoogleApiSession.qml
+#: ../contents/ui/lib/GoogleAuth.qml ../contents/ui/Logic.qml
 msgid "Will try again soon."
 msgstr "稍后将重试。"
 
@@ -570,12 +556,23 @@ msgid "Log debugging details"
 msgstr "记录调试详细信息"
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
+msgid ""
+"The Google login is now kept in your system keyring instead of the widget's "
+"settings file, and asks Google only for what the widget uses: your events, "
+"your list of calendars, and Google Tasks. Please login again."
+msgstr ""
+"Google 登录现在保存在您的系统密钥环中，而不是小部件的设置文件中，并且只向 "
+"Google 请求小部件用到的内容：您的事件、日历列表和 Google Tasks。请重新登录。"
+
+#: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid "Login"
 msgstr "登录"
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
-msgid "Logged in. Your calendars sync automatically."
-msgstr "已登录。您的日历将自动同步。"
+msgid ""
+"Logged in. Your calendars sync automatically. The login is kept in your "
+"system keyring."
+msgstr "已登录。您的日历会自动同步。登录信息保存在您的系统密钥环中。"
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid "Logout"
@@ -595,8 +592,57 @@ msgstr ""
 "次，然后将其客户端 ID 和客户端密钥粘贴到下方。"
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
-msgid "Setup steps in Google Cloud (about 5 minutes)"
-msgstr "在 Google Cloud 中的设置步骤（约 5 分钟）"
+msgid "Setup steps in Google Cloud (about 3 minutes)"
+msgstr "在 Google Cloud 中的设置步骤（约 3 分钟）"
+
+#: ../contents/ui/config/ConfigGoogleCalendar.qml
+msgid ""
+"1. In your browser, sign in to Google with <b>the account whose calendar you "
+"want to see</b> (only that account will be able to use this login client). "
+"Then open Google Cloud's <a href=\"%1\">Personal mode setup</a>."
+msgstr ""
+"1. 在浏览器中，使用<b>您要查看其日历的账户</b>登录 Google（只有该账户才能使用"
+"此登录客户端）。然后打开 Google Cloud 的<a href=\"%1\">个人模式设置</a>。"
+
+#: ../contents/ui/config/ConfigGoogleCalendar.qml
+msgid ""
+"2. Keep the suggested new project (or name it), choose application type "
+"<b>Desktop app</b>, accept the terms and click Continue."
+msgstr ""
+"2. 保留建议的新项目（或为其命名），应用类型选择<b>桌面应用</b>，接受条款并点"
+"击“继续”。"
+
+#: ../contents/ui/config/ConfigGoogleCalendar.qml
+msgid ""
+"3. <b>Copy the Client ID and Client Secret into the two fields below right "
+"away:</b> Google shows the secret only once. (If you lose it, open the "
+"client in Google Cloud and click \"Add secret\" for a new one.)"
+msgstr ""
+"3. <b>请立即将客户端 ID 和客户端密钥复制到下方的两个字段中：</b>Google 只会显"
+"示一次密钥。（如果丢失，请在 Google Cloud 中打开该客户端，点击“添加密钥”以获"
+"取新密钥。）"
+
+#: ../contents/ui/config/ConfigGoogleCalendar.qml
+msgid ""
+"4. Open <a href=\"%1\">API Library</a> and enable the <b>Google Calendar "
+"API</b> and <b>Google Tasks API</b> for that project."
+msgstr ""
+"4. 打开 <a href=\"%1\">API 库</a>，为该项目启用 <b>Google Calendar API</b> "
+"和 <b>Google Tasks API</b>。"
+
+#: ../contents/ui/config/ConfigGoogleCalendar.qml
+msgid ""
+"That's all: no publishing or review, and the login doesn't expire. When you "
+"log in, tick every box on Google's permissions page."
+msgstr ""
+"就这些：无需发布或审核，登录也不会过期。登录时，请在 Google 的权限页面上勾选"
+"所有复选框。"
+
+#: ../contents/ui/config/ConfigGoogleCalendar.qml
+msgid ""
+"Need other Google accounts to use the same client? Set up an External app "
+"instead"
+msgstr "需要让其他 Google 账户使用同一个客户端？请改为设置外部应用"
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid ""
@@ -619,16 +665,16 @@ msgstr ""
 msgid ""
 "3. On the \"Branding\" tab, fill in <b>Application home page</b> and "
 "<b>Application privacy policy link</b>, and add that site's domain under "
-"<b>Authorized domains</b>. Google won't let you publish the app without "
-"them. Any page you control works, eg. this widget's GitHub page (https://"
-"github.com/Natetronn/plasma-event-calendar) with github.com as the domain. "
-"Leave the logo empty, since a logo makes Google require a review. Click Save."
+"<b>Authorized domains</b>: Google requires them for a published app. Any "
+"page you control works, eg. this widget's GitHub page (https://github.com/"
+"Natetronn/plasma-event-calendar) with github.com as the domain. Leave the "
+"logo empty, since a logo makes Google require a review. Click Save."
 msgstr ""
 "3. 在“品牌塑造”选项卡中，填写<b>应用首页</b>和<b>应用隐私权政策链接</b>，并将"
-"该网站的域名添加到<b>已获授权的网域</b>中。没有这些内容，Google 不允许您发布"
-"应用。任何由您控制的页面都可以，例如本小部件的 GitHub 页面 (https://"
-"github.com/Natetronn/plasma-event-calendar)，域名为 github.com。请将徽标留"
-"空，因为添加徽标会导致 Google 要求审核。点击“保存”。"
+"该网站的域名添加到<b>已获授权的网域</b>中：Google 要求已发布的应用提供这些内"
+"容。任何由您控制的页面都可以，例如本小部件的 GitHub 页面 (https://github.com/"
+"Natetronn/plasma-event-calendar)，域名为 github.com。请将徽标留空，因为添加徽"
+"标会导致 Google 要求审核。点击“保存”。"
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid ""
@@ -638,13 +684,14 @@ msgid ""
 "have to log in again every week. Personal use needs no review from Google, "
 "even though the confirm dialog mentions verification. When you log in, "
 "Google warns that the app isn't verified; click \"Advanced\" and then \"Go "
-"to (your app name)\" to continue."
+"to (your app name)\" to continue. An unverified app can be used by up to 100 "
+"Google accounts."
 msgstr ""
 "4. <b>重要：</b>在“受众群体”选项卡中，点击<b>发布应用</b>并确认，使发布状态变"
 "为“正式版”。不要停留在“测试”状态：Google 会使处于测试状态的应用的登录在 7 天"
 "后过期，您将不得不每周重新登录。个人使用无需 Google 审核，即使确认对话框中提"
 "到了验证。登录时，Google 会警告该应用未经验证；请点击“高级”，然后点击“前往"
-"（您的应用名称）”以继续。"
+"（您的应用名称）”以继续。未经验证的应用最多可供 100 个 Google 账户使用。"
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid ""
@@ -667,9 +714,11 @@ msgstr ""
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid ""
-"7. Copy the Client ID and Client Secret it shows you into the two fields "
-"below."
-msgstr "7. 将显示的客户端 ID 和客户端密钥复制到下方的两个字段中。"
+"7. Copy the Client ID and Client Secret into the two fields below right "
+"away: Google shows the secret only once."
+msgstr ""
+"7. 请立即将客户端 ID 和客户端密钥复制到下方的两个字段中：Google 只会显示一次"
+"密钥。"
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid "Client ID:"
@@ -682,6 +731,10 @@ msgstr "例如：1234567890-abc...xyz.apps.googleusercontent.com"
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid "Client Secret:"
 msgstr "客户端密钥："
+
+#: ../contents/ui/config/ConfigGoogleCalendar.qml
+msgid "Saved in the system keyring"
+msgstr "已保存在系统密钥环中"
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid "Eg: GOCSPX-..."
@@ -943,27 +996,77 @@ msgid "Outline weather icons (easier to see on busy wallpapers)"
 msgstr "为天气图标添加轮廓（在复杂的壁纸上更容易看清）"
 
 #: ../contents/ui/config/GoogleLoginManager.qml
+msgid "Could not run the Google login script (%1). It needs python3."
+msgstr "无法运行 Google 登录脚本（%1）。需要 python3。"
+
+#: ../contents/ui/config/GoogleLoginManager.qml
 msgid "Google login was cancelled."
 msgstr "Google 登录已取消。"
 
 #: ../contents/ui/config/GoogleLoginManager.qml
 msgid ""
-"Could not start the local login listener (port %1 is already in use). Close "
-"whatever's using it and try again."
+"This login client was made in Personal mode, so only the Google account that "
+"created it can log in. Log in with that account, or create a client while "
+"signed in as the account you want to use."
 msgstr ""
-"无法启动本地登录监听器（端口 %1 已被占用）。请关闭占用它的程序，然后重试。"
+"此登录客户端是在个人模式下创建的，因此只有创建它的 Google 账户才能登录。请使"
+"用该账户登录，或者在登录您要使用的账户后创建客户端。"
 
 #: ../contents/ui/config/GoogleLoginManager.qml
 msgid "Google login timed out. Please try again."
 msgstr "Google 登录超时。请重试。"
 
 #: ../contents/ui/config/GoogleLoginManager.qml
+msgid ""
+"Paste the Client Secret again: the one saved in the system keyring is for a "
+"different Client ID."
+msgstr "请重新粘贴客户端密钥：系统密钥环中保存的密钥属于另一个客户端 ID。"
+
+#: ../contents/ui/config/GoogleLoginManager.qml
+msgid "view and edit events"
+msgstr "查看和编辑事件"
+
+#: ../contents/ui/config/GoogleLoginManager.qml
+msgid "see your list of calendars"
+msgstr "查看您的日历列表"
+
+#: ../contents/ui/config/GoogleLoginManager.qml
+msgid "Google Tasks"
+msgstr "Google Tasks"
+
+#: ../contents/ui/config/GoogleLoginManager.qml
+msgid ""
+"Google didn't give the widget access to: %1. Login again and tick every box "
+"on Google's permissions page."
+msgstr ""
+"Google 未授予小部件以下访问权限：%1。请重新登录，并在 Google 的权限页面上勾选"
+"所有复选框。"
+
+#: ../contents/ui/config/GoogleLoginManager.qml
+msgid "Google didn't return a lasting login. Please try again."
+msgstr "Google 未返回长期有效的登录。请重试。"
+
+#: ../contents/ui/config/GoogleLoginManager.qml
+msgid "Could not connect to Google: %1"
+msgstr "无法连接到 Google：%1"
+
+#: ../contents/ui/config/GoogleLoginManager.qml
+msgid "Google refused the login: %1. Check the Client ID and Client Secret."
+msgstr "Google 拒绝了登录：%1。请检查客户端 ID 和客户端密钥。"
+
+#: ../contents/ui/config/GoogleLoginManager.qml
 msgid "Google login failed: %1"
 msgstr "Google 登录失败：%1"
 
 #: ../contents/ui/config/GoogleLoginManager.qml
-msgid "Google login failed: unexpected response from the local login listener."
-msgstr "Google 登录失败：本地登录监听器返回了意外的响应。"
+msgid "Google login failed: unexpected response from the login script."
+msgstr "Google 登录失败：登录脚本返回了意外的响应。"
+
+#: ../contents/ui/config/GoogleLoginManager.qml
+msgid ""
+"Logged out here, but the login could not be removed from the system keyring: "
+"%1"
+msgstr "已在此处注销，但无法从系统密钥环中删除登录信息：%1"
 
 #: ../contents/ui/config/OpenWeatherMapCityDialog.qml
 #: ../contents/ui/config/WeatherCanadaCityDialog.qml
@@ -999,6 +1102,12 @@ msgstr "城市网页"
 #: ../contents/ui/config/WeatherCanadaCityDialog.qml
 msgid "Open Link"
 msgstr "打开链接"
+
+#: ../contents/ui/DailyLine.qml ../contents/ui/HourlyStrip.qml
+#: ../contents/ui/NextEventCard.qml
+msgctxt "label before the wind speed and direction"
+msgid "Wind: %1"
+msgstr "风: %1"
 
 #: ../contents/ui/DateTimeSelector.qml
 msgctxt "event editor date format"
@@ -1059,11 +1168,6 @@ msgctxt "the current hour in the forecast"
 msgid "Now"
 msgstr "现在"
 
-#: ../contents/ui/HourlyStrip.qml ../contents/ui/NextEventCard.qml
-msgctxt "label before the wind speed and direction"
-msgid "Wind: %1"
-msgstr "风: %1"
-
 #: ../contents/ui/HourlyStrip.qml
 msgctxt "label before the rain amount"
 msgid "Rain: %1"
@@ -1089,6 +1193,47 @@ msgstr "声音文件 (%1)"
 #: ../contents/ui/lib/ConfigSound.qml
 msgid "All files (%1)"
 msgstr "所有文件 (%1)"
+
+#: ../contents/ui/lib/GoogleAuth.qml
+msgid ""
+"The Google login is kept in the system keyring, which needs the secret-tool "
+"command. Install it (package libsecret-tools on Debian and Ubuntu, libsecret "
+"on most other distributions), then try again."
+msgstr ""
+"Google 登录保存在系统密钥环中，这需要 secret-tool 命令。请安装它（在 Debian "
+"和 Ubuntu 上为 libsecret-tools 软件包，在大多数其他发行版上为 libsecret），然"
+"后重试。"
+
+#: ../contents/ui/lib/GoogleAuth.qml
+msgid "Could not use the system keyring (KWallet) for the Google login: %1"
+msgstr "无法为 Google 登录使用系统密钥环（KWallet）：%1"
+
+#: ../contents/ui/lib/GoogleAuth.qml
+msgid ""
+"The %1 is turned off in your Google Cloud project. Open API Library in "
+"Google Cloud (step 4 of the setup steps on the Google Calendar settings "
+"page), enable the Google Calendar API and the Google Tasks API, then wait a "
+"few minutes and try again."
+msgstr ""
+"您的 Google Cloud 项目中已关闭 %1。请在 Google Cloud 中打开 API 库（Google "
+"Calendar 设置页面上设置步骤的第 4 步），启用 Google Calendar API 和 Google "
+"Tasks API，然后等待几分钟再重试。"
+
+#: ../contents/ui/lib/GoogleAuth.qml
+msgid ""
+"Your Google login has expired. Open the widget's settings → Google Calendar, "
+"then logout and login again."
+msgstr ""
+"您的 Google 登录已过期。请打开小部件设置 → Google Calendar，然后注销并重新登"
+"录。"
+
+#: ../contents/ui/lib/GoogleAuth.qml
+msgid "Could not connect to Google. Will try again soon."
+msgstr "无法连接到 Google。稍后将重试。"
+
+#: ../contents/ui/lib/GoogleAuth.qml
+msgid "Could not refresh the Google login (%1). Will try again soon."
+msgstr "无法刷新 Google 登录（%1）。稍后将重试。"
 
 #: ../contents/ui/LocaleFuncs.js
 msgctxt "event time on the hour (24 hour clock)"
@@ -1126,7 +1271,7 @@ msgid "%1h"
 msgstr "%1h"
 
 #: ../contents/ui/LocaleFuncs.js
-#, c-format
+#, no-c-format
 msgctxt "short form for %1 minutes"
 msgid "%1m"
 msgstr "%1m"
@@ -1155,6 +1300,14 @@ msgstr "%1 小时 %2 分钟"
 #: ../contents/ui/Logic.qml
 msgid "Weather API limit reached"
 msgstr "已达到天气 API 限制"
+
+#: ../contents/ui/Logic.qml
+msgid ""
+"The Google login is now kept in your system keyring, and asks Google for "
+"less access. Open the widget's settings → Google Calendar and login again."
+msgstr ""
+"Google 登录现在保存在您的系统密钥环中，并且向 Google 请求的权限更少。请打开小"
+"部件设置 → Google Calendar 并重新登录。"
 
 #: ../contents/ui/main.qml
 msgid "Copy to Clipboard"
@@ -1483,6 +1636,60 @@ msgstr "%1 in"
 msgctxt "rain amount in millimetres"
 msgid "%1 mm"
 msgstr "%1 毫米"
+
+#~ msgid "Could not refresh the Google login. Will try again soon."
+#~ msgstr "无法刷新 Google 登录。稍后将重试。"
+
+#~ msgid "Logged in. Your calendars sync automatically."
+#~ msgstr "已登录。您的日历将自动同步。"
+
+#~ msgid "Setup steps in Google Cloud (about 5 minutes)"
+#~ msgstr "在 Google Cloud 中的设置步骤（约 5 分钟）"
+
+#~ msgid ""
+#~ "3. On the \"Branding\" tab, fill in <b>Application home page</b> and "
+#~ "<b>Application privacy policy link</b>, and add that site's domain under "
+#~ "<b>Authorized domains</b>. Google won't let you publish the app without "
+#~ "them. Any page you control works, eg. this widget's GitHub page (https://"
+#~ "github.com/Natetronn/plasma-event-calendar) with github.com as the "
+#~ "domain. Leave the logo empty, since a logo makes Google require a review. "
+#~ "Click Save."
+#~ msgstr ""
+#~ "3. 在“品牌塑造”选项卡中，填写<b>应用首页</b>和<b>应用隐私权政策链接</b>，"
+#~ "并将该网站的域名添加到<b>已获授权的网域</b>中。没有这些内容，Google 不允许"
+#~ "您发布应用。任何由您控制的页面都可以，例如本小部件的 GitHub 页面 (https://"
+#~ "github.com/Natetronn/plasma-event-calendar)，域名为 github.com。请将徽标留"
+#~ "空，因为添加徽标会导致 Google 要求审核。点击“保存”。"
+
+#~ msgid ""
+#~ "4. <b>Important:</b> on the \"Audience\" tab, click <b>Publish app</b> "
+#~ "and confirm, so the publishing status is \"In production\". Don't leave "
+#~ "it in \"Testing\": Google expires a Testing app's logins after 7 days, so "
+#~ "you'd have to log in again every week. Personal use needs no review from "
+#~ "Google, even though the confirm dialog mentions verification. When you "
+#~ "log in, Google warns that the app isn't verified; click \"Advanced\" and "
+#~ "then \"Go to (your app name)\" to continue."
+#~ msgstr ""
+#~ "4. <b>重要：</b>在“受众群体”选项卡中，点击<b>发布应用</b>并确认，使发布状"
+#~ "态变为“正式版”。不要停留在“测试”状态：Google 会使处于测试状态的应用的登录"
+#~ "在 7 天后过期，您将不得不每周重新登录。个人使用无需 Google 审核，即使确认"
+#~ "对话框中提到了验证。登录时，Google 会警告该应用未经验证；请点击“高级”，然"
+#~ "后点击“前往（您的应用名称）”以继续。"
+
+#~ msgid ""
+#~ "7. Copy the Client ID and Client Secret it shows you into the two fields "
+#~ "below."
+#~ msgstr "7. 将显示的客户端 ID 和客户端密钥复制到下方的两个字段中。"
+
+#~ msgid ""
+#~ "Could not start the local login listener (port %1 is already in use). "
+#~ "Close whatever's using it and try again."
+#~ msgstr ""
+#~ "无法启动本地登录监听器（端口 %1 已被占用）。请关闭占用它的程序，然后重试。"
+
+#~ msgid ""
+#~ "Google login failed: unexpected response from the local login listener."
+#~ msgstr "Google 登录失败：本地登录监听器返回了意外的响应。"
 
 #~ msgid ""
 #~ "Plasmoid for a calendar+agenda with weather that syncs to Google Calendar."

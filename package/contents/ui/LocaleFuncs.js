@@ -91,6 +91,8 @@ function durationShortFormat(nSeconds) {
 	}
 	var minutes = Math.floor(getMinutes(t))
 	if (minutes > 0) {
+		// "%1m" looks like a C format to xgettext, but translations such as "%1 dk" aren't.
+		// xgettext:no-c-format
 		str += i18nc("short form for %1 minutes", "%1m", minutes)
 	}
 	var seconds = Math.floor(getSeconds(t))
