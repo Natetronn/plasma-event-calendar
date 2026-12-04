@@ -150,7 +150,7 @@ PopupBase {
 
 				PlasmaComponents3.ToolButton {
 					icon.name: "list-add"
-					text: (popup.eventModel ? popup.eventModel.newItemText : i18n("New event"))
+					text: (popup.eventModel ? popup.eventModel.newItemText : i18n("New Event"))
 					enabled: (!!popup.eventModel && popup.eventModel.canAddItems)
 					onClicked: agendaView.openNewEventForm(monthGrid.currentDate)
 				}

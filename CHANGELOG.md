@@ -2,10 +2,11 @@
 
 ## v1.2.2 - Dec 4 2026
 
-* The add button now matches what you can add: "New event", "New task" or "New event or task",
+* The add button now matches what you can add: "New Event", "New Task" or "New Event or Task",
   depending on which Google calendars and task lists are ticked in the settings. It is greyed
   out when nothing that can be written to is ticked.
-* The new event form only offers the calendars and task lists that are ticked in the settings.
+* The new event form only offers the calendars and task lists that are ticked in the settings,
+  and each choice says what it creates: "Event in Family", "Task in My Tasks", and so on.
 * A new task gets the day you picked as its due date, instead of having no date.
 * With a task list picked, the title box says "Task title" instead of an event example.
 * Portuguese (Portugal): the "Tasks" checkbox label was mistranslated.

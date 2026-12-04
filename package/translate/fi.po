@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: eventcalendar\n"
 "Report-Msgid-Bugs-To: https://github.com/Natetronn/plasma-event-calendar\n"
-"POT-Creation-Date: 2026-12-04 00:34-0800\n"
+"POT-Creation-Date: 2026-12-04 00:39-0800\n"
 "PO-Revision-Date: 2022-03-21 23:40+ZONE\n"
 "Last-Translator: Ilpo Kantonen <ilpo@iki.fi>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -267,6 +267,16 @@ msgstr "(Ei otsikkoa)"
 #: ../contents/ui/CalendarSelector.qml
 msgid "[No Calendars]"
 msgstr "[Ei kalentereja]"
+
+#: ../contents/ui/CalendarSelector.qml
+msgctxt "calendar picker: create a task in the task list %1"
+msgid "Task in %1"
+msgstr "Tehtävä: %1"
+
+#: ../contents/ui/CalendarSelector.qml
+msgctxt "calendar picker: create an event in the calendar %1"
+msgid "Event in %1"
+msgstr "Tapahtuma: %1"
 
 #: ../contents/ui/calendars/GoogleApiSession.qml ../contents/ui/lib/GoogleAuth.qml ../contents/ui/Logic.qml
 msgid "Logged out of Google. Please login again."
@@ -1010,15 +1020,15 @@ msgid "Add due date"
 msgstr "Lisää eräpäivä"
 
 #: ../contents/ui/EventModel.qml
-msgid "New event or task"
+msgid "New Event or Task"
 msgstr "Uusi tapahtuma tai tehtävä"
 
 #: ../contents/ui/EventModel.qml
-msgid "New task"
+msgid "New Task"
 msgstr "Uusi tehtävä"
 
 #: ../contents/ui/EventModel.qml ../contents/ui/PopupCompact.qml ../contents/ui/PopupStandard.qml ../contents/ui/PopupToday.qml
-msgid "New event"
+msgid "New Event"
 msgstr "Uusi tapahtuma"
 
 #: ../contents/ui/ForecastRow.qml

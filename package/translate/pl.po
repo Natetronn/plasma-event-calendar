@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: eventcalendar\n"
 "Report-Msgid-Bugs-To: https://github.com/Natetronn/plasma-event-calendar\n"
-"POT-Creation-Date: 2026-12-04 00:34-0800\n"
+"POT-Creation-Date: 2026-12-04 00:39-0800\n"
 "PO-Revision-Date: 2018-09-03 HO:MI+ZONE\n"
 "Last-Translator: Jakub Starzyk <jstarzyk98@gmail.com>\n"
 "Language-Team: Jakub Starzyk <jstarzyk98@gmail.com>\n"
@@ -265,6 +265,16 @@ msgstr "(Brak tytułu)"
 #: ../contents/ui/CalendarSelector.qml
 msgid "[No Calendars]"
 msgstr "[Brak kalendarzy]"
+
+#: ../contents/ui/CalendarSelector.qml
+msgctxt "calendar picker: create a task in the task list %1"
+msgid "Task in %1"
+msgstr "Zadanie w %1"
+
+#: ../contents/ui/CalendarSelector.qml
+msgctxt "calendar picker: create an event in the calendar %1"
+msgid "Event in %1"
+msgstr "Wydarzenie w %1"
 
 #: ../contents/ui/calendars/GoogleApiSession.qml ../contents/ui/lib/GoogleAuth.qml ../contents/ui/Logic.qml
 msgid "Logged out of Google. Please login again."
@@ -1008,15 +1018,15 @@ msgid "Add due date"
 msgstr "Dodaj termin"
 
 #: ../contents/ui/EventModel.qml
-msgid "New event or task"
+msgid "New Event or Task"
 msgstr "Nowe wydarzenie lub zadanie"
 
 #: ../contents/ui/EventModel.qml
-msgid "New task"
+msgid "New Task"
 msgstr "Nowe zadanie"
 
 #: ../contents/ui/EventModel.qml ../contents/ui/PopupCompact.qml ../contents/ui/PopupStandard.qml ../contents/ui/PopupToday.qml
-msgid "New event"
+msgid "New Event"
 msgstr "Nowe wydarzenie"
 
 #: ../contents/ui/ForecastRow.qml

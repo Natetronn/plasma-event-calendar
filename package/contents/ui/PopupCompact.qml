@@ -193,7 +193,7 @@ PopupBase {
 			PlasmaComponents3.Button {
 				readonly property bool onClock: popup.currentTab === 2
 				icon.name: onClock ? clockPage.footerIcon : "list-add"
-				text: onClock ? clockPage.footerText : (popup.eventModel ? popup.eventModel.newItemText : i18n("New event"))
+				text: onClock ? clockPage.footerText : (popup.eventModel ? popup.eventModel.newItemText : i18n("New Event"))
 				enabled: onClock || (!!popup.eventModel && popup.eventModel.canAddItems)
 				onClicked: {
 					if (onClock) {

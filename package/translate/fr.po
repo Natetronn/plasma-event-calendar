@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: eventcalendar\n"
 "Report-Msgid-Bugs-To: https://github.com/Natetronn/plasma-event-calendar\n"
-"POT-Creation-Date: 2026-12-04 00:34-0800\n"
+"POT-Creation-Date: 2026-12-04 00:39-0800\n"
 "PO-Revision-Date: 2019-10-30 13:29+0900\n"
 "Last-Translator: Mathieu Provençal <mth.provencal@gmail.com>\n"
 "Language-Team: French <LL@li.org>\n"
@@ -274,6 +274,16 @@ msgstr "(Aucun titre)"
 #: ../contents/ui/CalendarSelector.qml
 msgid "[No Calendars]"
 msgstr "[Aucun calendrier]"
+
+#: ../contents/ui/CalendarSelector.qml
+msgctxt "calendar picker: create a task in the task list %1"
+msgid "Task in %1"
+msgstr "Tâche dans %1"
+
+#: ../contents/ui/CalendarSelector.qml
+msgctxt "calendar picker: create an event in the calendar %1"
+msgid "Event in %1"
+msgstr "Événement dans %1"
 
 #: ../contents/ui/calendars/GoogleApiSession.qml
 #: ../contents/ui/lib/GoogleAuth.qml ../contents/ui/Logic.qml
@@ -1195,16 +1205,16 @@ msgid "Add due date"
 msgstr "Ajouter une échéance"
 
 #: ../contents/ui/EventModel.qml
-msgid "New event or task"
+msgid "New Event or Task"
 msgstr "Nouvel événement ou tâche"
 
 #: ../contents/ui/EventModel.qml
-msgid "New task"
+msgid "New Task"
 msgstr "Nouvelle tâche"
 
 #: ../contents/ui/EventModel.qml ../contents/ui/PopupCompact.qml
 #: ../contents/ui/PopupStandard.qml ../contents/ui/PopupToday.qml
-msgid "New event"
+msgid "New Event"
 msgstr "Nouvel événement"
 
 #: ../contents/ui/ForecastRow.qml
