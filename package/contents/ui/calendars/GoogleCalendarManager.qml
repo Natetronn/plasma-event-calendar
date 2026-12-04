@@ -597,6 +597,7 @@ CalendarManager {
 			return Object.assign({}, calendar, {
 				isTasklist: false,
 				summary: labels[calendar.id] || calendar.summaryOverride || calendar.summary,
+				hasLabel: !!labels[calendar.id],
 			})
 		})
 	}

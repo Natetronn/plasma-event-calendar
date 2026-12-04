@@ -73,26 +73,6 @@ Item {
 	}
 	property alias tasklistIdList: m_tasklistIdList.value
 
-	// Names given to calendars and task lists on the settings page: {id: name}. Kept after
-	// logout, like the colours a user picks, since they're only names.
-	property var m_googleLabels: ConfigSerializedString {
-		id: m_googleLabels
-		configKey: 'googleLabels'
-		defaultValue: ({})
-	}
-	property alias googleLabels: m_googleLabels.value
-
-	// label '' goes back to Google's name.
-	function setGoogleLabel(id, label) {
-		var labels = Object.assign({}, googleLabels)
-		if (label) {
-			labels[id] = label
-		} else {
-			delete labels[id]
-		}
-		googleLabels = labels
-	}
-
 
 	//--- Signals
 	signal newAccessToken()

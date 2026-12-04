@@ -6,11 +6,14 @@
   depending on which Google calendars and task lists are ticked in the settings. It is greyed
   out when nothing that can be written to is ticked.
 * The new event form only offers the calendars and task lists that are ticked in the settings,
-  and each choice says what it creates: "Event in Family", "Task in My Tasks", and so on.
+  and each choice says what it creates: "Event in Family", "Task in My Tasks", and so on (or
+  the name you gave it, below).
 * Google calendars and task lists can be renamed for the widget: the rename button next to each
   one in the Google Calendar settings. For example "Personal" instead of your email address.
   The name is only used by the widget; Google keeps its own. A calendar you subscribe to and
   renamed in Google Calendar now shows that name too.
+* Ticking calendars and task lists in the Google Calendar settings now waits for Apply or OK,
+  like every other setting, and Cancel drops the change. They used to be saved at once.
 * A new task gets the day you picked as its due date, instead of having no date.
 * With a task list picked, the title box says "Task title" instead of an event example.
 * Portuguese (Portugal): the "Tasks" checkbox label was mistranslated.

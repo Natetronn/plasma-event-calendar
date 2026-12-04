@@ -7,6 +7,7 @@ import org.kde.plasma.plasmoid
 import ".."
 import "../lib"
 import "../lib/Requests.js" as Requests
+import "../Shared.js" as Shared
 
 ConfigPage {
 	id: page
@@ -37,12 +38,33 @@ ConfigPage {
 	readonly property bool secretSaved: !!page.cfgGet('latestClientId') && page.cfgGet('latestClientId') === googleLoginManager.savedClientId
 	readonly property bool canLogin: googleLoginManager.canLogin(page.cfgGet('latestClientId'), page.cfgGet('latestClientSecret'))
 
+	// Which calendars and task lists are ticked, and the names given to them, wait for Apply like
+	// the rest of the settings (Cancel drops them). Login and logout save at once.
+	function pendingIdList(key) {
+		var value = page.cfgGet(key)
+		return value ? value.split(',') : []
+	}
+	function pendingLabels() {
+		return Shared.parseGoogleLabels(page.cfgGet('googleLabels'))
+	}
+	// label '' goes back to Google's name.
+	function setLabel(id, label) {
+		var labels = pendingLabels()
+		if (label) {
+			labels[id] = label
+		} else {
+			delete labels[id]
+		}
+		page.cfgSet('googleLabels', Object.keys(labels).length > 0 ? Shared.base64Encode(JSON.stringify(labels)) : '')
+	}
+
 	GoogleLoginManager {
 		id: googleLoginManager
 
 		onCalendarListChanged: {
 			calendarsModel.clear()
-			var labels = googleLabels || {}
+			var labels = page.pendingLabels()
+			var calendarIdList = page.pendingIdList('calendarIdList')
 			var rows = calendarList.map(function(item) {
 				var isPrimary = item.primary === true
 				// Google's name: the one the user gave a calendar they subscribe to, else its own.
@@ -61,12 +83,12 @@ ConfigPage {
 			sortArr(rows, "name").forEach(function(row) {
 				calendarsModel.append(row)
 			})
-			calendarsModel.calendarsShownChanged()
 		}
 
 		onTasklistListChanged: {
 			tasklistsModel.clear()
-			var labels = googleLabels || {}
+			var labels = page.pendingLabels()
+			var tasklistIdList = page.pendingIdList('tasklistIdList')
 			var rows = tasklistList.map(function(item) {
 				return {
 					tasklistId: item.id,
@@ -84,7 +106,6 @@ ConfigPage {
 			sortArr(rows, "name").forEach(function(row) {
 				tasklistsModel.append(row)
 			})
-			tasklistsModel.tasklistsShownChanged()
 		}
 
 		onError: function(err) { messageWidget.err(err) }
@@ -131,6 +152,12 @@ ConfigPage {
 			onClicked: {
 				googleLoginManager.logout()
 				calendarsModel.clear()
+				tasklistsModel.clear()
+				// Logout cleared the ticks; don't let Apply bring back ones still waiting.
+				var pending = Object.assign({}, page.cfgPending)
+				delete pending.calendarIdList
+				delete pending.tasklistIdList
+				page.cfgPending = pending
 			}
 		}
 		MessageWidget {
@@ -331,7 +358,7 @@ ConfigPage {
 						calendarIdList.push(item.calendarId)
 					}
 				}
-				googleLoginManager.calendarIdList = calendarIdList
+				page.cfgSet('calendarIdList', calendarIdList.join(','))
 			}
 		}
 
@@ -353,7 +380,7 @@ ConfigPage {
 					}
 					onRenamed: function(label) {
 						calendarsModel.setProperty(index, 'name', label || model.googleName)
-						googleLoginManager.setGoogleLabel(model.calendarId, label)
+						page.setLabel(model.calendarId, label)
 					}
 				}
 			}
@@ -402,7 +429,7 @@ ConfigPage {
 						tasklistIdList.push(item.tasklistId)
 					}
 				}
-				googleLoginManager.tasklistIdList = tasklistIdList
+				page.cfgSet('tasklistIdList', tasklistIdList.join(','))
 			}
 		}
 
@@ -424,7 +451,7 @@ ConfigPage {
 					}
 					onRenamed: function(label) {
 						tasklistsModel.setProperty(index, 'name', label || model.googleName)
-						googleLoginManager.setGoogleLabel(model.tasklistId, label)
+						page.setLabel(model.tasklistId, label)
 					}
 				}
 			}

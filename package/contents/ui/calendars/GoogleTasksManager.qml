@@ -99,6 +99,7 @@ CalendarManager {
 			return {
 				id: tasklist.id,
 				summary: labels[tasklist.id] || tasklist.title,
+				hasLabel: !!labels[tasklist.id],
 				backgroundColor: Kirigami.Theme.highlightColor.toString(),
 				accessRole: 'owner',
 				isTasklist: true,

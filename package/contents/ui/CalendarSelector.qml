@@ -28,9 +28,11 @@ PlasmaComponents3.ComboBox {
 			if (canEditCalendar || isSelected) {
 				list.push({
 					'calendarId': calendar.id,
-					// Say what gets created: a calendar's name (often an email address) alone
-					// doesn't tell an event from a task.
-					'text': calendar.isTasklist
+					// Say what gets created: Google's name for a calendar (often an email address)
+					// doesn't tell an event from a task. A name given in the settings is shown
+					// as it is: the user chose it, and "Event in Event" would read oddly.
+					'text': calendar.hasLabel ? calendar.summary
+						: calendar.isTasklist
 						? i18nc("calendar picker: create a task in the task list %1", "Task in %1", calendar.summary)
 						: i18nc("calendar picker: create an event in the calendar %1", "Event in %1", calendar.summary),
 					'backgroundColor': calendar.backgroundColor,
