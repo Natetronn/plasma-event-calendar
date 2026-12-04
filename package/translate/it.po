@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: eventcalendar\n"
 "Report-Msgid-Bugs-To: https://github.com/Natetronn/plasma-event-calendar\n"
-"POT-Creation-Date: 2026-12-04 00:11-0800\n"
+"POT-Creation-Date: 2026-12-04 00:34-0800\n"
 "PO-Revision-Date: 2020-11-12 19:45+0100\n"
 "Last-Translator: Guido Mazzone <guido.mazzone93@outlook.it>\n"
 "Language-Team: Italian <guido.mazzone93@outlook.it>\n"
@@ -1006,6 +1006,18 @@ msgstr "&Cancella"
 msgid "Add due date"
 msgstr "Aggiungi data scadenza"
 
+#: ../contents/ui/EventModel.qml
+msgid "New event or task"
+msgstr "Nuovo evento o attività"
+
+#: ../contents/ui/EventModel.qml
+msgid "New task"
+msgstr "Nuova attività"
+
+#: ../contents/ui/EventModel.qml ../contents/ui/PopupCompact.qml ../contents/ui/PopupStandard.qml ../contents/ui/PopupToday.qml
+msgid "New event"
+msgstr "Nuovo evento"
+
 #: ../contents/ui/ForecastRow.qml
 msgid "<b>Morning:</b> %1°"
 msgstr "<b>Mattina:</b> %1°"
@@ -1176,6 +1188,10 @@ msgid "Next month"
 msgstr "Mese successivo"
 
 #: ../contents/ui/NewEventForm.qml
+msgid "Task title"
+msgstr "Titolo attività"
+
+#: ../contents/ui/NewEventForm.qml
 msgid "Eg: 9am-5pm Work"
 msgstr "Es: 9am-5pm Lavoro"
 
@@ -1265,10 +1281,6 @@ msgstr "Torna a una nuova sessione di concentrazione"
 #: ../contents/ui/PopupCompact.qml ../contents/ui/PopupStandard.qml ../contents/ui/PopupToday.qml
 msgid "Keep Open"
 msgstr "Mantieni aperto"
-
-#: ../contents/ui/PopupCompact.qml ../contents/ui/PopupStandard.qml ../contents/ui/PopupToday.qml
-msgid "New event"
-msgstr "Nuovo evento"
 
 #: ../contents/ui/PopupToday.qml
 msgctxt "today's date in the header"

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: eventcalendar\n"
 "Report-Msgid-Bugs-To: https://github.com/Natetronn/plasma-event-calendar\n"
-"POT-Creation-Date: 2026-12-04 00:11-0800\n"
+"POT-Creation-Date: 2026-12-04 00:34-0800\n"
 "PO-Revision-Date: 2022-04-05 13:49+0200\n"
 "Last-Translator: Heimen Stoffels <vistausss@fastmail.com>\n"
 "Language-Team: Dutch <>\n"
@@ -1189,6 +1189,19 @@ msgstr "&Annuleren"
 msgid "Add due date"
 msgstr "Einddatum toevoegen"
 
+#: ../contents/ui/EventModel.qml
+msgid "New event or task"
+msgstr "Nieuwe afspraak of taak"
+
+#: ../contents/ui/EventModel.qml
+msgid "New task"
+msgstr "Nieuwe taak"
+
+#: ../contents/ui/EventModel.qml ../contents/ui/PopupCompact.qml
+#: ../contents/ui/PopupStandard.qml ../contents/ui/PopupToday.qml
+msgid "New event"
+msgstr "Nieuwe afspraak"
+
 #: ../contents/ui/ForecastRow.qml
 msgid "<b>Morning:</b> %1°"
 msgstr "<b>Ochtend:</b> %1°"
@@ -1388,6 +1401,10 @@ msgid "Next month"
 msgstr "Volgende maand"
 
 #: ../contents/ui/NewEventForm.qml
+msgid "Task title"
+msgstr "Titel van de taak"
+
+#: ../contents/ui/NewEventForm.qml
 msgid "Eg: 9am-5pm Work"
 msgstr "Bijv.: 9-17: werk"
 
@@ -1478,11 +1495,6 @@ msgstr "Terug naar een nieuwe focussessie"
 #: ../contents/ui/PopupToday.qml
 msgid "Keep Open"
 msgstr "Open houden"
-
-#: ../contents/ui/PopupCompact.qml ../contents/ui/PopupStandard.qml
-#: ../contents/ui/PopupToday.qml
-msgid "New event"
-msgstr "Nieuwe afspraak"
 
 #: ../contents/ui/PopupToday.qml
 msgctxt "today's date in the header"

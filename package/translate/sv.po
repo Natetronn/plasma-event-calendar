@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: eventcalendar\n"
 "Report-Msgid-Bugs-To: https://github.com/Natetronn/plasma-event-calendar\n"
-"POT-Creation-Date: 2026-12-04 00:11-0800\n"
+"POT-Creation-Date: 2026-12-04 00:34-0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Mathias <EMAIL@ADDRESS>\n"
 "Language-Team: Swedish <LL@li.org>\n"
@@ -1006,6 +1006,18 @@ msgstr "&Avbryt"
 msgid "Add due date"
 msgstr "Lägg till slutdatum"
 
+#: ../contents/ui/EventModel.qml
+msgid "New event or task"
+msgstr "Ny händelse eller uppgift"
+
+#: ../contents/ui/EventModel.qml
+msgid "New task"
+msgstr "Ny uppgift"
+
+#: ../contents/ui/EventModel.qml ../contents/ui/PopupCompact.qml ../contents/ui/PopupStandard.qml ../contents/ui/PopupToday.qml
+msgid "New event"
+msgstr "Ny händelse"
+
 #: ../contents/ui/ForecastRow.qml
 msgid "<b>Morning:</b> %1°"
 msgstr "<b>Morgon:</b> %1°"
@@ -1176,6 +1188,10 @@ msgid "Next month"
 msgstr "Nästa månad"
 
 #: ../contents/ui/NewEventForm.qml
+msgid "Task title"
+msgstr "Uppgiftens titel"
+
+#: ../contents/ui/NewEventForm.qml
 msgid "Eg: 9am-5pm Work"
 msgstr "T.ex 9.00-17.00 Arbete"
 
@@ -1265,10 +1281,6 @@ msgstr "Tillbaka till en ny fokussession"
 #: ../contents/ui/PopupCompact.qml ../contents/ui/PopupStandard.qml ../contents/ui/PopupToday.qml
 msgid "Keep Open"
 msgstr "Behåll öppen"
-
-#: ../contents/ui/PopupCompact.qml ../contents/ui/PopupStandard.qml ../contents/ui/PopupToday.qml
-msgid "New event"
-msgstr "Ny händelse"
 
 #: ../contents/ui/PopupToday.qml
 msgctxt "today's date in the header"

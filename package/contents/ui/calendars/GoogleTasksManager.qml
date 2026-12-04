@@ -23,6 +23,28 @@ CalendarManager {
 	property var session
 	readonly property var tasklistIdList: Plasmoid.configuration.tasklistIdList ? Plasmoid.configuration.tasklistIdList.split(',') : []
 
+	// The task lists ticked in the settings (while logged in, which needs the Tasks
+	// permission). Only these are offered when adding a task.
+	readonly property var checkedTasklistList: Plasmoid.configuration.googleLoggedIn
+		? checkedTasklists(Plasmoid.configuration.tasklistList, Plasmoid.configuration.tasklistIdList)
+		: []
+	readonly property bool canAddTasks: checkedTasklistList.length > 0
+
+	function checkedTasklists(tasklistListValue, tasklistIdListValue) {
+		if (!tasklistListValue || !tasklistIdListValue) {
+			return []
+		}
+		var ids = tasklistIdListValue.split(',')
+		try {
+			var tasklistList = JSON.parse(Shared.base64Decode(tasklistListValue)) || []
+		} catch (e) {
+			return []
+		}
+		return tasklistList.filter(function(tasklist) {
+			return ids.indexOf(tasklist.id) >= 0
+		})
+	}
+
 	onFetchAllCalendars: {
 		fetchGoogleAccountData()
 	}
@@ -72,23 +94,15 @@ CalendarManager {
 	//-------------------------
 	// CalendarManager
 	function getCalendarList() {
-		if (session.isSignedIn && Plasmoid.configuration.tasklistList) {
-			var tasklistList = JSON.parse(Shared.base64Decode(Plasmoid.configuration.tasklistList))
-			var calendarList = []
-			for (var i = 0; i < tasklistList.length; i++) {
-				var tasklist = tasklistList[i]
-				calendarList.push({
-					id: tasklist.id,
-					summary: tasklist.title,
-					backgroundColor: Kirigami.Theme.highlightColor.toString(),
-					accessRole: 'owner',
-					isTasklist: true,
-				})
+		return checkedTasklistList.map(function(tasklist) {
+			return {
+				id: tasklist.id,
+				summary: tasklist.title,
+				backgroundColor: Kirigami.Theme.highlightColor.toString(),
+				accessRole: 'owner',
+				isTasklist: true,
 			}
-			return calendarList
-		} else {
-			return []
-		}
+		})
 	}
 
 
@@ -335,7 +349,7 @@ CalendarManager {
 		if (session.isSignedIn) {
 			var eventText = text
 
-			var func = createEvent_run.bind(this, calendarId, eventText, function(err, data, xhr) {
+			var func = createEvent_run.bind(this, calendarId, eventText, date, function(err, data, xhr) {
 				if (err) {
 					createEvent_err(err, data, xhr)
 				} else {
@@ -347,12 +361,15 @@ CalendarManager {
 			session.transactionError('attempting to "create an event" without an access token set')
 		}
 	}
-	function createEvent_run(calendarId, eventText, callback) {
+	function createEvent_run(calendarId, eventText, date, callback) {
 		logger.debugJSON(calendarManagerId, 'createEvent_run', calendarId, eventText)
 		createGoogleTask({
 			accessToken: session.accessToken,
 			tasklistId: calendarId,
 			title: eventText,
+			// Due on the day the form was opened on. Google Tasks keeps only the date, written
+			// as midnight UTC; the local date, so the day doesn't shift east of UTC.
+			due: date ? Shared.localeDateString(date) + 'T00:00:00.000Z' : undefined,
 		}, callback)
 	}
 	function createEvent_done(calendarId, data) {
@@ -377,8 +394,9 @@ CalendarManager {
 		url += '/tasks'
 		var taskData = {
 			title: args.title,
-			// notes: args.notes,
-			// due: args.due,
+		}
+		if (args.due) {
+			taskData.due = args.due
 		}
 		Requests.postJSON({
 			url: url,

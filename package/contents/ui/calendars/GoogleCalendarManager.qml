@@ -15,6 +15,31 @@ CalendarManager {
 	property var session
 	readonly property var calendarIdList: Plasmoid.configuration.calendarIdList ? Plasmoid.configuration.calendarIdList.split(',') : []
 
+	// The calendars ticked in the settings (while logged in). Only these are shown, and only
+	// these are offered when adding an event. Arguments, not reads inside the function, so the
+	// binding updates when the settings change.
+	readonly property var checkedCalendarList: Plasmoid.configuration.googleLoggedIn
+		? checkedCalendars(Plasmoid.configuration.calendarList, Plasmoid.configuration.calendarIdList)
+		: []
+	readonly property bool canAddEvents: checkedCalendarList.some(function(calendar) {
+		return calendar.accessRole === 'writer' || calendar.accessRole === 'owner'
+	})
+
+	function checkedCalendars(calendarListValue, calendarIdListValue) {
+		if (!calendarListValue || !calendarIdListValue) {
+			return []
+		}
+		var ids = calendarIdListValue.split(',')
+		try {
+			var calendarList = JSON.parse(Shared.base64Decode(calendarListValue)) || []
+		} catch (e) {
+			return []
+		}
+		return calendarList.filter(function(calendar) {
+			return ids.indexOf(calendar.id) >= 0 || (calendar.primary && ids.indexOf('primary') >= 0)
+		})
+	}
+
 	onFetchAllCalendars: {
 		fetchGoogleAccountData()
 	}
@@ -565,16 +590,9 @@ CalendarManager {
 
 	//--- CalendarManager
 	function getCalendarList() {
-		if (session.isSignedIn && Plasmoid.configuration.calendarList) {
-			var calendarList = JSON.parse(Shared.base64Decode(Plasmoid.configuration.calendarList))
-			for (var i = 0; i < calendarList.length; i++) {
-				var calendar = calendarList[i]
-				calendar.isTasklist = false
-			}
-			return calendarList
-		} else {
-			return []
-		}
+		return checkedCalendarList.map(function(calendar) {
+			return Object.assign({}, calendar, { isTasklist: false })
+		})
 	}
 
 	function getCalendar(calendarId) {

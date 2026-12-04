@@ -189,11 +189,12 @@ PopupBase {
 			Layout.fillWidth: true
 			spacing: Kirigami.Units.smallSpacing
 
-			// "New event" on the agenda and month; "Add timer" / "New alarm" on the Clock tab.
+			// "New event" / "New task" on the agenda and month; "Add timer" / "New alarm" on the Clock tab.
 			PlasmaComponents3.Button {
 				readonly property bool onClock: popup.currentTab === 2
 				icon.name: onClock ? clockPage.footerIcon : "list-add"
-				text: onClock ? clockPage.footerText : i18n("New event")
+				text: onClock ? clockPage.footerText : (popup.eventModel ? popup.eventModel.newItemText : i18n("New event"))
+				enabled: onClock || (!!popup.eventModel && popup.eventModel.canAddItems)
 				onClicked: {
 					if (onClock) {
 						clockPage.footerAction()

@@ -10,6 +10,15 @@ CalendarManager {
 	property var calendarPluginMap: ({}) // Empty Map
 	property var eventsData: { "items": [] }
 
+	// What the "New …" button can add: events to a ticked, writable Google calendar, tasks to
+	// a ticked Google task list.
+	readonly property bool canAddEvents: googleCalendarManager.canAddEvents
+	readonly property bool canAddTasks: googleTasksManager.canAddTasks
+	readonly property bool canAddItems: canAddEvents || canAddTasks
+	readonly property string newItemText: canAddEvents && canAddTasks ? i18n("New event or task")
+		: canAddTasks ? i18n("New task")
+		: i18n("New event")
+
 	// True while the stored Google login is known to be expired/revoked.
 	readonly property bool googleLoginExpired: googleApiSession.loginExpired
 

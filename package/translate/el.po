@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: eventcalendar\n"
 "Report-Msgid-Bugs-To: https://github.com/Natetronn/plasma-event-calendar\n"
-"POT-Creation-Date: 2026-12-04 00:11-0800\n"
+"POT-Creation-Date: 2026-12-04 00:34-0800\n"
 "PO-Revision-Date: 2018-06-07 01:37+0300\n"
 "Last-Translator: Chris P <skylin@protonmail.com>\n"
 "Language-Team: Chris P <skylin@protonmail.com>\n"
@@ -1197,6 +1197,19 @@ msgstr "&Ακύρωση"
 msgid "Add due date"
 msgstr "Προσθήκη ημερομηνίας λήξης"
 
+#: ../contents/ui/EventModel.qml
+msgid "New event or task"
+msgstr "Νέο συμβάν ή εργασία"
+
+#: ../contents/ui/EventModel.qml
+msgid "New task"
+msgstr "Νέα εργασία"
+
+#: ../contents/ui/EventModel.qml ../contents/ui/PopupCompact.qml
+#: ../contents/ui/PopupStandard.qml ../contents/ui/PopupToday.qml
+msgid "New event"
+msgstr "Νέο συμβάν"
+
 #: ../contents/ui/ForecastRow.qml
 msgid "<b>Morning:</b> %1°"
 msgstr "<b>Πρωί:</b> %1°"
@@ -1396,6 +1409,10 @@ msgid "Next month"
 msgstr "Επόμενος μήνας"
 
 #: ../contents/ui/NewEventForm.qml
+msgid "Task title"
+msgstr "Τίτλος εργασίας"
+
+#: ../contents/ui/NewEventForm.qml
 msgid "Eg: 9am-5pm Work"
 msgstr "Πχ: 9πμ-5μμ Εργασία"
 
@@ -1486,11 +1503,6 @@ msgstr "Επιστροφή σε μια νέα συνεδρία εστίασης"
 #: ../contents/ui/PopupToday.qml
 msgid "Keep Open"
 msgstr "Να παραμένει ανοιχτό"
-
-#: ../contents/ui/PopupCompact.qml ../contents/ui/PopupStandard.qml
-#: ../contents/ui/PopupToday.qml
-msgid "New event"
-msgstr "Νέο συμβάν"
 
 #: ../contents/ui/PopupToday.qml
 msgctxt "today's date in the header"

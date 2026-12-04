@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: eventcalendar\n"
 "Report-Msgid-Bugs-To: https://github.com/Natetronn/plasma-event-calendar\n"
-"POT-Creation-Date: 2026-12-04 00:11-0800\n"
+"POT-Creation-Date: 2026-12-04 00:34-0800\n"
 "PO-Revision-Date: 2019-04-17 16:43+0800\n"
 "Last-Translator: Core小睿 <i@coreja.com>\n"
 "Language-Team: \n"
@@ -1143,6 +1143,19 @@ msgstr "取消"
 msgid "Add due date"
 msgstr "添加截止日期"
 
+#: ../contents/ui/EventModel.qml
+msgid "New event or task"
+msgstr "新建事件或任务"
+
+#: ../contents/ui/EventModel.qml
+msgid "New task"
+msgstr "新建任务"
+
+#: ../contents/ui/EventModel.qml ../contents/ui/PopupCompact.qml
+#: ../contents/ui/PopupStandard.qml ../contents/ui/PopupToday.qml
+msgid "New event"
+msgstr "新建事件"
+
 #: ../contents/ui/ForecastRow.qml
 msgid "<b>Morning:</b> %1°"
 msgstr "<b>早晨：</b>%1°"
@@ -1332,6 +1345,10 @@ msgid "Next month"
 msgstr "下个月"
 
 #: ../contents/ui/NewEventForm.qml
+msgid "Task title"
+msgstr "任务标题"
+
+#: ../contents/ui/NewEventForm.qml
 msgid "Eg: 9am-5pm Work"
 msgstr "例如：9am-5pm 工作"
 
@@ -1421,11 +1438,6 @@ msgstr "回到全新的专注时段"
 #: ../contents/ui/PopupToday.qml
 msgid "Keep Open"
 msgstr "保持打开"
-
-#: ../contents/ui/PopupCompact.qml ../contents/ui/PopupStandard.qml
-#: ../contents/ui/PopupToday.qml
-msgid "New event"
-msgstr "新建事件"
 
 #: ../contents/ui/PopupToday.qml
 msgctxt "today's date in the header"

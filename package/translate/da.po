@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: eventcalendar\n"
 "Report-Msgid-Bugs-To: https://github.com/Natetronn/plasma-event-calendar\n"
-"POT-Creation-Date: 2026-12-04 00:11-0800\n"
+"POT-Creation-Date: 2026-12-04 00:34-0800\n"
 "PO-Revision-Date: 2019-05-04 00:48-0400\n"
 "Last-Translator: Chris Darnell <chris@cedeel.com>\n"
 "Language-Team: Chris Darnell <chris@cedeel.com>\n"
@@ -1173,6 +1173,19 @@ msgstr "Annuler"
 msgid "Add due date"
 msgstr "Tilføj forfaldsdato"
 
+#: ../contents/ui/EventModel.qml
+msgid "New event or task"
+msgstr "Ny begivenhed eller opgave"
+
+#: ../contents/ui/EventModel.qml
+msgid "New task"
+msgstr "Ny opgave"
+
+#: ../contents/ui/EventModel.qml ../contents/ui/PopupCompact.qml
+#: ../contents/ui/PopupStandard.qml ../contents/ui/PopupToday.qml
+msgid "New event"
+msgstr "Ny begivenhed"
+
 #: ../contents/ui/ForecastRow.qml
 msgid "<b>Morning:</b> %1°"
 msgstr "<b>Morgen:</b> %1°"
@@ -1365,6 +1378,10 @@ msgid "Next month"
 msgstr "Næste måned"
 
 #: ../contents/ui/NewEventForm.qml
+msgid "Task title"
+msgstr "Opgavens titel"
+
+#: ../contents/ui/NewEventForm.qml
 msgid "Eg: 9am-5pm Work"
 msgstr "Fx.: 9-17 Arbejde"
 
@@ -1455,11 +1472,6 @@ msgstr "Tilbage til en ny fokussession"
 #: ../contents/ui/PopupToday.qml
 msgid "Keep Open"
 msgstr "Hold åben"
-
-#: ../contents/ui/PopupCompact.qml ../contents/ui/PopupStandard.qml
-#: ../contents/ui/PopupToday.qml
-msgid "New event"
-msgstr "Ny begivenhed"
 
 #: ../contents/ui/PopupToday.qml
 msgctxt "today's date in the header"

@@ -41,7 +41,7 @@ Loader {
 					PlasmaComponents3.TextField {
 						id: newEventText
 						Layout.fillWidth: true
-						placeholderText: i18n("Eg: 9am-5pm Work")
+						placeholderText: calendarSelector.selectedIsTasklist ? i18n("Task title") : i18n("Eg: 9am-5pm Work")
 						onAccepted: {
 							var calendarEntry = calendarSelector.model[calendarSelector.currentIndex]
 							// calendarId = calendarId.calendarId ? calendarId.calendarId : calendarId

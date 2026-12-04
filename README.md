@@ -95,7 +95,7 @@ listing is the original Plasma 5 version, not this port.) Or download the `.plas
 (use `-u` instead of `-i` to upgrade):
 
 ```sh
-kpackagetool6 -t Plasma/Applet -i plasma-event-calendar-v1.2.1.plasmoid
+kpackagetool6 -t Plasma/Applet -i plasma-event-calendar-v1.2.2.plasmoid
 ```
 
 Then add the widget as described above.
