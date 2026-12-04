@@ -167,6 +167,7 @@ Item {
 		function onCalendarIdListChanged() { logic.updateEvents() }
 		function onEnabledCalendarPluginsChanged() { logic.updateEvents() }
 		function onTasklistIdListChanged() { logic.updateEvents() }
+		function onGoogleLabelsChanged() { logic.updateEvents() }
 		function onGoogleEventClickActionChanged() { logic.updateEvents() }
 
 		//--- Weather

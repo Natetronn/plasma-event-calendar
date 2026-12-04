@@ -200,3 +200,17 @@ function base64Decode(data) {
 	}
 	return text
 }
+
+// The names given to Google calendars and task lists in the widget's settings (the googleLabels
+// setting): {id: name}. Empty if unset or unreadable.
+function parseGoogleLabels(value) {
+	if (!value) {
+		return {}
+	}
+	try {
+		var labels = JSON.parse(base64Decode(value))
+		return labels && typeof labels === 'object' && !Array.isArray(labels) ? labels : {}
+	} catch (e) {
+		return {}
+	}
+}

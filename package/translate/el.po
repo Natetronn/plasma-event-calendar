@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: eventcalendar\n"
 "Report-Msgid-Bugs-To: https://github.com/Natetronn/plasma-event-calendar\n"
-"POT-Creation-Date: 2026-12-04 00:39-0800\n"
+"POT-Creation-Date: 2026-12-04 00:43-0800\n"
 "PO-Revision-Date: 2018-06-07 01:37+0300\n"
 "Last-Translator: Chris P <skylin@protonmail.com>\n"
 "Language-Team: Chris P <skylin@protonmail.com>\n"
@@ -1047,6 +1047,19 @@ msgstr "Κέλβιν"
 msgid "Outline weather icons (easier to see on busy wallpapers)"
 msgstr ""
 "Εικονίδια καιρού με περίγραμμα (πιο ευδιάκριτα σε πολυσύνθετες ταπετσαρίες)"
+
+#: ../contents/ui/config/GoogleListRow.qml
+msgid "Rename"
+msgstr "Μετονομασία"
+
+#: ../contents/ui/config/GoogleListRow.qml
+msgid ""
+"Change the name shown in this widget. Google keeps its own name. Leave the "
+"box empty to use Google's name again."
+msgstr ""
+"Αλλαγή του ονόματος που εμφανίζεται σε αυτό το widget. Η Google διατηρεί το "
+"δικό της όνομα. Αφήστε το πεδίο κενό για να χρησιμοποιηθεί ξανά το όνομα της "
+"Google."
 
 #: ../contents/ui/config/GoogleLoginManager.qml
 msgid "Could not run the Google login script (%1). It needs python3."

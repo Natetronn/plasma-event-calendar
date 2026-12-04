@@ -94,10 +94,11 @@ CalendarManager {
 	//-------------------------
 	// CalendarManager
 	function getCalendarList() {
+		var labels = Shared.parseGoogleLabels(Plasmoid.configuration.googleLabels)
 		return checkedTasklistList.map(function(tasklist) {
 			return {
 				id: tasklist.id,
-				summary: tasklist.title,
+				summary: labels[tasklist.id] || tasklist.title,
 				backgroundColor: Kirigami.Theme.highlightColor.toString(),
 				accessRole: 'owner',
 				isTasklist: true,

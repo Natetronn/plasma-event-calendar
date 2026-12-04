@@ -42,46 +42,48 @@ ConfigPage {
 
 		onCalendarListChanged: {
 			calendarsModel.clear()
-			var sortedList = sortArr(calendarList, "summary")
-			for (var i = 0; i < sortedList.length; i++) {
-				var item = sortedList[i]
-				// console.log(JSON.stringify(item))
+			var labels = googleLabels || {}
+			var rows = calendarList.map(function(item) {
 				var isPrimary = item.primary === true
-				var isShown = calendarIdList.indexOf(item.id) >= 0 || (isPrimary && calendarIdList.indexOf('primary') >= 0)
-				calendarsModel.append({
+				// Google's name: the one the user gave a calendar they subscribe to, else its own.
+				var googleName = item.summaryOverride || item.summary
+				return {
 					calendarId: item.id,
-					name: item.summary,
+					name: labels[item.id] || googleName,
+					googleName: googleName,
 					description: item.description,
 					backgroundColor: item.backgroundColor,
 					foregroundColor: item.foregroundColor,
-					show: isShown,
+					show: calendarIdList.indexOf(item.id) >= 0 || (isPrimary && calendarIdList.indexOf('primary') >= 0),
 					isReadOnly: item.accessRole == "reader",
-				})
-				// console.log(item.summary, isShown, item.id)
-			}
+				}
+			})
+			sortArr(rows, "name").forEach(function(row) {
+				calendarsModel.append(row)
+			})
 			calendarsModel.calendarsShownChanged()
 		}
 
 		onTasklistListChanged: {
 			tasklistsModel.clear()
-			var sortedList = sortArr(tasklistList, "title")
-			for (var i = 0; i < sortedList.length; i++) {
-				var item = sortedList[i]
-				// console.log(JSON.stringify(item))
-				var isShown = tasklistIdList.indexOf(item.id) >= 0
-				tasklistsModel.append({
+			var labels = googleLabels || {}
+			var rows = tasklistList.map(function(item) {
+				return {
 					tasklistId: item.id,
-					name: item.title,
+					name: labels[item.id] || item.title,
+					googleName: item.title,
 					description: '',
 					// Google Tasks' own blue (the theme's highlight colour isn't available here, so
 					// this used to come out black).
 					backgroundColor: "#1a73e8",
 					foregroundColor: "#ffffff",
-					show: isShown,
+					show: tasklistIdList.indexOf(item.id) >= 0,
 					isReadOnly: false,
-				})
-				// console.log(item.summary, isShown, item.id)
-			}
+				}
+			})
+			sortArr(rows, "name").forEach(function(row) {
+				tasklistsModel.append(row)
+			})
 			tasklistsModel.tasklistsShownChanged()
 		}
 
@@ -338,32 +340,20 @@ ConfigPage {
 
 			Repeater {
 				model: calendarsModel
-				delegate: QQC2.CheckBox {
-					id: calendarCheckBox
-					text: model.name
+				delegate: GoogleListRow {
+					name: model.name
+					googleName: model.googleName
+					backgroundColor: model.backgroundColor
 					checked: model.show
+					isReadOnly: model.isReadOnly
 
-					contentItem: RowLayout {
-						anchors.left: calendarCheckBox.indicator.right
-						anchors.leftMargin: Kirigami.Units.smallSpacing
-						Rectangle {
-							Layout.fillHeight: true
-							Layout.preferredWidth: height
-							color: model.backgroundColor
-						}
-						QQC2.Label {
-							text: model.name
-						}
-						LockIcon {
-							Layout.fillHeight: true
-							Layout.preferredWidth: height
-							visible: model.isReadOnly
-						}
-					}
-
-					onClicked: {
+					onToggled: function(checked) {
 						calendarsModel.setProperty(index, 'show', checked)
 						calendarsModel.calendarsShownChanged()
+					}
+					onRenamed: function(label) {
+						calendarsModel.setProperty(index, 'name', label || model.googleName)
+						googleLoginManager.setGoogleLabel(model.calendarId, label)
 					}
 				}
 			}
@@ -421,32 +411,20 @@ ConfigPage {
 
 			Repeater {
 				model: tasklistsModel
-				delegate: QQC2.CheckBox {
-					id: tasklistCheckBox
-					text: model.name
+				delegate: GoogleListRow {
+					name: model.name
+					googleName: model.googleName
+					backgroundColor: model.backgroundColor
 					checked: model.show
+					isReadOnly: model.isReadOnly
 
-					contentItem: RowLayout {
-						anchors.left: tasklistCheckBox.indicator.right
-						anchors.leftMargin: Kirigami.Units.smallSpacing
-						Rectangle {
-							Layout.fillHeight: true
-							Layout.preferredWidth: height
-							color: model.backgroundColor
-						}
-						QQC2.Label {
-							text: model.name
-						}
-						LockIcon {
-							Layout.fillHeight: true
-							Layout.preferredWidth: height
-							visible: model.isReadOnly
-						}
-					}
-
-					onClicked: {
+					onToggled: function(checked) {
 						tasklistsModel.setProperty(index, 'show', checked)
 						tasklistsModel.tasklistsShownChanged()
+					}
+					onRenamed: function(label) {
+						tasklistsModel.setProperty(index, 'name', label || model.googleName)
+						googleLoginManager.setGoogleLabel(model.tasklistId, label)
 					}
 				}
 			}

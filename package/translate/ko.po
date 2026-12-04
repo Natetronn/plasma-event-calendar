@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: eventcalendar\n"
 "Report-Msgid-Bugs-To: https://github.com/Natetronn/plasma-event-calendar\n"
-"POT-Creation-Date: 2026-12-04 00:39-0800\n"
+"POT-Creation-Date: 2026-12-04 00:43-0800\n"
 "PO-Revision-Date: 2022-10-25 17:15+0900\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -1025,6 +1025,18 @@ msgstr "절대온도"
 #: ../contents/ui/config/ConfigWeather.qml
 msgid "Outline weather icons (easier to see on busy wallpapers)"
 msgstr "날씨 아이콘에 윤곽선 표시(복잡한 배경 화면에서 더 잘 보임)"
+
+#: ../contents/ui/config/GoogleListRow.qml
+msgid "Rename"
+msgstr "이름 바꾸기"
+
+#: ../contents/ui/config/GoogleListRow.qml
+msgid ""
+"Change the name shown in this widget. Google keeps its own name. Leave the "
+"box empty to use Google's name again."
+msgstr ""
+"이 위젯에 표시되는 이름을 바꿉니다. Google의 이름은 그대로 유지됩니다. 칸을 "
+"비워 두면 다시 Google의 이름을 사용합니다."
 
 #: ../contents/ui/config/GoogleLoginManager.qml
 msgid "Could not run the Google login script (%1). It needs python3."

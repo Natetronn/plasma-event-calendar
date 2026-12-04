@@ -590,8 +590,14 @@ CalendarManager {
 
 	//--- CalendarManager
 	function getCalendarList() {
+		// The name: one given in the widget's settings, else the one the user gave a calendar
+		// they subscribe to in Google Calendar (summaryOverride), else the calendar's own.
+		var labels = Shared.parseGoogleLabels(Plasmoid.configuration.googleLabels)
 		return checkedCalendarList.map(function(calendar) {
-			return Object.assign({}, calendar, { isTasklist: false })
+			return Object.assign({}, calendar, {
+				isTasklist: false,
+				summary: labels[calendar.id] || calendar.summaryOverride || calendar.summary,
+			})
 		})
 	}
 

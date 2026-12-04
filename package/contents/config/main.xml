@@ -328,6 +328,11 @@
 		<entry name="tasklistIdList" type="string">
 			<default></default>
 		</entry>
+		<entry name="googleLabels" type="string" stringType="base64json">
+			<!-- Names given to Google calendars and task lists in the settings, by id: {id: name}.
+			     Only used by this widget, never sent to Google. -->
+			<default></default>
+		</entry>
 		<entry name="googleEventClickAction" type="string">
 			<!-- enum: WebEventView, WebMonthView -->
 			<default>WebEventView</default>
