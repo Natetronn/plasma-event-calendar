@@ -1,5 +1,28 @@
 # Changelog
 
+## v1.2.0 - Dec 3 2026
+
+* The Google login is now kept in the system keyring (KWallet on Plasma) instead of the widget's
+  settings file, which other users on the computer could read. The widget only holds a
+  short-lived access token, in memory. This needs `secret-tool` (in libsecret; on Debian and
+  Ubuntu, the libsecret-tools package).
+* The login asks Google for less: your events, the list of your calendars (read only) and
+  Google Tasks, instead of full access to your calendars (which included deleting them and
+  changing their sharing). If a box on Google's permissions page is left unticked, the widget
+  says which one instead of failing later.
+* **You need to log in again after upgrading.** The old login is revoked at Google and removed
+  from the settings file. The Client Secret moves into the keyring too, so you don't need to
+  paste it again for the next login.
+* Logout now also revokes the login at Google.
+* If the usual login port is busy, the login uses another free one instead of failing.
+* If the Google Calendar API or Google Tasks API isn't enabled in your Google Cloud project, the
+  widget and its settings now say so, instead of a bare "HTTP Error 403" or a wrong "Too many
+  web requests".
+* Simpler Google Cloud setup: the steps on the settings page now use Google's Personal mode,
+  which needs no branding, publishing or review and shows no "unverified app" warning. The
+  previous steps (an External app) are still there for a client shared by several accounts.
+  Both now point out that Google shows the Client Secret only once.
+
 ## v1.1.0 - Dec 3 2026
 
 * Today First: the temperatures in the hourly strip now sit on a smooth curve, so you can see

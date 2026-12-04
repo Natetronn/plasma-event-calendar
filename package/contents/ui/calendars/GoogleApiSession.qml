@@ -2,25 +2,41 @@ import QtQuick
 import org.kde.plasma.plasmoid
 
 import "../ErrorType.js" as ErrorType
-import "../lib/Requests.js" as Requests
+import "../lib"
 
 QtObject {
 	id: googleApiSession
 
-	readonly property string accessToken: Plasmoid.configuration.accessToken
+	// The Google login itself lives in the system keyring (see lib/GoogleAuth.qml). The widget
+	// only holds a short-lived access token, in memory, never in its config file.
+	property var auth: GoogleAuth {}
+	property string accessToken: ''
+	property double accessTokenExpiresAt: 0
 
-	// Google answers "invalid_grant" when a refresh token is expired or revoked (eg. the
-	// OAuth app was left in "Testing" status, whose logins Google expires after 7 days).
-	// Retrying can never succeed until the user logs in again, so remember which token
-	// died and fail fast instead of hitting Google every poll. Logging in again stores a
-	// different refresh token, which clears this automatically.
-	property string expiredRefreshToken: ''
-	readonly property bool loginExpired: expiredRefreshToken !== '' && expiredRefreshToken === Plasmoid.configuration.refreshToken
+	readonly property bool isSignedIn: Plasmoid.configuration.googleLoggedIn
+	// Bumped by every login and logout in the settings, which run in a separate copy of the
+	// widget's QML: drop the token from the old login, and forget that it had expired.
+	readonly property int loginGeneration: Plasmoid.configuration.googleLoginGeneration
+	onLoginGenerationChanged: forgetAccessToken()
+	onIsSignedInChanged: forgetAccessToken()
+
+	// Google answers "invalid_grant" when a login is expired or revoked (eg. the OAuth app
+	// was left in "Testing" status, whose logins Google expires after 7 days). Retrying can
+	// never succeed until the user logs in again, so remember which login died and fail fast
+	// instead of asking Google on every poll. Logging in again starts a new generation.
+	property int expiredLoginGeneration: -1
+	readonly property bool loginExpired: isSignedIn && expiredLoginGeneration === loginGeneration
 
 	// Calendar and Tasks both check the token at the same time on every poll. Share one
 	// in-flight refresh between them instead of sending a request each.
 	property bool refreshing: false
 	property var pendingCallbacks: []
+
+	function forgetAccessToken() {
+		accessToken = ''
+		accessTokenExpiresAt = 0
+		expiredLoginGeneration = -1
+	}
 
 	signal accessTokenError(string msg, int errorType)
 	signal newAccessToken()
@@ -36,7 +52,7 @@ QtObject {
 	// errCallback(msg, errorType) instead, so callers never fetch with an expired token.
 	function checkAccessToken(callback, errCallback) {
 		logger.debug('checkAccessToken')
-		if (Plasmoid.configuration.accessTokenExpiresAt < Date.now() + 5000) {
+		if (!accessToken || accessTokenExpiresAt < Date.now() + 60000) {
 			updateAccessToken(function(errMsg, errorType) {
 				if (errMsg) {
 					if (errCallback) {
@@ -52,8 +68,7 @@ QtObject {
 	}
 
 	function updateAccessToken(callback) {
-		var refreshToken = Plasmoid.configuration.refreshToken
-		if (!refreshToken) {
+		if (!isSignedIn) {
 			return callback(i18n("Logged out of Google. Please login again."), ErrorType.AuthError)
 		}
 		if (loginExpired) {
@@ -69,35 +84,29 @@ QtObject {
 		refreshing = true
 
 		logger.debug('updateAccessToken')
-		fetchNewAccessToken(function(err, data, xhr) {
+		var generation = loginGeneration
+		auth.fetchAccessToken(function(data) {
 			refreshing = false
 			var waiting = pendingCallbacks
 			pendingCallbacks = []
 
 			var errMsg = null
 			var errorType = ErrorType.NoError
-			if (err) {
-				logger.log('Error when using refreshToken:', err, data)
-				if (isInvalidGrant(data)) {
-					expiredRefreshToken = refreshToken
-					errMsg = loginExpiredMessage()
-					errorType = ErrorType.AuthError
-				} else if (xhr && xhr.status === 0) {
-					errMsg = i18n("Could not connect to Google. Will try again soon.")
-					errorType = ErrorType.NetworkError
-				} else {
-					errMsg = i18n("Could not refresh the Google login (%1). Will try again soon.", err)
-					errorType = ErrorType.ServerError
-				}
-			} else {
+			if (generation !== googleApiSession.loginGeneration) {
+				// Logged in or out while this was running: the answer belongs to the old login.
+				errMsg = i18n("The Google login changed. Will try again soon.")
+				errorType = ErrorType.NetworkError
+			} else if (data && data.access_token) {
 				// Never log data: it holds the new access token.
-				try {
-					googleApiSession.applyAccessToken(JSON.parse(data))
-				} catch (e) {
-					logger.log('Could not parse refreshed access token:', e)
-					errMsg = i18n("Could not refresh the Google login. Will try again soon.")
-					errorType = ErrorType.ServerError
+				googleApiSession.applyAccessToken(data)
+			} else {
+				logger.log('Could not get a Google access token:', data && data.error, data && data.detail)
+				if (data && data.error === 'invalid_grant') {
+					expiredLoginGeneration = generation
 				}
+				var e = auth.describeAccessTokenError(data)
+				errMsg = e.message
+				errorType = e.errorType
 			}
 
 			if (errMsg) {
@@ -109,17 +118,8 @@ QtObject {
 		})
 	}
 
-	function isInvalidGrant(responseText) {
-		try {
-			var body = JSON.parse(responseText)
-			return body && body.error === 'invalid_grant'
-		} catch (e) {
-			return false
-		}
-	}
-
 	function loginExpiredMessage() {
-		return i18n("Your Google login has expired. Open the widget's settings → Google Calendar, then logout and login again.")
+		return auth.describeAccessTokenError({ error: 'invalid_grant' }).message
 	}
 
 	// Turn a failed Calendar/Tasks API response into a message for the popup.
@@ -148,9 +148,20 @@ QtObject {
 		var reason = err0.reason || (apiError && apiError.status) || ''
 		var msg = err0.message || (apiError && apiError.message) || String(err)
 
+		var apiDisabled = auth.apiDisabledMessage(body)
+		if (apiDisabled) {
+			return {
+				message: apiDisabled,
+				errorType: ErrorType.ClientError,
+			}
+		}
+
 		var suggestion = i18n("Will try again soon.")
 		var errorType = ErrorType.UnknownError
 		if (httpCode === 401) {
+			// Google refused the access token (eg. revoked early): get a new one next time.
+			accessToken = ''
+			accessTokenExpiresAt = 0
 			suggestion = i18n("Please logout and login to Google Calendar again.")
 			errorType = ErrorType.AuthError
 		} else if (httpCode === 403 && (err0.domain == 'usageLimits' || reason == 'rateLimitExceeded' || reason == 'userRateLimitExceeded')) {
@@ -168,26 +179,10 @@ QtObject {
 	}
 
 	function applyAccessToken(data) {
-		Plasmoid.configuration.accessToken = data.access_token
-		Plasmoid.configuration.accessTokenType = data.token_type
-		Plasmoid.configuration.accessTokenExpiresAt = Date.now() + data.expires_in * 1000
+		accessToken = data.access_token
+		accessTokenExpiresAt = Date.now() + data.expires_in * 1000
 		newAccessToken()
 	}
-
-	function fetchNewAccessToken(callback) {
-		logger.debug('fetchNewAccessToken')
-		var url = 'https://oauth2.googleapis.com/token'
-		Requests.post({
-			url: url,
-			data: {
-				client_id: Plasmoid.configuration.sessionClientId,
-				client_secret: Plasmoid.configuration.sessionClientSecret,
-				refresh_token: Plasmoid.configuration.refreshToken,
-				grant_type: 'refresh_token',
-			},
-		}, callback)
-	}
-
 
 	//---
 	property int errorCount: 0

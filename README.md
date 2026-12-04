@@ -60,9 +60,10 @@ These pictures use sample data; their sources are in [assets/designs](assets/des
 ## Requirements
 
 - Plasma 6
-- Python 3, only for logging in to Google (a small local script, using just Python's standard
-  library, catches Google's login redirect). Notifications and their sounds go through Plasma
-  itself, so nothing else is needed.
+- Python 3, only for the Google login (a small local script, using just Python's standard
+  library). Notifications and their sounds go through Plasma itself, so nothing else is needed.
+- `secret-tool`, to keep the Google login in the system keyring (KWallet on Plasma). Most
+  distributions include it with libsecret; on Debian and Ubuntu, install `libsecret-tools`.
 
 ## Install
 
@@ -94,7 +95,7 @@ listing is the original Plasma 5 version, not this port.) Or download the `.plas
 (use `-u` instead of `-i` to upgrade):
 
 ```sh
-kpackagetool6 -t Plasma/Applet -i plasma-event-calendar-v1.1.0.plasmoid
+kpackagetool6 -t Plasma/Applet -i plasma-event-calendar-v1.2.0.plasmoid
 ```
 
 Then add the widget as described above.
@@ -109,7 +110,9 @@ kpackagetool6 -t Plasma/Applet -r io.github.natetronn.eventcalendar
 
 1. Right-click the clock → **Configure Plasma Event Calendar…** → **Google Calendar**.
 2. Google requires each user to have their own (free) login client. Follow the setup steps
-   shown there to create one, then click **Login with Google**, which opens your browser.
+   shown there to create one in Google Cloud's Personal mode (a few minutes, no review, and the
+   login doesn't expire), then click **Login with Google**, which opens your browser. On
+   Google's permissions page, tick every box.
 3. Choose which calendars and task lists to show.
 4. On the **Weather** page, get a free OpenWeatherMap API key (the steps are shown there; a new
    key can take an hour or two to start working), paste it in, and find your city. If the
@@ -117,6 +120,18 @@ kpackagetool6 -t Plasma/Applet -r io.github.natetronn.eventcalendar
    [site:openweathermap.org/city](https://www.google.com/search?q=site%3Aopenweathermap.org%2Fcity+toronto)
    plus your city's name. Canadian cities can use Environment Canada instead, with no key.
 5. On the **Layout** page, choose a popup layout (Plasma Native, Today First or Compact).
+
+## Google login and privacy
+
+- The login is kept in your system keyring (KWallet on Plasma, through the Secret Service API),
+  never in the widget's settings file. The widget itself only holds a short-lived access token,
+  in memory.
+- It asks Google only for what the widget uses: your events (to show, add, edit and delete them),
+  the list of your calendars (read only), and Google Tasks. It can't delete calendars or change
+  who they're shared with.
+- The login goes straight from your computer to Google, with your own Google Cloud client; there
+  is no server in between. **Logout** in the settings revokes it at Google too. You can also
+  remove it any time at [myaccount.google.com/permissions](https://myaccount.google.com/permissions).
 
 ## Building a release
 
@@ -127,6 +142,12 @@ kpackagetool6 -t Plasma/Applet -r io.github.natetronn.eventcalendar
 This creates `dist/plasma-event-calendar-v<version>.plasmoid` from `package/`, using the version in
 `package/metadata.json`, with the translations compiled in. It needs `jq`, `zip` and `msgfmt`
 (from gettext).
+
+The Google login script has tests (no network or keyring needed):
+
+```sh
+python3 -m unittest discover -s tests
+```
 
 ## Translations
 

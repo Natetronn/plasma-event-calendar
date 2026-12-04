@@ -162,7 +162,8 @@ Item {
 		target: Plasmoid.configuration
 
 		//--- Events
-		function onAccessTokenChanged() { logic.updateEvents() }
+		function onGoogleLoggedInChanged() { logic.updateEvents() }
+		function onGoogleLoginGenerationChanged() { logic.updateEvents() }
 		function onCalendarIdListChanged() { logic.updateEvents() }
 		function onEnabledCalendarPluginsChanged() { logic.updateEvents() }
 		function onTasklistIdListChanged() { logic.updateEvents() }
@@ -193,9 +194,11 @@ Item {
 	//---
 	property int currentErrorType: ErrorType.UnknownError
 	property string currentErrorMessage: {
-		if (Plasmoid.configuration.accessToken && Plasmoid.configuration.latestClientId != Plasmoid.configuration.sessionClientId) {
+		if (Plasmoid.configuration.googleLoggedIn && Plasmoid.configuration.latestClientId != Plasmoid.configuration.sessionClientId) {
 			return i18n("Widget has been updated. Please logout and login to Google Calendar again.")
-		} else if (!Plasmoid.configuration.accessToken && Plasmoid.configuration.access_token) {
+		} else if (!Plasmoid.configuration.googleLoggedIn && Plasmoid.configuration.googleRelogNeeded) {
+			return i18n("The Google login is now kept in your system keyring, and asks Google for less access. Open the widget's settings → Google Calendar and login again.")
+		} else if (!Plasmoid.configuration.googleLoggedIn && Plasmoid.configuration.access_token) {
 			return i18n("Logged out of Google. Please login again.")
 		} else {
 			return ""

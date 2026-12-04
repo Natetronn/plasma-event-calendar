@@ -28,7 +28,7 @@ CalendarManager {
 	}
 
 	function fetchGoogleAccountData() {
-		if (session.accessToken) {
+		if (session.isSignedIn) {
 			fetchGoogleAccountTasks(tasklistIdList)
 		}
 	}
@@ -72,7 +72,7 @@ CalendarManager {
 	//-------------------------
 	// CalendarManager
 	function getCalendarList() {
-		if (session.accessToken && Plasmoid.configuration.tasklistList) {
+		if (session.isSignedIn && Plasmoid.configuration.tasklistList) {
 			var tasklistList = JSON.parse(Shared.base64Decode(Plasmoid.configuration.tasklistList))
 			var calendarList = []
 			for (var i = 0; i < tasklistList.length; i++) {
@@ -332,7 +332,7 @@ CalendarManager {
 
 	//--- Create / POST
 	function createEvent(calendarId, date, text) {
-		if (session.accessToken) {
+		if (session.isSignedIn) {
 			var eventText = text
 
 			var func = createEvent_run.bind(this, calendarId, eventText, function(err, data, xhr) {
@@ -399,7 +399,7 @@ CalendarManager {
 	//--- Delete Task
 	function deleteEvent(calendarId, eventId) {
 		logger.log(calendarManagerId, 'deleteEvent', calendarId, eventId)
-		if (session.accessToken) {
+		if (session.isSignedIn) {
 			var event = getEvent(calendarId, eventId)
 			if (!event) {
 				session.transactionError('attempting to "delete an event" for an event that doesn\'t exist')
@@ -475,7 +475,7 @@ CalendarManager {
 
 	function setEventProperties(calendarId, eventId, args) {
 		logger.debugJSON(calendarManagerId, 'setEventProperties', calendarId, eventId, args)
-		if (session.accessToken) {
+		if (session.isSignedIn) {
 			var event = getEvent(calendarId, eventId)
 			if (!event) {
 				session.transactionError('attempting to "set an event property" for an event that doesn\'t exist')

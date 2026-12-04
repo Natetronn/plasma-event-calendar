@@ -12,17 +12,23 @@ Item {
 		showDebug: Plasmoid.configuration.debugging
 	}
 
-	// Active Session
-	readonly property bool isLoggedIn: !!Plasmoid.configuration.accessToken
-	readonly property bool needsRelog: {
-		if (Plasmoid.configuration.accessToken && Plasmoid.configuration.latestClientId != Plasmoid.configuration.sessionClientId) {
-			return true
-		} else if (!Plasmoid.configuration.accessToken && Plasmoid.configuration.access_token) {
-			return true
-		} else {
-			return false
-		}
-	}
+	GoogleAuth { id: googleAuth }
+
+	// Active Session. The login itself is in the system keyring; the config only says whether
+	// there is one.
+	readonly property bool isLoggedIn: Plasmoid.configuration.googleLoggedIn
+	readonly property bool needsRelog: isLoggedIn && Plasmoid.configuration.latestClientId != Plasmoid.configuration.sessionClientId
+	// Logged out by an upgrade (see ConfigMigration.qml), or by a much older version.
+	readonly property bool relogNotice: !isLoggedIn && (Plasmoid.configuration.googleRelogNeeded || !!Plasmoid.configuration.access_token)
+
+	// From the keyring (see refreshStatus): the client whose secret is saved there, so logging
+	// in again with it doesn't need the secret pasted again; and why the keyring can't be used.
+	property string savedClientId: ''
+	property string keyringProblem: ''
+
+	// A short-lived access token for listing calendars and task lists here, in memory only.
+	property string accessToken: ''
+	property double accessTokenExpiresAt: 0
 
 	// Data
 	property var m_calendarList: ConfigSerializedString {
@@ -75,48 +81,74 @@ Item {
 
 
 	//---
-	// Google fully disabled the "out-of-band" (urn:ietf:wg:oauth:2.0:oob) flow used here
-	// previously. The device authorization flow (no redirect URI, no local server) was tried
-	// first, but Google's device flow only accepts an allowlisted subset of scopes and
-	// rejects the Tasks scope outright ("Invalid device flow scope"), confirmed live - not
-	// documented anywhere, and not something we can configure around. So: the loopback
-	// redirect flow instead, which Google recommends generally for desktop apps and has no
-	// such scope restriction. https://developers.google.com/identity/protocols/oauth2/native-app
-	readonly property int oauthLoopbackPort: 48212
+	// Logging in, keeping the login and refreshing it are all done by scripts/google_auth.py
+	// (Google's loopback redirect flow for desktop apps, with PKCE): see that script for why.
+	// A Desktop app client accepts any http://127.0.0.1:port redirect, so nothing about the
+	// port has to be set up in Google Cloud.
 	// A shell expression, not a literal path: the per-user runtime dir (mode 0700) instead of the
 	// shared /tmp, where another user could read or pre-create the file. Only ever used
 	// unquoted in our own commands; it contains nothing user-supplied.
 	readonly property string oauthResultFile: '"${XDG_RUNTIME_DIR:-$HOME/.cache}/plasma-eventcalendar-oauth-result"'
-	readonly property string oauthRedirectUri: 'http://127.0.0.1:' + oauthLoopbackPort
 	property bool loggingIn: false
 
 	ExecUtil { id: oauthExecutable }
 
-	readonly property string authorizationCodeUrl: {
-		var url = 'https://accounts.google.com/o/oauth2/v2/auth'
-		url += '?scope=' + encodeURIComponent('https://www.googleapis.com/auth/calendar https://www.googleapis.com/auth/tasks')
-		url += '&response_type=code'
-		url += '&redirect_uri=' + encodeURIComponent(oauthRedirectUri)
-		url += '&client_id=' + encodeURIComponent(Plasmoid.configuration.latestClientId)
-		return url
+	Component.onCompleted: refreshStatus()
+
+	function refreshStatus() {
+		googleAuth.status(function(data) {
+			if (data && data.keyring === 'ok') {
+				savedClientId = data.client_id || ''
+				keyringProblem = ''
+			} else if (data && data.keyring) {
+				savedClientId = ''
+				keyringProblem = googleAuth.describeKeyringError(data.keyring, data.detail)
+			} else {
+				savedClientId = ''
+				keyringProblem = i18n("Could not run the Google login script (%1). It needs python3.", (data && data.detail) || '')
+			}
+		})
 	}
 
-	function describeLoginError(reason) {
-		if (reason === 'access_denied') {
+	// A Client Secret is needed to log in: typed in, or saved in the keyring for this client.
+	function canLogin(clientId, clientSecret) {
+		return !!clientId && (!!clientSecret || clientId === savedClientId)
+	}
+
+	function describeLoginError(code, detail) {
+		if (code === 'access_denied') {
 			return i18n("Google login was cancelled.")
-		} else if (reason === 'port_in_use') {
-			return i18n("Could not start the local login listener (port %1 is already in use). Close whatever's using it and try again.", oauthLoopbackPort)
-		} else if (reason === 'timeout') {
+		} else if (code === 'client_user_mismatch') {
+			return i18n("This login client was made in Personal mode, so only the Google account that created it can log in. Log in with that account, or create a client while signed in as the account you want to use.")
+		} else if (code === 'timeout') {
 			return i18n("Google login timed out. Please try again.")
+		} else if (code === 'missing_client_secret') {
+			return i18n("Paste the Client Secret again: the one saved in the system keyring is for a different Client ID.")
+		} else if (code === 'missing_scopes') {
+			var names = {
+				calendar_events: i18n("view and edit events"),
+				calendar_list: i18n("see your list of calendars"),
+				tasks: i18n("Google Tasks"),
+			}
+			var missing = (detail || '').split(',').map(function(name) { return names[name] || name })
+			return i18n("Google didn't give the widget access to: %1. Login again and tick every box on Google's permissions page.", missing.join(', '))
+		} else if (code === 'no_refresh_token') {
+			return i18n("Google didn't return a lasting login. Please try again.")
+		} else if (code === 'network') {
+			return i18n("Could not connect to Google: %1", detail)
+		} else if (code === 'secret_tool_missing' || code === 'keyring') {
+			return googleAuth.describeKeyringError(code, detail)
+		} else if (code === 'token') {
+			return i18n("Google refused the login: %1. Check the Client ID and Client Secret.", detail)
 		} else {
-			return i18n("Google login failed: %1", reason)
+			return i18n("Google login failed: %1", detail ? code + ' (' + detail + ')' : code)
 		}
 	}
 
 	// Plasma's "executable" DataSource engine only reports a command's result once the
 	// process exits - confirmed live that it never reliably does so for this specific
 	// long-running/blocking script (every other command in this app is near-instant, this
-	// one blocks for however long the user takes in the browser). So the listener is
+	// one blocks for however long the user takes in the browser). So the script is
 	// launched backgrounded (the launch itself returns immediately, matching the pattern
 	// that's proven to work) and its result is picked up by polling a result file with
 	// quick, separate commands instead of waiting on this one long-lived process directly.
@@ -125,12 +157,17 @@ Item {
 			return
 		}
 		loggingIn = true
-		var scriptPath = ('' + Qt.resolvedUrl("../../scripts/oauth_redirect_listener.py")).replace('file://', '')
-		var launchCmd = [
-			'python3', scriptPath,
-			'--port', oauthLoopbackPort,
-			'--auth-url', authorizationCodeUrl,
-		].map(oauthExecutable.wrapToken).join(' ') + ' --result-file ' + oauthResultFile
+		var args = [
+			'python3', googleAuth.scriptPath, 'login',
+			'--client-id', Plasmoid.configuration.latestClientId,
+		]
+		// A Desktop app client's secret isn't confidential (Google says so for installed apps;
+		// PKCE protects the login), so the command line is acceptable for it. Left out when the
+		// keyring already has it.
+		if (Plasmoid.configuration.latestClientSecret) {
+			args.push('--client-secret', Plasmoid.configuration.latestClientSecret)
+		}
+		var launchCmd = args.map(oauthExecutable.wrapToken).join(' ') + ' --result-file ' + oauthResultFile
 		oauthExecutable.exec('rm -f ' + oauthResultFile + '; ' + launchCmd + ' > /dev/null 2>&1 &')
 		pollLoginResultTimer.attempts = 0
 		pollLoginResultTimer.start()
@@ -148,7 +185,7 @@ Item {
 		property int attempts: 0
 		onTriggered: {
 			attempts += 1
-			if (attempts > 200) { // matches the script's own 180s internal timeout, plus slack
+			if (attempts > 200) { // the script's own 180s timeout, plus slack
 				stop()
 				loggingIn = false
 				session.error(describeLoginError('timeout'))
@@ -162,63 +199,54 @@ Item {
 				pollLoginResultTimer.stop()
 				loggingIn = false
 				oauthExecutable.exec('rm -f ' + oauthResultFile)
-				var codeMatch = /^CODE:(\S+) VERIFIER:(\S+)$/.exec(line)
-				if (codeMatch) {
-					session.fetchAccessToken({
-						authorizationCode: codeMatch[1],
-						codeVerifier: codeMatch[2],
-					})
+				if (line === 'OK') {
+					session.loginSucceeded()
 				} else if (line.indexOf('ERROR:') === 0) {
-					session.error(describeLoginError(line.substr('ERROR:'.length)))
+					var rest = line.substr('ERROR:'.length)
+					var sep = rest.indexOf(':')
+					var code = sep >= 0 ? rest.substr(0, sep) : rest
+					var detail = sep >= 0 ? rest.substr(sep + 1) : ''
+					session.error(describeLoginError(code, detail))
+					refreshStatus()
 				} else {
-					session.error(i18n("Google login failed: unexpected response from the local login listener."))
+					session.error(i18n("Google login failed: unexpected response from the login script."))
 				}
 			})
 		}
 	}
 
-	function fetchAccessToken(args) {
-		var url = 'https://oauth2.googleapis.com/token'
-		Requests.post({
-			url: url,
-			data: {
-				client_id: Plasmoid.configuration.latestClientId,
-				client_secret: Plasmoid.configuration.latestClientSecret,
-				code: args.authorizationCode,
-				code_verifier: args.codeVerifier,
-				grant_type: 'authorization_code',
-				redirect_uri: oauthRedirectUri,
-			},
-		}, function(err, data, xhr) {
-			// Never log the response: it holds the access and refresh tokens.
-
-			try {
-				data = JSON.parse(data)
-			} catch (e) {
-				handleError('Error parsing /oauth2/token data as JSON', null)
-				return
-			}
-			if (data && data.error) {
-				handleError(data.error_description || data.error, data)
-				return
-			}
-			if (err) {
-				handleError(err, null)
-				return
-			}
-
-			updateAccessToken(data)
-		})
+	function loginSucceeded() {
+		var clientId = Plasmoid.configuration.latestClientId
+		Plasmoid.configuration.sessionClientId = clientId
+		// The secret is in the keyring now; don't leave a copy in the config file.
+		Plasmoid.configuration.latestClientSecret = ''
+		Plasmoid.configuration.access_token = ''
+		Plasmoid.configuration.googleRelogNeeded = false
+		Plasmoid.configuration.googleLoginGeneration = Plasmoid.configuration.googleLoginGeneration + 1
+		Plasmoid.configuration.googleLoggedIn = true
+		savedClientId = clientId
+		keyringProblem = ''
+		accessToken = ''
+		accessTokenExpiresAt = 0
+		newAccessToken()
 	}
 
-	function updateAccessToken(data) {
-		Plasmoid.configuration.sessionClientId = Plasmoid.configuration.latestClientId
-		Plasmoid.configuration.sessionClientSecret = Plasmoid.configuration.latestClientSecret
-		Plasmoid.configuration.accessToken = data.access_token
-		Plasmoid.configuration.accessTokenType = data.token_type
-		Plasmoid.configuration.accessTokenExpiresAt = Date.now() + data.expires_in * 1000
-		Plasmoid.configuration.refreshToken = data.refresh_token
-		newAccessToken()
+	// callback(accessToken) once there is a valid one; reports an error otherwise.
+	function withAccessToken(callback) {
+		if (accessToken && accessTokenExpiresAt > Date.now() + 60000) {
+			return callback(accessToken)
+		}
+		googleAuth.fetchAccessToken(function(data) {
+			if (data && data.access_token) {
+				// Never log data: it holds the access token.
+				accessToken = data.access_token
+				accessTokenExpiresAt = Date.now() + data.expires_in * 1000
+				callback(accessToken)
+			} else {
+				logger.log('Could not get a Google access token:', data && data.error, data && data.detail)
+				session.error(googleAuth.describeAccessTokenError(data).message)
+			}
+		})
 	}
 
 	onNewAccessToken: updateData()
@@ -230,15 +258,17 @@ Item {
 
 	function updateCalendarList() {
 		logger.debug('updateCalendarList')
-		fetchGCalCalendars({
-			accessToken: Plasmoid.configuration.accessToken,
-		}, function(err, data, xhr) {
-			// Check for errors
-			if (err || data.error) {
-				handleError(err, data)
-				return
-			}
-			m_calendarList.value = data.items
+		withAccessToken(function(token) {
+			fetchGCalCalendars({
+				accessToken: token,
+			}, function(err, data, xhr) {
+				// Check for errors
+				if (err || data.error) {
+					handleError(err, data)
+					return
+				}
+				m_calendarList.value = data.items
+			})
 		})
 	}
 
@@ -261,15 +291,17 @@ Item {
 
 	function updateTasklistList() {
 		logger.debug('updateTasklistList')
-		fetchGoogleTasklistList({
-			accessToken: Plasmoid.configuration.accessToken,
-		}, function(err, data, xhr) {
-			// Check for errors
-			if (err || data.error) {
-				handleError(err, data)
-				return
-			}
-			m_tasklistList.value = data.items
+		withAccessToken(function(token) {
+			fetchGoogleTasklistList({
+				accessToken: token,
+			}, function(err, data, xhr) {
+				// Check for errors
+				if (err || data.error) {
+					handleError(err, data)
+					return
+				}
+				m_tasklistList.value = data.items
+			})
 		})
 	}
 
@@ -290,13 +322,24 @@ Item {
 		})
 	}
 
+	// Revokes the login at Google and removes it from the keyring (the client ID and secret
+	// stay there, for the next login), then forgets it here.
 	function logout() {
+		googleAuth.logout(function(data) {
+			if (!data || data.error) {
+				var reason = data && (data.error === 'secret_tool_missing' || data.error === 'keyring')
+					? googleAuth.describeKeyringError(data.error, data.detail)
+					: ((data && (data.detail || data.error)) || '')
+				session.error(i18n("Logged out here, but the login could not be removed from the system keyring: %1", reason))
+			} else if (!data.revoked) {
+				logger.log('logout: Google did not confirm revoking the login (offline?)')
+			}
+		})
+		Plasmoid.configuration.googleLoggedIn = false
+		Plasmoid.configuration.googleLoginGeneration = Plasmoid.configuration.googleLoginGeneration + 1
 		Plasmoid.configuration.sessionClientId = ''
-		Plasmoid.configuration.sessionClientSecret = ''
-		Plasmoid.configuration.accessToken = ''
-		Plasmoid.configuration.accessTokenType = ''
-		Plasmoid.configuration.accessTokenExpiresAt = 0
-		Plasmoid.configuration.refreshToken = ''
+		accessToken = ''
+		accessTokenExpiresAt = 0
 
 		// Delete relevant data
 		// TODO: only target google calendar data
@@ -311,7 +354,18 @@ Item {
 
 	// https://developers.google.com/calendar/v3/errors
 	function handleError(err, data) {
-		if (data && data.error && data.error_description) {
+		// Requests.getJSON only parses a successful response; an error's body arrives as text.
+		if (typeof data === 'string') {
+			try {
+				data = JSON.parse(data)
+			} catch (e) {
+				data = null
+			}
+		}
+		var apiDisabled = googleAuth.apiDisabledMessage(data)
+		if (apiDisabled) {
+			session.error(apiDisabled)
+		} else if (data && data.error && data.error_description) {
 			var errorMessage = '' + data.error + ' (' + data.error_description + ')'
 			session.error(errorMessage)
 		} else if (data && data.error && data.error.message && typeof data.error.code !== "undefined") {

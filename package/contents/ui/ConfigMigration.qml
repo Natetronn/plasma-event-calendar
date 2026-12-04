@@ -2,6 +2,7 @@ import QtQuick
 import org.kde.plasma.plasmoid
 
 import "./calendars/PlasmaCalendarUtils.js" as PlasmaCalendarUtils
+import "./lib/Requests.js" as Requests
 
 QtObject {
 	signal migrate()
@@ -16,6 +17,36 @@ QtObject {
 
 	Component.onCompleted: migrate()
 	onMigrate: {
+		// Changed in: v1.2.0. The Google login used to be stored in this widget's config file
+		// (readable by every user on the machine); it now lives in the system keyring and asks
+		// for narrower scopes. An old login can't be moved without passing it through a command
+		// line, and the new scopes need a new login anyway: revoke the old one at Google (best
+		// effort, so its broader access doesn't linger), clear it, and ask for a new login.
+		// Checked on every start rather than once, so a value an older version writes back is
+		// cleared again.
+		if (Plasmoid.configuration.refreshToken
+			|| Plasmoid.configuration.accessToken
+			|| Plasmoid.configuration.sessionClientSecret
+		) {
+			var oldRefreshToken = Plasmoid.configuration.refreshToken
+			if (oldRefreshToken) {
+				Requests.post({
+					url: 'https://oauth2.googleapis.com/revoke',
+					data: { token: oldRefreshToken },
+				}, function(err, data, xhr) {
+					console.log('[eventcalendar:migrate] revoked the old Google login: ' + (err ? 'failed (' + err + ')' : 'ok'))
+				})
+				Plasmoid.configuration.googleRelogNeeded = true
+			}
+			Plasmoid.configuration.refreshToken = ''
+			Plasmoid.configuration.accessToken = ''
+			Plasmoid.configuration.accessTokenType = ''
+			Plasmoid.configuration.accessTokenExpiresAt = 0
+			Plasmoid.configuration.sessionClientSecret = ''
+			Plasmoid.configuration.googleLoggedIn = false
+			console.log('[eventcalendar:migrate] removed the Google login from the config file')
+		}
+
 		// Modified in: v72
 		if (!Plasmoid.configuration.v72Migration) {
 			var oldValue = Plasmoid.configuration.enabledCalendarPlugins

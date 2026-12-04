@@ -33,6 +33,10 @@ ConfigPage {
 		return arr.concat().sort(predicate)
 	}
 
+	// The keyring already has the secret for the Client ID in the field.
+	readonly property bool secretSaved: !!page.cfgGet('latestClientId') && page.cfgGet('latestClientId') === googleLoginManager.savedClientId
+	readonly property bool canLogin: googleLoginManager.canLogin(page.cfgGet('latestClientId'), page.cfgGet('latestClientSecret'))
+
 	GoogleLoginManager {
 		id: googleLoginManager
 
@@ -82,6 +86,21 @@ ConfigPage {
 		}
 
 		onError: function(err) { messageWidget.err(err) }
+		onKeyringProblemChanged: page.updateNotices()
+		onRelogNoticeChanged: page.updateNotices()
+	}
+
+	function updateNotices() {
+		if (googleLoginManager.keyringProblem) {
+			keyringMessage.err(googleLoginManager.keyringProblem)
+		} else {
+			keyringMessage.close()
+		}
+		if (googleLoginManager.relogNotice) {
+			relogMessage.info(i18n("The Google login is now kept in your system keyring instead of the widget's settings file, and asks Google only for what the widget uses: your events, your list of calendars, and Google Tasks. Please login again."))
+		} else {
+			relogMessage.close()
+		}
 	}
 
 
@@ -91,11 +110,17 @@ ConfigPage {
 	MessageWidget {
 		id: messageWidget
 	}
+	// MessageWidget drops a visible: binding once it has loaded, so these two are shown and
+	// hidden from updateNotices() instead.
+	MessageWidget {
+		id: keyringMessage
+		closeButtonVisible: false
+	}
 	ColumnLayout {
 		visible: googleLoginManager.isLoggedIn
 		QQC2.Label {
 			Layout.fillWidth: true
-			text: i18n("Logged in. Your calendars sync automatically.")
+			text: i18n("Logged in. Your calendars sync automatically. The login is kept in your system keyring.")
 			color: readablePositiveTextColor
 			wrapMode: Text.Wrap
 		}
@@ -114,6 +139,11 @@ ConfigPage {
 	ColumnLayout {
 		visible: !googleLoginManager.isLoggedIn
 
+		MessageWidget {
+			id: relogMessage
+			closeButtonVisible: false
+		}
+
 		QQC2.Label {
 			Layout.fillWidth: true
 			text: i18n("Google requires each user to have their own (free) login client. Set one up once in Google Cloud, then paste its Client ID and Client Secret below.")
@@ -126,7 +156,7 @@ ConfigPage {
 			checkable: true
 			checked: !page.cfgGet('latestClientId')
 			icon.name: checked ? "arrow-down" : "arrow-right"
-			text: i18n("Setup steps in Google Cloud (about 5 minutes)")
+			text: i18n("Setup steps in Google Cloud (about 3 minutes)")
 		}
 
 		ColumnLayout {
@@ -135,43 +165,89 @@ ConfigPage {
 			Layout.leftMargin: Kirigami.Units.gridUnit
 			spacing: Kirigami.Units.smallSpacing
 
-		LinkText {
-			Layout.fillWidth: true
-			text: i18n("1. Open <a href=\"%1\">Google Cloud Console</a> and create a project (or pick an existing one) from the project dropdown at the top.", "https://console.cloud.google.com/projectcreate")
-			wrapMode: Text.Wrap
-		}
-		LinkText {
-			Layout.fillWidth: true
-			text: i18n("2. Open <a href=\"%1\">Google Auth Platform</a> and click \"Get started\". Choose user type <b>External</b>, fill in an app name and your email, and finish the wizard.", "https://console.cloud.google.com/auth/overview")
-			wrapMode: Text.Wrap
-		}
-		QQC2.Label {
-			Layout.fillWidth: true
-			text: i18n("3. On the \"Branding\" tab, fill in <b>Application home page</b> and <b>Application privacy policy link</b>, and add that site's domain under <b>Authorized domains</b>. Google won't let you publish the app without them. Any page you control works, eg. this widget's GitHub page (https://github.com/Natetronn/plasma-event-calendar) with github.com as the domain. Leave the logo empty, since a logo makes Google require a review. Click Save.")
-			wrapMode: Text.Wrap
-			textFormat: Text.RichText
-		}
-		QQC2.Label {
-			Layout.fillWidth: true
-			text: i18n("4. <b>Important:</b> on the \"Audience\" tab, click <b>Publish app</b> and confirm, so the publishing status is \"In production\". Don't leave it in \"Testing\": Google expires a Testing app's logins after 7 days, so you'd have to log in again every week. Personal use needs no review from Google, even though the confirm dialog mentions verification. When you log in, Google warns that the app isn't verified; click \"Advanced\" and then \"Go to (your app name)\" to continue.")
-			wrapMode: Text.Wrap
-			textFormat: Text.RichText
-		}
-		LinkText {
-			Layout.fillWidth: true
-			text: i18n("5. Open <a href=\"%1\">API Library</a> and enable the <b>Google Calendar API</b> and <b>Google Tasks API</b> for this project.", "https://console.cloud.google.com/apis/library")
-			wrapMode: Text.Wrap
-		}
-		LinkText {
-			Layout.fillWidth: true
-			text: i18n("6. Open <a href=\"%1\">Clients</a>, click \"Create Client\", choose application type <b>Desktop app</b>, give it any name, and create it. (Desktop app clients don't need a redirect URI added — Google automatically allows any http://127.0.0.1:port address for this client type.)", "https://console.cloud.google.com/auth/clients")
-			wrapMode: Text.Wrap
-		}
-		QQC2.Label {
-			Layout.fillWidth: true
-			text: i18n("7. Copy the Client ID and Client Secret it shows you into the two fields below.")
-			wrapMode: Text.Wrap
-		}
+			// Google's "Personal" user type: only the account that created the client can log
+			// in with it, and in return there is no branding, no publishing, no unverified-app
+			// warning and no 7-day login expiry. https://support.google.com/cloud/answer/15544987
+			LinkText {
+				Layout.fillWidth: true
+				text: i18n("1. In your browser, sign in to Google with <b>the account whose calendar you want to see</b> (only that account will be able to use this login client). Then open Google Cloud's <a href=\"%1\">Personal mode setup</a>.", "https://console.cloud.google.com/auth/overview/personal")
+				wrapMode: Text.Wrap
+			}
+			QQC2.Label {
+				Layout.fillWidth: true
+				text: i18n("2. Keep the suggested new project (or name it), choose application type <b>Desktop app</b>, accept the terms and click Continue.")
+				wrapMode: Text.Wrap
+				textFormat: Text.RichText
+			}
+			QQC2.Label {
+				Layout.fillWidth: true
+				text: i18n("3. <b>Copy the Client ID and Client Secret into the two fields below right away:</b> Google shows the secret only once. (If you lose it, open the client in Google Cloud and click \"Add secret\" for a new one.)")
+				wrapMode: Text.Wrap
+				textFormat: Text.RichText
+			}
+			LinkText {
+				Layout.fillWidth: true
+				text: i18n("4. Open <a href=\"%1\">API Library</a> and enable the <b>Google Calendar API</b> and <b>Google Tasks API</b> for that project.", "https://console.cloud.google.com/apis/library")
+				wrapMode: Text.Wrap
+			}
+			QQC2.Label {
+				Layout.fillWidth: true
+				text: i18n("That's all: no publishing or review, and the login doesn't expire. When you log in, tick every box on Google's permissions page.")
+				wrapMode: Text.Wrap
+			}
+
+			// The older way, for a client that other Google accounts must be able to use too.
+			QQC2.ToolButton {
+				id: externalStepsToggle
+				checkable: true
+				checked: false
+				icon.name: checked ? "arrow-down" : "arrow-right"
+				text: i18n("Need other Google accounts to use the same client? Set up an External app instead")
+			}
+			ColumnLayout {
+				visible: externalStepsToggle.checked
+				Layout.fillWidth: true
+				Layout.leftMargin: Kirigami.Units.gridUnit
+				spacing: Kirigami.Units.smallSpacing
+
+				LinkText {
+					Layout.fillWidth: true
+					text: i18n("1. Open <a href=\"%1\">Google Cloud Console</a> and create a project (or pick an existing one) from the project dropdown at the top.", "https://console.cloud.google.com/projectcreate")
+					wrapMode: Text.Wrap
+				}
+				LinkText {
+					Layout.fillWidth: true
+					text: i18n("2. Open <a href=\"%1\">Google Auth Platform</a> and click \"Get started\". Choose user type <b>External</b>, fill in an app name and your email, and finish the wizard.", "https://console.cloud.google.com/auth/overview")
+					wrapMode: Text.Wrap
+				}
+				QQC2.Label {
+					Layout.fillWidth: true
+					text: i18n("3. On the \"Branding\" tab, fill in <b>Application home page</b> and <b>Application privacy policy link</b>, and add that site's domain under <b>Authorized domains</b>: Google requires them for a published app. Any page you control works, eg. this widget's GitHub page (https://github.com/Natetronn/plasma-event-calendar) with github.com as the domain. Leave the logo empty, since a logo makes Google require a review. Click Save.")
+					wrapMode: Text.Wrap
+					textFormat: Text.RichText
+				}
+				QQC2.Label {
+					Layout.fillWidth: true
+					text: i18n("4. <b>Important:</b> on the \"Audience\" tab, click <b>Publish app</b> and confirm, so the publishing status is \"In production\". Don't leave it in \"Testing\": Google expires a Testing app's logins after 7 days, so you'd have to log in again every week. Personal use needs no review from Google, even though the confirm dialog mentions verification. When you log in, Google warns that the app isn't verified; click \"Advanced\" and then \"Go to (your app name)\" to continue. An unverified app can be used by up to 100 Google accounts.")
+					wrapMode: Text.Wrap
+					textFormat: Text.RichText
+				}
+				LinkText {
+					Layout.fillWidth: true
+					text: i18n("5. Open <a href=\"%1\">API Library</a> and enable the <b>Google Calendar API</b> and <b>Google Tasks API</b> for this project.", "https://console.cloud.google.com/apis/library")
+					wrapMode: Text.Wrap
+				}
+				LinkText {
+					Layout.fillWidth: true
+					text: i18n("6. Open <a href=\"%1\">Clients</a>, click \"Create Client\", choose application type <b>Desktop app</b>, give it any name, and create it. (Desktop app clients don't need a redirect URI added — Google automatically allows any http://127.0.0.1:port address for this client type.)", "https://console.cloud.google.com/auth/clients")
+					wrapMode: Text.Wrap
+				}
+				QQC2.Label {
+					Layout.fillWidth: true
+					text: i18n("7. Copy the Client ID and Client Secret into the two fields below right away: Google shows the secret only once.")
+					wrapMode: Text.Wrap
+				}
+			}
 		} // setup steps
 
 		RowLayout {
@@ -193,7 +269,7 @@ ConfigPage {
 			}
 			ConfigString {
 				configKey: 'latestClientSecret'
-				placeholderText: i18n("Eg: GOCSPX-...")
+				placeholderText: page.secretSaved ? i18n("Saved in the system keyring") : i18n("Eg: GOCSPX-...")
 				Layout.fillWidth: true
 			}
 		}
@@ -201,7 +277,7 @@ ConfigPage {
 		RowLayout {
 			QQC2.Button {
 				text: googleLoginManager.loggingIn ? i18n("Waiting for browser…") : i18n("Login with Google")
-				enabled: !googleLoginManager.loggingIn && !!page.cfgGet('latestClientId') && !!page.cfgGet('latestClientSecret')
+				enabled: !googleLoginManager.loggingIn && page.canLogin
 				onClicked: {
 					page.cfgFlush() // the login reads the saved Client ID and Secret
 					googleLoginManager.login()
@@ -214,7 +290,7 @@ ConfigPage {
 				implicitHeight: implicitWidth
 			}
 			QQC2.Label {
-				visible: !googleLoginManager.loggingIn && (!page.cfgGet('latestClientId') || !page.cfgGet('latestClientSecret'))
+				visible: !googleLoginManager.loggingIn && !page.canLogin
 				text: i18n("(fill in the Client ID and Client Secret above first)")
 				color: readableNegativeTextColor
 			}
@@ -403,6 +479,7 @@ ConfigPage {
 	}
 
 	Component.onCompleted: {
+		updateNotices()
 		if (googleLoginManager.isLoggedIn) {
 			googleLoginManager.calendarListChanged()
 			googleLoginManager.tasklistListChanged()

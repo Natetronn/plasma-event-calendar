@@ -20,7 +20,7 @@ CalendarManager {
 	}
 
 	function fetchGoogleAccountData() {
-		if (session.accessToken) {
+		if (session.isSignedIn) {
 			fetchGoogleAccountEvents(calendarIdList)
 		}
 	}
@@ -179,7 +179,7 @@ CalendarManager {
 	//--- Get Single Event
 	function fetchGoogleCalendarEvent(calendarId, eventId, callback) {
 		logger.debug('fetchGoogleCalendarEvent', calendarId, eventId)
-		if (session.accessToken) {
+		if (session.isSignedIn) {
 			var func = fetchGoogleCalendarEvent_run.bind(this, calendarId, eventId, callback)
 			session.checkAccessToken(func, function(msg) {
 				callback(msg, null, null)
@@ -297,7 +297,7 @@ CalendarManager {
 
 	//--- Create / POST
 	function createEvent(calendarId, date, text) {
-		if (session.accessToken) {
+		if (session.isSignedIn) {
 			var dateString = date.getFullYear() + '-' + (date.getMonth()+1) + '-' + date.getDate()
 			var eventText = dateString + ' ' + text
 
@@ -374,7 +374,7 @@ CalendarManager {
 	}
 
 	function updateGoogleCalendarEvent(calendarId, eventId, args) {
-		if (session.accessToken) {
+		if (session.isSignedIn) {
 			var event = getEvent(calendarId, eventId)
 			if (!event) {
 				session.transactionError('attempting to "set an event property" for an event that doesn\'t exist')
@@ -497,7 +497,7 @@ CalendarManager {
 	//--- Delete Event
 	function deleteEvent(calendarId, eventId) {
 		logger.log(calendarManagerId, 'deleteEvent', calendarId, eventId)
-		if (session.accessToken) {
+		if (session.isSignedIn) {
 			var event = getEvent(calendarId, eventId)
 			if (!event) {
 				session.transactionError('attempting to "delete an event" for an event that doesn\'t exist')
@@ -565,7 +565,7 @@ CalendarManager {
 
 	//--- CalendarManager
 	function getCalendarList() {
-		if (session.accessToken && Plasmoid.configuration.calendarList) {
+		if (session.isSignedIn && Plasmoid.configuration.calendarList) {
 			var calendarList = JSON.parse(Shared.base64Decode(Plasmoid.configuration.calendarList))
 			for (var i = 0; i < calendarList.length; i++) {
 				var calendar = calendarList[i]

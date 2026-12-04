@@ -291,31 +291,30 @@
 
 	<group name="Google Calendar">
 		<entry name="latestClientId" type="string">
-			<!-- No longer defaulted to a shared client: Google's OAuth loopback redirect
-			     (see GoogleLoginManager.qml) must be registered per-client, so each user
-			     needs their own Google Cloud OAuth client now. -->
+			<!-- No default: each user creates their own (free) Google Cloud OAuth client, since
+			     a client shared by every user would need Google's app verification. -->
 			<default></default>
 		</entry>
 		<entry name="latestClientSecret" type="string">
+			<!-- Only until the next login, which moves it into the system keyring. -->
 			<default></default>
 		</entry>
 		<entry name="sessionClientId" type="string">
+			<!-- The client the current login was made with. Not secret. -->
 			<default></default>
 		</entry>
-		<entry name="sessionClientSecret" type="string">
-			<default></default>
+		<!-- The Google login itself (refresh token and client secret) is kept in the system
+		     keyring by scripts/google_auth.py, never in this file. -->
+		<entry name="googleLoggedIn" type="bool">
+			<default>false</default>
 		</entry>
-		<entry name="accessToken" type="string">
-			<default></default>
-		</entry>
-		<entry name="accessTokenType" type="string">
-			<default></default>
-		</entry>
-		<entry name="accessTokenExpiresAt" type="double">
+		<entry name="googleLoginGeneration" type="int">
+			<!-- Bumped on every login and logout, so the widget drops a token from an old login. -->
 			<default>0</default>
 		</entry>
-		<entry name="refreshToken" type="string">
-			<default></default>
+		<entry name="googleRelogNeeded" type="bool">
+			<!-- Set when an upgrade removed an old login from this file; cleared by the next login. -->
+			<default>false</default>
 		</entry>
 		<entry name="calendarList" type="string" stringType="base64json">
 			<default></default>
@@ -338,6 +337,23 @@
 			<default>true</default>
 		</entry>
 
+		<!-- Deprecated in: v1.2.0. The login moved to the system keyring; these are only read by
+		     ConfigMigration.qml, which revokes an old login and clears them. -->
+		<entry name="sessionClientSecret" type="string">
+			<default></default>
+		</entry>
+		<entry name="accessToken" type="string">
+			<default></default>
+		</entry>
+		<entry name="accessTokenType" type="string">
+			<default></default>
+		</entry>
+		<entry name="accessTokenExpiresAt" type="double">
+			<default>0</default>
+		</entry>
+		<entry name="refreshToken" type="string">
+			<default></default>
+		</entry>
 		<!-- Deprecated in: v71 -->
 		<entry name="access_token" type="string">
 			<default></default>
