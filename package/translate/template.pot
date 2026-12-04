@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: eventcalendar\n"
-"Report-Msgid-Bugs-To: https://github.com/Natetronn/plasma-event-calendar\n"
+"Report-Msgid-Bugs-To: https://github.com/natetronn/plasma-event-calendar\n"
 "POT-Creation-Date: 2026-12-04 00:43-0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
@@ -616,7 +616,7 @@ msgstr ""
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid ""
 "3. On the \"Branding\" tab, fill in <b>Application home page</b> and <b>Application privacy policy link</b>, and add that site's domain under <b>Authorized domains</b>: Google requires them for a "
-"published app. Any page you control works, eg. this widget's GitHub page (https://github.com/Natetronn/plasma-event-calendar) with github.com as the domain. Leave the logo empty, since a logo makes "
+"published app. Any page you control works, eg. this widget's GitHub page (https://github.com/natetronn/plasma-event-calendar) with github.com as the domain. Leave the logo empty, since a logo makes "
 "Google require a review. Click Save."
 msgstr ""
 

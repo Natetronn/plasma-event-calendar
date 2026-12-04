@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: eventcalendar\n"
-"Report-Msgid-Bugs-To: https://github.com/Natetronn/plasma-event-calendar\n"
+"Report-Msgid-Bugs-To: https://github.com/natetronn/plasma-event-calendar\n"
 "POT-Creation-Date: 2026-12-04 00:43-0800\n"
 "PO-Revision-Date: 2021-03-16 12:00-0500\n"
 "Last-Translator: DMMLeal <dmleal.doc@gmail.com>\n"
@@ -606,10 +606,10 @@ msgstr "2. Abra o <a href=\"%1\">Google Auth Platform</a> e clique em \"Começar
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid ""
-"3. On the \"Branding\" tab, fill in <b>Application home page</b> and <b>Application privacy policy link</b>, and add that site's domain under <b>Authorized domains</b>: Google requires them for a published app. Any page you control works, eg. this widget's GitHub page (https://github.com/Natetronn/plasma-event-calendar) with github.com as the domain. Leave the logo empty, since a logo makes "
+"3. On the \"Branding\" tab, fill in <b>Application home page</b> and <b>Application privacy policy link</b>, and add that site's domain under <b>Authorized domains</b>: Google requires them for a published app. Any page you control works, eg. this widget's GitHub page (https://github.com/natetronn/plasma-event-calendar) with github.com as the domain. Leave the logo empty, since a logo makes "
 "Google require a review. Click Save."
 msgstr ""
-"3. No separador \"Marca\", preencha a <b>Página inicial da aplicação</b> e a <b>Ligação da política de privacidade da aplicação</b> e adicione o domínio desse site em <b>Domínios autorizados</b>: o Google exige-os para uma aplicação publicada. Serve qualquer página sua, por exemplo a página do GitHub deste widget (https://github.com/Natetronn/plasma-event-calendar) com github.com como domínio. "
+"3. No separador \"Marca\", preencha a <b>Página inicial da aplicação</b> e a <b>Ligação da política de privacidade da aplicação</b> e adicione o domínio desse site em <b>Domínios autorizados</b>: o Google exige-os para uma aplicação publicada. Serve qualquer página sua, por exemplo a página do GitHub deste widget (https://github.com/natetronn/plasma-event-calendar) com github.com como domínio. "
 "Deixe o logótipo vazio, pois um logótipo leva o Google a exigir uma revisão. Clique em Guardar."
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
@@ -1512,10 +1512,10 @@ msgstr "%1 mm"
 #~ msgstr "Passos de configuração no Google Cloud (cerca de 5 minutos)"
 
 #~ msgid ""
-#~ "3. On the \"Branding\" tab, fill in <b>Application home page</b> and <b>Application privacy policy link</b>, and add that site's domain under <b>Authorized domains</b>. Google won't let you publish the app without them. Any page you control works, eg. this widget's GitHub page (https://github.com/Natetronn/plasma-event-calendar) with github.com as the domain. Leave the logo empty, since a "
+#~ "3. On the \"Branding\" tab, fill in <b>Application home page</b> and <b>Application privacy policy link</b>, and add that site's domain under <b>Authorized domains</b>. Google won't let you publish the app without them. Any page you control works, eg. this widget's GitHub page (https://github.com/natetronn/plasma-event-calendar) with github.com as the domain. Leave the logo empty, since a "
 #~ "logo makes Google require a review. Click Save."
 #~ msgstr ""
-#~ "3. No separador \"Marca\", preencha a <b>Página inicial da aplicação</b> e a <b>Ligação da política de privacidade da aplicação</b> e adicione o domínio desse site em <b>Domínios autorizados</b>. Sem isto, o Google não permite publicar a aplicação. Serve qualquer página sua, por exemplo a página do GitHub deste widget (https://github.com/Natetronn/plasma-event-calendar) com github.com como "
+#~ "3. No separador \"Marca\", preencha a <b>Página inicial da aplicação</b> e a <b>Ligação da política de privacidade da aplicação</b> e adicione o domínio desse site em <b>Domínios autorizados</b>. Sem isto, o Google não permite publicar a aplicação. Serve qualquer página sua, por exemplo a página do GitHub deste widget (https://github.com/natetronn/plasma-event-calendar) com github.com como "
 #~ "domínio. Deixe o logótipo vazio, pois um logótipo leva o Google a exigir uma revisão. Clique em Guardar."
 
 #~ msgid ""

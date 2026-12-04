@@ -70,7 +70,7 @@ These pictures use sample data; their sources are in [assets/designs](assets/des
 ### From source
 
 ```sh
-git clone https://github.com/Natetronn/plasma-event-calendar.git
+git clone https://github.com/natetronn/plasma-event-calendar.git
 cd plasma-event-calendar
 ./install.sh --restart
 ```
@@ -91,7 +91,7 @@ git pull
 
 It is also on the [KDE Store](https://store.kde.org/p/2383430/). (The Store's older "Event Calendar"
 listing is the original Plasma 5 version, not this port.) Or download the `.plasmoid` from the
-[latest release](https://github.com/Natetronn/plasma-event-calendar/releases/latest) and install it
+[latest release](https://github.com/natetronn/plasma-event-calendar/releases/latest) and install it
 (use `-u` instead of `-i` to upgrade):
 
 ```sh
@@ -159,7 +159,7 @@ please open an issue.
 
 ## Reporting bugs
 
-Please open an issue on [GitHub](https://github.com/Natetronn/plasma-event-calendar/issues).
+Please open an issue on [GitHub](https://github.com/natetronn/plasma-event-calendar/issues).
 
 ## AI assistance
 

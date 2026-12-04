@@ -78,7 +78,7 @@
 
 First release as **Plasma Event Calendar** (`plasma-event-calendar`, widget ID
 `io.github.natetronn.eventcalendar`): a Plasma 6 port of Chris Holland's Event Calendar, whose
-last release was v76 (below). By Nathan Doyle (@Natetronn).
+last release was v76 (below). By Nathan Doyle (@natetronn).
 
 ### Plasma 6 port
 

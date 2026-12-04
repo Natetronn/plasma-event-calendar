@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: eventcalendar\n"
-"Report-Msgid-Bugs-To: https://github.com/Natetronn/plasma-event-calendar\n"
+"Report-Msgid-Bugs-To: https://github.com/natetronn/plasma-event-calendar\n"
 "POT-Creation-Date: 2026-12-04 00:43-0800\n"
 "PO-Revision-Date: 2018-09-03 HO:MI+ZONE\n"
 "Last-Translator: Jakub Starzyk <jstarzyk98@gmail.com>\n"
@@ -609,10 +609,10 @@ msgstr "2. Otwórz <a href=\"%1\">Google Auth Platform</a> i kliknij \"Get start
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
 msgid ""
-"3. On the \"Branding\" tab, fill in <b>Application home page</b> and <b>Application privacy policy link</b>, and add that site's domain under <b>Authorized domains</b>: Google requires them for a published app. Any page you control works, eg. this widget's GitHub page (https://github.com/Natetronn/plasma-event-calendar) with github.com as the domain. Leave the logo empty, since a logo makes "
+"3. On the \"Branding\" tab, fill in <b>Application home page</b> and <b>Application privacy policy link</b>, and add that site's domain under <b>Authorized domains</b>: Google requires them for a published app. Any page you control works, eg. this widget's GitHub page (https://github.com/natetronn/plasma-event-calendar) with github.com as the domain. Leave the logo empty, since a logo makes "
 "Google require a review. Click Save."
 msgstr ""
-"3. Na karcie \"Branding\" wypełnij pola <b>Application home page</b> i <b>Application privacy policy link</b> oraz dodaj domenę tej witryny w polu <b>Authorized domains</b>: Google wymaga ich w opublikowanej aplikacji. Wystarczy dowolna strona, nad którą masz kontrolę, np. strona GitHub tego widżetu (https://github.com/Natetronn/plasma-event-calendar) z domeną github.com. Pozostaw logo puste, "
+"3. Na karcie \"Branding\" wypełnij pola <b>Application home page</b> i <b>Application privacy policy link</b> oraz dodaj domenę tej witryny w polu <b>Authorized domains</b>: Google wymaga ich w opublikowanej aplikacji. Wystarczy dowolna strona, nad którą masz kontrolę, np. strona GitHub tego widżetu (https://github.com/natetronn/plasma-event-calendar) z domeną github.com. Pozostaw logo puste, "
 "ponieważ logo sprawia, że Google wymaga weryfikacji. Kliknij Save."
 
 #: ../contents/ui/config/ConfigGoogleCalendar.qml
@@ -1519,10 +1519,10 @@ msgstr "%1 mm"
 #~ msgstr "Kroki konfiguracji w Google Cloud (około 5 minut)"
 
 #~ msgid ""
-#~ "3. On the \"Branding\" tab, fill in <b>Application home page</b> and <b>Application privacy policy link</b>, and add that site's domain under <b>Authorized domains</b>. Google won't let you publish the app without them. Any page you control works, eg. this widget's GitHub page (https://github.com/Natetronn/plasma-event-calendar) with github.com as the domain. Leave the logo empty, since a "
+#~ "3. On the \"Branding\" tab, fill in <b>Application home page</b> and <b>Application privacy policy link</b>, and add that site's domain under <b>Authorized domains</b>. Google won't let you publish the app without them. Any page you control works, eg. this widget's GitHub page (https://github.com/natetronn/plasma-event-calendar) with github.com as the domain. Leave the logo empty, since a "
 #~ "logo makes Google require a review. Click Save."
 #~ msgstr ""
-#~ "3. Na karcie \"Branding\" wypełnij pola <b>Application home page</b> i <b>Application privacy policy link</b> oraz dodaj domenę tej witryny w polu <b>Authorized domains</b>. Bez tego Google nie pozwoli opublikować aplikacji. Wystarczy dowolna strona, nad którą masz kontrolę, np. strona GitHub tego widżetu (https://github.com/Natetronn/plasma-event-calendar) z domeną github.com. Pozostaw logo "
+#~ "3. Na karcie \"Branding\" wypełnij pola <b>Application home page</b> i <b>Application privacy policy link</b> oraz dodaj domenę tej witryny w polu <b>Authorized domains</b>. Bez tego Google nie pozwoli opublikować aplikacji. Wystarczy dowolna strona, nad którą masz kontrolę, np. strona GitHub tego widżetu (https://github.com/natetronn/plasma-event-calendar) z domeną github.com. Pozostaw logo "
 #~ "puste, ponieważ logo sprawia, że Google wymaga weryfikacji. Kliknij Save."
 
 #~ msgid ""

@@ -251,7 +251,7 @@ ConfigPage {
 				}
 				QQC2.Label {
 					Layout.fillWidth: true
-					text: i18n("3. On the \"Branding\" tab, fill in <b>Application home page</b> and <b>Application privacy policy link</b>, and add that site's domain under <b>Authorized domains</b>: Google requires them for a published app. Any page you control works, eg. this widget's GitHub page (https://github.com/Natetronn/plasma-event-calendar) with github.com as the domain. Leave the logo empty, since a logo makes Google require a review. Click Save.")
+					text: i18n("3. On the \"Branding\" tab, fill in <b>Application home page</b> and <b>Application privacy policy link</b>, and add that site's domain under <b>Authorized domains</b>: Google requires them for a published app. Any page you control works, eg. this widget's GitHub page (https://github.com/natetronn/plasma-event-calendar) with github.com as the domain. Leave the logo empty, since a logo makes Google require a review. Click Save.")
 					wrapMode: Text.Wrap
 					textFormat: Text.RichText
 				}

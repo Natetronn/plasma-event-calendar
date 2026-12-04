@@ -10,7 +10,7 @@
 				"Name": "Nathan Doyle"
 			}
 		],
-		"BugReportUrl": "https://github.com/Natetronn/plasma-event-calendar/issues",
+		"BugReportUrl": "https://github.com/natetronn/plasma-event-calendar/issues",
 		"Category": "Date and Time",
 		"Description": "Calendar and agenda with weather, timers, alarms and a Pomodoro focus timer; syncs with Google Calendar.",
 		"Description[da]": "Kalender og dagsorden med vejr, timere, alarmer og en Pomodoro-fokustimer; synkroniserer med Google Calendar.",
@@ -58,7 +58,7 @@
 		"Name[uk]": "Plasma Event Calendar",
 		"Name[zh_CN]": "Plasma Event Calendar",
 		"Version": "1.2.2",
-		"Website": "https://github.com/Natetronn/plasma-event-calendar"
+		"Website": "https://github.com/natetronn/plasma-event-calendar"
 	},
 	"X-Plasma-API-Minimum-Version": "6.0",
 	"X-Plasma-Provides": [
