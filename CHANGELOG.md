@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.2.3 - Dec 4 2026
+
+* The widget's links (About page, bug reports, and the Google setup step that names this
+  repository) use the lowercase GitHub account name, natetronn. Nothing else changes.
+
 ## v1.2.2 - Dec 4 2026
 
 * The add button now matches what you can add: "New Event", "New Task" or "New Event or Task",
